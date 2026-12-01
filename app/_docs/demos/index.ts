@@ -57,6 +57,7 @@ import { Demo as ExpandRowDemo } from "@/app/_docs/demos/expand-row"
 import { Demo as Chart } from "@/app/_docs/demos/chart"
 import { Demo as Progress } from "@/app/_docs/demos/progress"
 import { Demo as NumberTicker } from "@/app/_docs/demos/number-ticker"
+import { Demo as Orb } from "@/app/_docs/demos/orb"
 
 export const demos: Record<string, ComponentType> = {
   colors: Colors,
@@ -114,6 +115,7 @@ export const demos: Record<string, ComponentType> = {
   markdown: MarkdownDemo,
   "expand-row": ExpandRowDemo,
   "number-ticker": NumberTicker,
+  orb: Orb,
   progress: Progress,
   chart: Chart,
 }
