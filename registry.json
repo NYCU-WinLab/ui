@@ -865,6 +865,24 @@
       ]
     },
     {
+      "name": "orb",
+      "type": "registry:ui",
+      "title": "Orb",
+      "description": "A glowing primary orb for a voice assistant: idle, listening, thinking and speaking, swelling with the voice.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/ui/orb.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/utils.json"
+      ]
+    },
+    {
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",

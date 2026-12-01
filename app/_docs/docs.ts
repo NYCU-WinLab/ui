@@ -367,6 +367,13 @@ export const docs: Doc[] = [
   },
   {
     group: "元件",
+    slug: "orb",
+    title: "光球",
+    description: "語音助理的狀態：待機、聆聽、思考、說話，說話時跟著音量起伏。",
+    item: "orb",
+  },
+  {
+    group: "元件",
     slug: "progress",
     title: "進度條",
     description: "已用多少占全部多少，例如額度。",
