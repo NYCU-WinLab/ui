@@ -30,7 +30,7 @@ void main() {
   vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / min(uRes.x, uRes.y) * 2.0;
   float l = length(p), a = atan(p.y, p.x);
   vec2 q = vec2(cos(a), sin(a));
-  // Sampling noise on the unit circle keeps the outline seamless.
+  // Sampling noise on the unit circle joins the outline where the angle wraps.
   float n = noise(vec3(q * 0.9, uTime * 0.3)) * 0.75 + noise(vec3(q * 1.8 + 4.0, uTime * 0.45)) * 0.25;
   float R = 0.72 + (n - 0.5) * (0.03 + 0.12 * uE) + 0.06 * uV;
   float x = l / R;
