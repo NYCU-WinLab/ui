@@ -14,6 +14,8 @@ Every WinLab app is framed by four fixed corners, 16px in from the viewport. `ap
 | Bottom right | Whose it is | © year; its tip says NYCU WinLab |
 
 - Actions are not navigation: a "新增訂單" button goes in the page header next to the content it changes, never in a corner.
+- The exception: an app with one page has nothing for the top right and needs no page title (the breadcrumb already names it). Its one primary action, such as 上傳, takes the top right corner, and the page starts with its content.
+- A page header keeps its title and actions on one row at every width, a phone too (`page-header`).
 - There is no theme toggle: the theme follows the system (`theme-provider`). D switches themes, outside text fields, so a page can be checked in both.
 - CI builds the image on the pull request and merging only retags it, so the commit is read at run time: a server app passes `build` to `AppShell` from its `<APP>_VERSION` (`sha-<commit>`), with `BUILD_TIME` and `BUILD_URL` baked into the image. A static site builds with `NEXT_PUBLIC_BUILD_*`. Without a commit the version reads `dev`.
 - A corner with nothing to show stays empty.

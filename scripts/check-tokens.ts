@@ -55,6 +55,15 @@ const patterns = [
   { name: "CSS font-size", regex: /\bfont-size\s*:/g },
 ]
 
+// rounded-surface is the radius of an overlay with p-6 around controls
+// (DESIGN.md, Corners); anything inside one, or on a page, is a control,
+// a menu or a pill.
+const surfaces = ["dialog.tsx", "alert-dialog.tsx", "sonner.tsx"]
+const surfacePattern = {
+  name: "rounded-surface outside an overlay (use rounded-control)",
+  regex: /\brounded-surface\b/g,
+}
+
 // Layer 1 (the page) groups by spacing and dividers only.
 const pagePatterns = [
   { name: "shadow on a page", regex: /\bshadow(?:-[\w/]+)?/g },
@@ -81,7 +90,13 @@ for (const root of roots) {
     if (path === join("app", "globals.css")) continue
     const lines = (await readFile(path, "utf8")).split("\n")
     const isComponent = path.startsWith(componentRoot)
-    const rules = isComponent ? patterns : [...patterns, ...pagePatterns]
+    const rules = [
+      ...patterns,
+      ...(isComponent ? [] : pagePatterns),
+      ...(surfaces.some((name) => path.endsWith(`/${name}`))
+        ? []
+        : [surfacePattern]),
+    ]
     lines.forEach((line, index) => {
       for (const { name, regex } of rules) {
         for (const match of line.matchAll(regex)) {
