@@ -21,7 +21,7 @@ Every WinLab app is framed by four fixed corners, 16px in from the viewport. `ap
 - A corner with nothing to show stays empty.
 - Every corner item has a tip (`tip` is required in `app-shell`, so a missing one fails the type check) that says what its label leaves out (where a link goes, what a page holds, who owns the site). A tip never repeats the label. Tips open at once, toward the page, lined up with the corner's outer edge; touch never opens them, so nothing depends on one.
 - Corner text is `text-body` in `muted-foreground`, links turn `foreground` on hover and when current.
-- Content that scrolls under the corners fades into a 64px band of frosted glass at the top and bottom edges.
+- Content that scrolls under the corners fades into a 64px band of frosted glass at the top and bottom edges. The band carries the page color, because iOS Safari tints its own bars from a fixed element at the screen edge. An app whose own bar owns the bottom (a reader's tool bar) sets both bottom corners to `false`, which also drops the bottom band.
 - Below `md` the pages fold into one menu button (頁面選單) holding the same links; the breadcrumb and the account stay. Keep an app to about five pages per area, so the wide layout still fits on one line. An app with a second area (such as `/admin`) shows that area's pages there instead, with one more breadcrumb.
 
 ## Page layouts
