@@ -35,6 +35,8 @@ This writes the WinLab tokens into `app/globals.css` and registers the `@winlab`
 npx shadcn@latest add @winlab/button
 ```
 
+Components are copied into the app, so a fix here reaches an app only when it installs the item again. Never edit a copy in the app: change the item here, then update every app with `npx shadcn@latest add @winlab/<item> --overwrite`. To see which copies have fallen behind, `npx shadcn@latest add @winlab/<item> ... --dry-run` lists each file it would overwrite; an app can fail CI on that list.
+
 Moving an existing shadcn (Radix) app over: see [MIGRATING.md](MIGRATING.md) for the install steps, what replaces `card` and `sidebar`, the Base UI behavior that changes, and test setup.
 
 ## What is in the registry

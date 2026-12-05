@@ -28,7 +28,9 @@ import {
 // the label leaves out (where a link goes, what a page holds, whose account
 // it is); it never repeats the label.
 type Crumb = { label: string; href: string; tip: string }
-type NavItem = { label: string; href: string; tip: string }
+// current overrides the match on the path, for pages told apart by a query
+// (/?show=mine), which the shell cannot read without a Suspense boundary.
+type NavItem = { label: string; href: string; tip: string; current?: boolean }
 // Signed in, the account can open a menu instead of a page: the member's
 // name, then items such as 登出 (DropdownMenuItem children).
 type AccountMenu = { label: string; tip: string; menu: React.ReactNode }
@@ -101,7 +103,10 @@ function AppShell({
         className="pointer-events-none fixed inset-x-0 bottom-0 z-40 h-16 mask-t-from-0% backdrop-blur-md"
       />
 
-      <header className="fixed top-4 left-4 z-50 flex items-center gap-4">
+      <header
+        data-slot="corner-top-left"
+        className="fixed top-4 left-4 z-50 flex items-center gap-4"
+      >
         {corners?.topLeft ?? (
           <nav aria-label="位置" className="flex items-center gap-2">
             {breadcrumb.map((crumb, index) => {
@@ -196,10 +201,12 @@ function PageNav({
               // them when asked; then switching between them needs no
               // round trip.
               prefetch
-              aria-current={isCurrent(item.href) ? "page" : undefined}
+              aria-current={
+                (item.current ?? isCurrent(item.href)) ? "page" : undefined
+              }
               className={cn(
                 cornerLinkClassName,
-                isCurrent(item.href) && "text-foreground"
+                (item.current ?? isCurrent(item.href)) && "text-foreground"
               )}
             >
               {item.label}
@@ -220,11 +227,13 @@ function PageNav({
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={isCurrent(item.href) ? "page" : undefined}
+                aria-current={
+                  (item.current ?? isCurrent(item.href)) ? "page" : undefined
+                }
                 onClick={() => setOpen(false)}
                 className={cn(
                   "flex h-10 items-center rounded-control px-3 text-muted-foreground transition-colors duration-state outline-none hover:bg-muted hover:text-foreground focus-visible:bg-muted",
-                  isCurrent(item.href) && "text-foreground"
+                  (item.current ?? isCurrent(item.href)) && "text-foreground"
                 )}
               >
                 {item.label}
