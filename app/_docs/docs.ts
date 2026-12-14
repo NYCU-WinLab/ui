@@ -34,6 +34,15 @@ export const docs: Doc[] = [
     layout: "wide",
   },
   {
+    group: "版面",
+    slug: "chat-layout",
+    title: "聊天版面",
+    description:
+      "頻道清單、對話、成員或串 3 欄並排，手機一次 1 欄；放在四角版面的 fill 裡。",
+    item: "chat-layout",
+    layout: "wide",
+  },
+  {
     group: "區塊",
     slug: "confirm-dialog",
     title: "確認對話框",
@@ -124,6 +133,35 @@ export const docs: Doc[] = [
     title: "選擇成員",
     description: "用姓名或信箱搜尋實驗室成員，可單選或多選。",
     item: "member-combobox",
+  },
+  {
+    group: "區塊",
+    slug: "channel-list",
+    title: "頻道清單",
+    description: "聊天左欄：分區、未讀記號、提到你的次數，目前的頻道有底色。",
+    item: "channel-list",
+  },
+  {
+    group: "區塊",
+    slug: "message-list",
+    title: "訊息清單",
+    description:
+      "同一人連發合併、日期與新訊息分隔線、滑過出現動作，打開時停在新訊息。",
+    item: "message-list",
+  },
+  {
+    group: "區塊",
+    slug: "composer",
+    title: "輸入框",
+    description: "一行輸入框跟著字變高，Enter 送出，打 @ 選人或 agent。",
+    item: "composer",
+  },
+  {
+    group: "區塊",
+    slug: "member-list",
+    title: "成員清單",
+    description: "對話裡的成員，agent 自成一組，附上主人。",
+    item: "member-list",
   },
   {
     group: "區塊",

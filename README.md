@@ -78,7 +78,7 @@ Moving an existing shadcn (Radix) app over: see [MIGRATING.md](MIGRATING.md) for
 | `number-ticker` | `registry:ui` | A whole number whose digits roll to their new value |
 | `progress` | `registry:ui` | How much of a whole is used: an 8px muted track with a primary fill |
 | `chart` | `registry:ui` | Recharts in WinLab colors: series take `primary`, `muted-foreground` or a state color; inverted tooltip and a legend |
-| `app-shell` | `registry:block` | The four corners of every WinLab app (pages fold into a menu on narrow screens; the account can be a link or a menu) and the page layouts `column`, `spotlight` and `wide`; pass `build` (read at run time) for the version corner |
+| `app-shell` | `registry:block` | The four corners of every WinLab app (pages fold into a menu on narrow screens; the account can be a link or a menu) and the page layouts `column`, `spotlight`, `wide` and `fill`; pass `build` (read at run time) for the version corner |
 | `theme-provider` | `registry:block` | Wrap the app in it: the theme follows the system (no toggle), D switches themes while checking a page; give `<html>` `suppressHydrationWarning` |
 | `confirm-dialog` | `registry:block` | Asks before an action runs; the confirm button names the verb, both buttons lock while it runs, and it closes only when the action finishes |
 | `form-dialog` | `registry:block` | A short form in a dialog; `FormField` puts a label over its control, fields and buttons lock while it submits, and it closes only when the submit finishes |
@@ -86,7 +86,12 @@ Moving an existing shadcn (Radix) app over: see [MIGRATING.md](MIGRATING.md) for
 | `page-header` | `registry:block` | The top of a page: `text-title` title, and the page's own actions on the right (under the title on a phone); `SectionHeader` is the same one level down |
 | `section` | `registry:block` | One group on a page instead of a card: a `border-t` divider, a title (h2) and the group's actions |
 | `list-skeleton` | `registry:block` | Placeholder rows for a list (`ListSkeleton`) or a table body (`TableSkeleton`) on first load only, split by the same dividers as the real rows |
-| `member-combobox` | `registry:block` | Pick lab members by name or email; one member closes on choice, `multiple` keeps the menu open and toggles |
+| `member-combobox` | `registry:block` | Pick lab members by name or email, and agents by name or owner, in one list (people first, agents under their own heading with the owner and the agent badge); one closes on choice, `multiple` keeps the menu open and toggles |
+| `chat-layout` | `registry:block` | Chat in three panes split by lines: channels, the conversation, members or a thread; one pane at a time below `md` (`view`). `ChatPane` has a head row, a body that scrolls and a foot. Use it in `app-shell`'s `fill` layout |
+| `channel-list` | `registry:block` | The channel pane: titled sections with one action each, rows with an unread mark, a mention count in primary, a muted detail line and the current row filled |
+| `message-list` | `registry:block` | Messages newest last, opening at the 新訊息 line or the bottom and following new ones only from the bottom; runs by one author grouped, day lines, hover actions with a `⋯` menu that touch screens always show, `MessageThread` and `Mention` |
+| `composer` | `registry:block` | The compact message box: one line that grows, the send button inside, Enter sends but never while an input method composes, @ lists people and agents (arrows, Enter or Tab, Escape) |
+| `member-list` | `registry:block` | Who is in a conversation: people, then agents with their owner, each group with its count |
 | `field-list` | `registry:block` | One record's fields as a `dl`: muted names in a left column, values beside them (under them on a phone), split by dividers |
 | `status-page` | `registry:block` | A spotlight page that says what happened and the way out: not found, an error, no access; the site's own 404 uses it |
 | `consent` | `registry:block` | A spotlight page where a member lets a program act for them, such as an MCP client signing in; a plain form posting `allow=yes` or `allow=no` |

@@ -1196,16 +1196,117 @@
       "name": "member-combobox",
       "type": "registry:block",
       "title": "Member Combobox",
-      "description": "Pick lab members by name or email, one or several.",
+      "description": "Pick lab members by name or email, and agents by name or owner, in one list; one closes on choice, multiple toggles.",
       "dependencies": [],
       "registryDependencies": [
         "https://ui.winlab.tw/r/combobox.json",
         "https://ui.winlab.tw/r/command.json",
-        "https://ui.winlab.tw/r/popover.json"
+        "https://ui.winlab.tw/r/popover.json",
+        "https://ui.winlab.tw/r/badge.json"
       ],
       "files": [
         {
           "path": "registry/winlab/blocks/member-combobox/member-combobox.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chat-layout",
+      "type": "registry:block",
+      "title": "Chat Layout",
+      "description": "Chat in three panes split by lines (channels, conversation, members or a thread); one pane at a time on a phone. ChatPane is a pane with a head row, a scrolling body and a foot.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/blocks/chat-layout/chat-layout.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "channel-list",
+      "type": "registry:block",
+      "title": "Channel List",
+      "description": "The channel pane of chat: titled sections of rows with an unread mark, a mention count and the current row.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/blocks/channel-list/channel-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "message-list",
+      "type": "registry:block",
+      "title": "Message List",
+      "description": "Chat messages: runs by one author grouped, day and new-message lines, hover actions with a menu that touch screens always show, thread links and mentions.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/utils.json",
+        "https://ui.winlab.tw/r/avatar.json",
+        "https://ui.winlab.tw/r/badge.json",
+        "https://ui.winlab.tw/r/dropdown-menu.json",
+        "https://ui.winlab.tw/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/blocks/message-list/message-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "composer",
+      "type": "registry:block",
+      "title": "Composer",
+      "description": "The compact message box of chat: grows with the text, Enter sends (never while an input method composes), @ opens a list of people and agents.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/utils.json",
+        "https://ui.winlab.tw/r/avatar.json",
+        "https://ui.winlab.tw/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/blocks/composer/composer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "member-list",
+      "type": "registry:block",
+      "title": "Member List",
+      "description": "Who is in a conversation: people, then agents with their owner, each group with its count.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/utils.json",
+        "https://ui.winlab.tw/r/avatar.json",
+        "https://ui.winlab.tw/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/blocks/member-list/member-list.tsx",
           "type": "registry:component"
         }
       ]

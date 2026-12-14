@@ -26,12 +26,13 @@ Every WinLab app is framed by four fixed corners, 16px in from the viewport. `ap
 
 ## Page layouts
 
-Three, chosen per page with `app-shell`'s `layout`:
+Four, chosen per page with `app-shell`'s `layout`:
 
 | Layout | For | Shape |
 |--------|-----|-------|
 | `column` | Pages read top to bottom: home, lists, tables, long forms | One centered column (`max-w-4xl`) starting under the top corners |
 | `wide` | A grid that needs the whole screen: a two-week timetable, a room schedule | The full width between the corners' outer edges (16px in from the viewport), starting under the top corners |
+| `fill` | An app that is one screen, such as chat | The full width and height under the top corners; the page does not scroll, its panes do. The bottom corners give way to the app's own bar (a composer) |
 | `spotlight` | Pages about one thing: a single item, sign-in, a result, an empty state, a not-found, a component's doc page | The content centered horizontally and vertically between the corners (`max-w-2xl`); taller content scrolls as a column |
 
 Use `wide` only when the content is a grid that loses meaning when squeezed; text and lists stay in `column`, so lines never run across a whole monitor.
@@ -47,6 +48,18 @@ Every app page has one loud thing and keeps the rest quiet.
 - **Everything else is quiet**: lists in `text-body`, secondary facts in `muted-foreground`, motion at `duration-state` / `duration-overlay`. Every list arrives with `stagger-rise`, so pages feel the same when they load.
 - A page with nothing pressing (a settings page, a list of records) has no focus. Do not invent one.
 - A row that has more to say opens in place (`expand-row`) instead of sending the member to another page; editing still happens in a dialog.
+
+## Chat
+
+Chat is the one app with a pane that stays: Discord's structure (channels, conversation, members or a thread) in the page's own colors, and Telegram's phone layout. It uses `fill`, `chat-layout`, `channel-list`, `message-list`, `composer` and `member-list`.
+
+- The panes are split by a line (`border-l`), never by a second fill: the channel pane is not a sidebar with its own surface. Only the current channel row has the `muted` fill.
+- Below `md` one pane shows at a time, in the order of a phone app: the list, the conversation, the thread. The breadcrumb is the way back (Chat / # 頻道 / 串); there is no separate back bar.
+- Messages are rows, not bubbles: a run by one author within a few minutes shows the avatar, name and time once. No divider between messages; a day line and the 新訊息 line are the only lines in the list.
+- Inside chat, an @mention, the 新訊息 line, a mention count and a thread link use `primary`: they are what the reader is looking for, the way the focus is on other pages. A message that mentions the reader gets a `primary` tint and a bar at its left edge.
+- Actions on a message: the first two as icon buttons and a `⋯` menu with all of them, shown on hover or focus. Touch screens have no hover, so the `⋯` stays visible there.
+- The composer is one line inside the screen's bottom edge, the send button inside it. A plain message has no title field. A titled thread or a task starts from its own action (`+`), in a channel.
+- An agent is named with its owner ("Scout", "助理 的 agent") and an `outline` badge reading agent; never by a handle alone.
 
 ## Two layers
 
