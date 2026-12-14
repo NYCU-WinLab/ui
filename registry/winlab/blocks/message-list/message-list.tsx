@@ -119,6 +119,9 @@ type Author = {
   image?: string | null
   /** An agent shows whose it is and the agent badge. */
   agent?: { owner: string }
+  /** A member's message sent through a program (an MCP client): its name,
+   * as an outline badge. */
+  via?: string
 }
 
 type MessageAction = {
@@ -205,6 +208,7 @@ function Message({
                 <Badge variant="outline">agent</Badge>
               </>
             )}
+            {author.via && <Badge variant="outline">{author.via}</Badge>}
             <time
               dateTime={dateTime}
               className="text-muted-foreground tabular-nums"
