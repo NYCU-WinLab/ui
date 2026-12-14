@@ -9,6 +9,7 @@ import {
   AvatarImage,
 } from "@/registry/winlab/ui/avatar"
 import { Badge } from "@/registry/winlab/ui/badge"
+import { Textarea } from "@/registry/winlab/ui/textarea"
 import { cn } from "@/registry/winlab/lib/utils"
 
 type Mentionable = {
@@ -159,7 +160,7 @@ function Composer({
       )}
       <div className="flex items-end gap-1 rounded-menu border border-input p-1 transition-colors duration-state focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 dark:bg-input/30">
         {before}
-        <textarea
+        <Textarea
           ref={ref}
           rows={1}
           value={body}
@@ -183,31 +184,38 @@ function Composer({
           onKeyDown={(event) => {
             const composing =
               event.nativeEvent.isComposing || event.keyCode === 229
-            if (composing) return
             if (open) {
-              if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+              if (
+                !composing &&
+                (event.key === "ArrowDown" || event.key === "ArrowUp")
+              ) {
                 event.preventDefault()
                 const step = event.key === "ArrowDown" ? 1 : -1
                 setActive((active + step + found.length) % found.length)
                 return
               }
-              if (event.key === "Enter" || event.key === "Tab") {
+              if (event.key === "Tab" && !composing) {
                 event.preventDefault()
                 pick(found[active])
                 return
               }
-              if (event.key === "Escape") {
+              if (event.key === "Escape" && !composing) {
                 event.preventDefault()
                 setQuery(null)
                 return
               }
             }
-            if (event.key === "Enter" && !event.shiftKey) {
-              event.preventDefault()
-              void send()
+            if (event.key === "Enter" && !composing) {
+              if (open) {
+                event.preventDefault()
+                pick(found[active])
+              } else if (!event.shiftKey) {
+                event.preventDefault()
+                void send()
+              }
             }
           }}
-          className="max-h-48 min-h-10 flex-1 resize-none bg-transparent px-3 py-2 text-body outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed"
+          className="max-h-48 min-h-10 flex-1 resize-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
         />
         <button
           type="submit"

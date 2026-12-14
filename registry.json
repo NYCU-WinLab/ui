@@ -1282,7 +1282,8 @@
       "registryDependencies": [
         "https://ui.winlab.tw/r/utils.json",
         "https://ui.winlab.tw/r/avatar.json",
-        "https://ui.winlab.tw/r/badge.json"
+        "https://ui.winlab.tw/r/badge.json",
+        "https://ui.winlab.tw/r/textarea.json"
       ],
       "files": [
         {
