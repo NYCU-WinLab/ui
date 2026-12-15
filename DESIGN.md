@@ -32,7 +32,7 @@ Four, chosen per page with `app-shell`'s `layout`:
 |--------|-----|-------|
 | `column` | Pages read top to bottom: home, lists, tables, long forms | One centered column (`max-w-4xl`) starting under the top corners |
 | `wide` | A grid that needs the whole screen: a two-week timetable, a room schedule | The full width between the corners' outer edges (16px in from the viewport), starting under the top corners |
-| `fill` | An app that is one screen, such as chat | The full width and height under the top corners; the page does not scroll, its panes do. The bottom corners give way to the app's own bar (a composer) |
+| `fill` | An app that is one screen, such as chat | The full width and height under the top corners; the page does not scroll, its panes do. The bottom corners give way to the app's own bar (a composer). Panes and their lines end at the window's edge; the space under the last row or the composer is `pb-edge` (16px, or the home indicator's area when larger), inside what scrolls |
 | `spotlight` | Pages about one thing: a single item, sign-in, a result, an empty state, a not-found, a component's doc page | The content centered horizontally and vertically between the corners (`max-w-2xl`); taller content scrolls as a column |
 
 Use `wide` only when the content is a grid that loses meaning when squeezed; text and lists stay in `column`, so lines never run across a whole monitor.
@@ -78,7 +78,7 @@ The interface is flat and has exactly two layers.
 | 2. Overlay | Anything called up on top of the page: `dialog`, `alert-dialog`, the `select` menu, popovers and menus | The `overlay` fill (the background at 85%) over frosted glass (`bg-overlay backdrop-blur-md`, 12px), a border, a shadow, `rounded-surface` or `rounded-menu`, so fields stay legible over any page. The dialog backdrop is frosted glass with no fill |
 
 - Small floating surfaces (menus, select lists, popovers, tool bars, the actions of a message, toasts) are one recipe, `floatingClassName` in `lib/floating.ts`: the menu corner, a border, one shadow, 4px around 40px controls. None draws its own; `tokens:check` rejects `bg-overlay` anywhere else. A menu opened from a bar hangs from the bar (`anchor`), 4px below it, with the same right edge.
-- A picture opens as a lightbox (`image-viewer`): the picture alone on the dimmed, frosted page. Its actions (download, remove) live where the picture was opened from, in the message menu or on the file card.
+- A picture opens as a lightbox (`image-viewer`): the picture on the dimmed, frosted page, with no name and one bar at the top right: download, then close. Removing it is in the menu of the message it was opened from.
 - Group page content with spacing and, where a line helps, a divider (`border-t` / `border-b`). Never wrap a group in a frame. Where another kit would use a card, use `section`: a divider above, the group's title and its actions.
 - The one exception is a grid of equal things a member acts on one at a time, such as the ports of a switch or the machines in a rack: each is a `card` (a border and `rounded-control`, no fill, no shadow), and the current one has the `foreground` border. Records, settings and anything read top to bottom stay rows.
 - Every pick-a-value control (select, combobox) looks like an input when closed: one shared trigger class. Never use a button as a field.

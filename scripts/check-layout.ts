@@ -344,11 +344,22 @@ for (const engine of [chromium, webkit]) {
         const img = node as HTMLImageElement
         const i = img.getBoundingClientRect()
         const ratio = img.naturalWidth / img.naturalHeight
+        const buttons = [
+          ...img
+            .closest('[data-slot="image-viewer"]')!
+            .querySelectorAll("a, button"),
+        ]
+        const bar = buttons[0].parentElement!.getBoundingClientRect()
         return [
           (i.top < 15 || i.bottom > innerHeight - 15) && "too tall",
           (i.left < 15 || i.right > innerWidth - 15) && "too wide",
           i.width > img.naturalWidth + 1 && "enlarged",
           Math.abs(i.width - i.height * ratio) > 2 && "squeezed",
+          i.top < bar.bottom && i.right > bar.left && "under the buttons",
+          (Math.round(bar.top) !== 16 ||
+            Math.round(innerWidth - bar.right) !== 16) &&
+            "the buttons are not 16px from both edges",
+          buttons.length !== 2 && "not two buttons",
         ].filter(Boolean)
       })
       if (wrong.length) {
@@ -381,6 +392,46 @@ for (const engine of [chromium, webkit]) {
         .filter((e) => e.getBoundingClientRect().right > edge + 1)
         .map((e) => e.tagName.toLowerCase())
     })
+    // The panes and what scrolls in them end at the frame's bottom edge, and
+    // scrolled to the end the last row has the same space under it.
+    const bottom = () =>
+      layout.evaluate((frame) => {
+        const edge = frame.getBoundingClientRect().bottom
+        const lists = ["nav", "aside [data-slot=member-list]"].map((q) =>
+          frame.querySelector<HTMLElement>(q)!
+        )
+        // More rows than fit, or a short list ends where its rows do.
+        for (const list of lists) {
+          const row = [...list.querySelectorAll("li")].pop()!
+          for (let i = 0; i < 40; i++) row.after(row.cloneNode(true))
+        }
+        const out = [...frame.children, ...lists]
+          .filter((e) => Math.abs(e.getBoundingClientRect().bottom - edge) > 1)
+          .map((e) => `${e.tagName.toLowerCase()} ends early`)
+        for (const list of lists) {
+          list.scrollTop = list.scrollHeight
+          const rows = list.querySelectorAll("li")
+          const under =
+            edge - rows[rows.length - 1].getBoundingClientRect().bottom
+          if (under < 15) out.push(`${Math.round(under)}px under the last row`)
+        }
+        const box = frame.querySelector('[data-slot="composer"]')!
+        const inner = box.querySelector("textarea")!.getBoundingClientRect()
+        if (edge - inner.bottom < 16) out.push("the composer touches the edge")
+        return out
+      })
+    // A page still settling is measured again; a real fault stays.
+    let short = await bottom()
+    for (let i = 0; short.length && i < 5; i++) {
+      await desktop.waitForTimeout(200)
+      short = await bottom()
+    }
+    if (short.length) {
+      console.error(
+        `${engine.name()} /chat-layout at ${width}, bottom edge: ${short.join(", ")}`
+      )
+      failed = true
+    }
     if (past.length) {
       console.error(
         `${engine.name()} /chat-layout at ${width}: past the right edge: ${past.join(", ")}`
