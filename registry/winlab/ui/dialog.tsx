@@ -84,7 +84,7 @@ const dialogContentVariants = cva(
       // A list to pick from: a sheet from the bottom on a phone, full
       // height (placed by followVisualViewport), centered elsewhere.
       sheet: {
-        true: "max-md:inset-x-0 max-md:max-w-none max-md:translate-y-0 max-md:data-open:slide-in-from-bottom-8 max-md:data-open:zoom-in-100",
+        true: "max-md:inset-x-0 max-md:max-w-none max-md:translate-y-0 max-md:data-open:zoom-in-100 max-md:data-open:slide-in-from-bottom-8",
         false: "",
       },
     },
