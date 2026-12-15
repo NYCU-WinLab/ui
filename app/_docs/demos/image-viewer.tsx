@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { DownloadIcon } from "lucide-react"
 
 import { ImageViewer } from "@/registry/winlab/blocks/image-viewer/image-viewer"
 import { Button } from "@/registry/winlab/ui/button"
@@ -13,44 +12,22 @@ const picture = (width: number, height: number) =>
   )}`
 
 const pictures = [
-  { name: "直長截圖.png", src: picture(1170, 5200) },
-  { name: "橫寬照片.jpg", src: picture(4000, 900) },
-  { name: "小圖示.png", src: picture(64, 64) },
+  { alt: "直長截圖", src: picture(1170, 5200) },
+  { alt: "橫寬照片", src: picture(4000, 900) },
+  { alt: "小圖示", src: picture(64, 64) },
 ]
 
 export function Demo() {
-  const [shown, setShown] = React.useState(pictures[0])
-  const [open, setOpen] = React.useState(false)
+  const [index, setIndex] = React.useState<number | null>(null)
 
   return (
     <div className="flex flex-wrap justify-center gap-2">
-      {pictures.map((p) => (
-        <Button
-          key={p.name}
-          variant="outline"
-          onClick={() => {
-            setShown(p)
-            setOpen(true)
-          }}
-        >
-          {p.name}
+      {pictures.map((p, i) => (
+        <Button key={p.alt} variant="outline" onClick={() => setIndex(i)}>
+          {p.alt}
         </Button>
       ))}
-      <ImageViewer
-        open={open}
-        onOpenChange={setOpen}
-        src={shown.src}
-        alt={shown.name}
-        actions={
-          <Button
-            variant="outline"
-            render={<a href={shown.src} download={shown.name} />}
-          >
-            <DownloadIcon />
-            下載原圖
-          </Button>
-        }
-      />
+      <ImageViewer images={pictures} index={index} onIndexChange={setIndex} />
     </div>
   )
 }

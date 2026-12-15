@@ -323,8 +323,8 @@ for (const engine of [chromium, webkit]) {
       failed = true
     }
   }
-  // A picture is whole between the two rows of the viewer, at most its own
-  // size, and the buttons stay on the screen.
+  // A picture is whole inside the window with a margin, at most its own
+  // size, and beside it or Escape closes; the arrow keys go through several.
   for (const [width, height] of [
     [1280, 800],
     [390, 844],
@@ -332,27 +332,23 @@ for (const engine of [chromium, webkit]) {
   ]) {
     await desktop.setViewportSize({ width, height })
     await desktop.goto(`http://127.0.0.1:${port}/image-viewer`)
-    for (const name of ["直長截圖.png", "橫寬照片.jpg", "小圖示.png"]) {
-      await desktop.getByRole("button", { name }).click()
-      const viewer = desktop.locator('[data-slot="image-viewer"]')
-      await viewer.locator("img").waitFor()
-      const wrong = await viewer.evaluate((root) => {
-        const img = root.querySelector("img")!
-        const box = (el: Element) => el.getBoundingClientRect()
-        const i = box(img)
-        const stage = box(
-          root.querySelector('[data-slot="image-viewer-stage"]')!
-        )
+    const viewer = desktop.locator('[data-slot="image-viewer"]')
+    const names = ["直長截圖", "橫寬照片", "小圖示"]
+    await desktop.getByRole("button", { name: names[0] }).click()
+    for (const name of names) {
+      await viewer.getByRole("img", { name }).waitFor()
+      await desktop.evaluate(() =>
+        Promise.allSettled(document.getAnimations().map((a) => a.finished))
+      )
+      const wrong = await viewer.locator("img").evaluate((node) => {
+        const img = node as HTMLImageElement
+        const i = img.getBoundingClientRect()
         const ratio = img.naturalWidth / img.naturalHeight
         return [
-          (i.top < stage.top - 1 || i.bottom > stage.bottom + 1) && "too tall",
-          (i.left < stage.left - 1 || i.right > stage.right + 1) && "too wide",
+          (i.top < 15 || i.bottom > innerHeight - 15) && "too tall",
+          (i.left < 15 || i.right > innerWidth - 15) && "too wide",
           i.width > img.naturalWidth + 1 && "enlarged",
           Math.abs(i.width - i.height * ratio) > 2 && "squeezed",
-          [...root.querySelectorAll("header button, footer a")].some((b) => {
-            const r = box(b)
-            return r.top < 0 || r.bottom > innerHeight || r.right > innerWidth
-          }) && "a button is off the screen",
         ].filter(Boolean)
       })
       if (wrong.length) {
@@ -361,9 +357,65 @@ for (const engine of [chromium, webkit]) {
         )
         failed = true
       }
-      await desktop.keyboard.press("Escape")
-      await viewer.waitFor({ state: "detached" })
+      await desktop.keyboard.press("ArrowRight")
     }
+    await desktop.keyboard.press("Escape")
+    await viewer.waitFor({ state: "detached" })
+    await desktop.getByRole("button", { name: names[2] }).click()
+    await viewer.waitFor()
+    await desktop.mouse.click(width / 2, height - 60)
+    await viewer.waitFor({ state: "detached" })
+  }
+  // With the panel open, the three columns end inside their frame at every
+  // width, whatever a message holds.
+  for (const width of [1024, 1280, 1440, 1770, 1920]) {
+    await desktop.setViewportSize({ width, height: 900 })
+    await desktop.goto(`http://127.0.0.1:${port}/chat-layout`)
+    const layout = desktop.locator('[data-slot="chat-layout"]')
+    await layout.locator("aside").waitFor()
+    const past = await layout.evaluate((frame) => {
+      const body = frame.querySelector('[data-slot="message"] p')
+      if (body) body.textContent = "x".repeat(600)
+      const edge = frame.getBoundingClientRect().right
+      return [...frame.children]
+        .filter((e) => e.getBoundingClientRect().right > edge + 1)
+        .map((e) => e.tagName.toLowerCase())
+    })
+    if (past.length) {
+      console.error(
+        `${engine.name()} /chat-layout at ${width}: past the right edge: ${past.join(", ")}`
+      )
+      failed = true
+    }
+  }
+  // The menu of a message hangs from its bar: a gap, the same right edge,
+  // the same corner.
+  await desktop.setViewportSize({ width: 1280, height: 844 })
+  await desktop.goto(`http://127.0.0.1:${port}/message-list`)
+  const more = desktop.getByRole("button", { name: "更多動作" }).first()
+  await more.waitFor({ state: "attached" })
+  await more.focus()
+  await desktop.keyboard.press("Enter")
+  await desktop.getByRole("menuitem").first().waitFor()
+  await desktop.evaluate(() =>
+    Promise.allSettled(document.getAnimations().map((a) => a.finished))
+  )
+  const hung = await more.evaluate((button) => {
+    const bar = button.closest('[data-slot="message-actions"]')!
+    const menu = document.querySelector('[data-slot="dropdown-menu-content"]')!
+    const b = bar.getBoundingClientRect()
+    const m = menu.getBoundingClientRect()
+    return {
+      gap: Math.round(Math.max(m.top - b.bottom, b.top - m.bottom)),
+      right: Math.round(m.right - b.right),
+      corners: [bar, menu].map((e) => getComputedStyle(e).borderRadius),
+    }
+  })
+  if (hung.gap !== 4 || hung.right || hung.corners[0] !== hung.corners[1]) {
+    console.error(
+      `${engine.name()} /message-list: the menu does not line up with its bar (${JSON.stringify(hung)})`
+    )
+    failed = true
   }
   await desktop.close()
   // One frame per surface (DESIGN.md, Radius): inside a dialog, no control

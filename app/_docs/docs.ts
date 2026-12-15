@@ -227,7 +227,7 @@ export const docs: Doc[] = [
     group: "區塊",
     slug: "image-viewer",
     title: "圖片檢視",
-    description: "一張圖鋪滿畫面，永遠看得到整張，也擋不到按鈕。",
+    description: "暗下來的畫面上只有圖片，永遠看得到整張，左右切換。",
     item: "image-viewer",
   },
   {

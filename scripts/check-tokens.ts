@@ -58,10 +58,19 @@ const patterns = [
 // rounded-surface is the radius of an overlay with p-6 around controls
 // (DESIGN.md, Corners); anything inside one, or on a page, is a control,
 // a menu or a pill.
-const surfaces = ["dialog.tsx", "alert-dialog.tsx", "sonner.tsx"]
+const surfaces = ["dialog.tsx", "alert-dialog.tsx"]
 const surfacePattern = {
   name: "rounded-surface outside an overlay (use rounded-control)",
   regex: /\brounded-surface\b/g,
+}
+
+// A small floating surface takes floatingClassName (lib/floating.ts), so
+// menus, popovers, bars and toasts share one corner, border, shadow and
+// padding. A name plate on a video tile (call.tsx) is frosted but no surface.
+const frosted = [...surfaces, "floating.ts", "call.tsx"]
+const floatingPattern = {
+  name: "floating surface of its own (use floatingClassName)",
+  regex: /\bbg-overlay\b/g,
 }
 
 // Layer 1 (the page) groups by spacing and dividers only.
@@ -96,6 +105,9 @@ for (const root of roots) {
       ...(surfaces.some((name) => path.endsWith(`/${name}`))
         ? []
         : [surfacePattern]),
+      ...(frosted.some((name) => path.endsWith(`/${name}`))
+        ? []
+        : [floatingPattern]),
     ]
     lines.forEach((line, index) => {
       for (const { name, regex } of rules) {
