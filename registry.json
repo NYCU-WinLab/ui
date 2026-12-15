@@ -1295,6 +1295,26 @@
       ]
     },
     {
+      "name": "announcement",
+      "type": "registry:block",
+      "title": "Announcement",
+      "description": "A lab announcement inside a chat message: label, title and text in one card whose whole frame is primary until read, with a read count for its author.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/utils.json",
+        "https://ui.winlab.tw/r/badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/blocks/announcement/announcement.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "composer",
       "type": "registry:block",
       "title": "Composer",

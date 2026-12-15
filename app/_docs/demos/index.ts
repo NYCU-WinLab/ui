@@ -17,6 +17,7 @@ import { Demo as DatePickerDemo } from "@/app/_docs/demos/date-picker"
 import { Demo as Wide } from "@/app/_docs/demos/wide"
 import { Demo as ChatLayoutDemo } from "@/app/_docs/demos/chat-layout"
 import { Demo as ChannelListDemo } from "@/app/_docs/demos/channel-list"
+import { Demo as AnnouncementDemo } from "@/app/_docs/demos/announcement"
 import { Demo as MessageListDemo } from "@/app/_docs/demos/message-list"
 import { Demo as ComposerDemo } from "@/app/_docs/demos/composer"
 import { Demo as MemberListDemo } from "@/app/_docs/demos/member-list"
@@ -130,6 +131,7 @@ export const demos: Record<string, ComponentType> = {
   "chat-layout": ChatLayoutDemo,
   "channel-list": ChannelListDemo,
   "message-list": MessageListDemo,
+  announcement: AnnouncementDemo,
   composer: ComposerDemo,
   "member-list": MemberListDemo,
 }
