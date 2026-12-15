@@ -116,9 +116,10 @@ A settings page is made of `settings-list` rows. The name is on the left, one co
 | Turns something on or off | `SettingsSwitch`. It saves itself |
 | Picks one of a few | `SettingsSelect`. It saves itself; every one has the same width |
 | Acts on a thing they own (a device, an agent, a key, a webhook) | `row-menu`, even for a single action |
-| Types a value | A button or a menu item that opens a `form-dialog`, never a field in the row |
+| Types a short value (a few characters, a name) | An input at the row's end, as wide as a select. It saves on Enter or when it loses focus; there is no save button |
+| Types a longer value, or several together | A button or a menu item that opens a `form-dialog` |
 
-- Never a text button or a link for an action, and never two buttons in a row.
+- A text button only opens a dialog (簽名, 設定). Never a link for an action, and never two buttons in a row.
 - An action names its object: 移除這台裝置的通知, 撤銷這把金鑰, not 移除. The same word never means two things on a page.
 - What removes or stops a thing is the last item of its menu, after a separator, and asks first in a `confirm-dialog`. There is no red on the page.
 - At most one primary button in a section: the one that adds a thing (新增 agent).
