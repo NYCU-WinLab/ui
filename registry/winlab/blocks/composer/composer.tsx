@@ -217,11 +217,19 @@ function Composer({
           }}
           className="max-h-48 min-h-10 flex-1 resize-none border-0 bg-transparent focus-visible:ring-0 dark:bg-transparent"
         />
+        {/* Quiet until this box has text: with a thread open beside the
+            channel, only the composer being written in shows a primary
+            button. */}
         <button
           type="submit"
           aria-label={pending ? "送出中" : "送出"}
           disabled={!body.trim() || pending || disabled}
-          className="flex size-10 shrink-0 items-center justify-center rounded-control bg-primary text-primary-foreground transition-colors duration-state outline-none hover:bg-primary/90 focus-visible:ring-3 focus-visible:ring-primary/50 disabled:bg-muted disabled:text-muted-foreground [&_svg]:size-5"
+          className={cn(
+            "flex size-10 shrink-0 items-center justify-center rounded-control transition-colors duration-state outline-none focus-visible:ring-3 focus-visible:ring-primary/50 [&_svg]:size-5",
+            body.trim()
+              ? "bg-primary text-primary-foreground hover:bg-primary/90"
+              : "bg-muted text-muted-foreground"
+          )}
         >
           <ArrowUpIcon />
         </button>
