@@ -64,7 +64,7 @@
   --color-overlay: var(--overlay);
   --radius-control: var(--radius);
   --radius-menu: calc(var(--radius) + 0.25rem);
-  --radius-surface: calc(var(--radius) + 1.5rem);
+  --radius-surface: calc(var(--radius) + 1rem);
 }
 
 :root {

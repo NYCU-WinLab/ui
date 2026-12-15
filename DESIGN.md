@@ -165,7 +165,7 @@ Radii are concentric: an outer corner equals the inner corner plus the padding b
 |---------|-------|-----|
 | `rounded-control` | `--radius` (16px) | Buttons, inputs, select triggers, menu items |
 | `rounded-menu` | control + 4px | Menus, bars and toasts with `p-1` around control-radius items |
-| `rounded-surface` | control + 24px | Dialogs with `p-6` around controls |
+| `rounded-surface` | control + 16px | Dialogs with `p-4` around controls |
 | `rounded-full` | pill / circle | Badges, switches, checkboxes, avatars |
 
 Every corner is an ordinary round corner. No `corner-shape: squircle`: Chromium draws it and Safari does not, so the same radius looks smaller in one browser than the other.
