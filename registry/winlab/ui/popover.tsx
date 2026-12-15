@@ -14,7 +14,10 @@ function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props) {
 
 // A layer-2 menu surface: frosted glass, p-1 around control-radius content.
 // For a combobox, use ComboboxContent: at least the trigger's width.
+// anchor: what it lines up with when that is more than its trigger, such as
+// the whole bar a button sits in.
 function PopoverContent({
+  anchor,
   className,
   align = "start",
   alignOffset = 0,
@@ -24,11 +27,12 @@ function PopoverContent({
 }: PopoverPrimitive.Popup.Props &
   Pick<
     PopoverPrimitive.Positioner.Props,
-    "align" | "alignOffset" | "side" | "sideOffset"
+    "anchor" | "align" | "alignOffset" | "side" | "sideOffset"
   >) {
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Positioner
+        anchor={anchor}
         align={align}
         alignOffset={alignOffset}
         side={side}

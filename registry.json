@@ -1292,10 +1292,57 @@
       ]
     },
     {
+      "name": "emoji-picker",
+      "type": "registry:block",
+      "title": "Emoji Picker",
+      "description": "Every emoji in a grid, searched by its Traditional Chinese or English name, with the arrow keys; for a popover or a dialog. The names load when it first opens.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/blocks/emoji-picker/emoji-picker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/winlab/blocks/emoji-picker/emoji-data.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "reactions",
+      "type": "registry:block",
+      "title": "Reactions",
+      "description": "Emoji on a message: chips with a count and who reacted, and a row of common emoji that opens the whole picker.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/utils.json",
+        "https://ui.winlab.tw/r/dialog.json",
+        "https://ui.winlab.tw/r/dropdown-menu.json",
+        "https://ui.winlab.tw/r/emoji-picker.json",
+        "https://ui.winlab.tw/r/popover.json",
+        "https://ui.winlab.tw/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/blocks/reactions/reactions.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "message-list",
       "type": "registry:block",
       "title": "Message List",
-      "description": "Chat messages: runs by one author grouped, day and new-message lines, hover actions with a menu that a long press opens on a touch screen, replies that quote the message they answer, and mentions.",
+      "description": "Chat messages: runs by one author grouped, day and new-message lines, hover actions with a menu that a long press opens on a touch screen, replies that quote the message they answer, mentions and emoji reactions.",
       "dependencies": [
         "cn",
         "lucide-react"
@@ -1306,7 +1353,8 @@
         "https://ui.winlab.tw/r/avatar.json",
         "https://ui.winlab.tw/r/dropdown-menu.json",
         "https://ui.winlab.tw/r/tooltip.json",
-        "https://ui.winlab.tw/r/name-line.json"
+        "https://ui.winlab.tw/r/name-line.json",
+        "https://ui.winlab.tw/r/reactions.json"
       ],
       "files": [
         {

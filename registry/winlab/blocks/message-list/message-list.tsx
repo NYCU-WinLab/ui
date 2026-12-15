@@ -25,6 +25,14 @@ import {
 } from "@/registry/winlab/ui/tooltip"
 import { NameLine } from "@/registry/winlab/blocks/name-line/name-line"
 import { floatingClassName } from "@/registry/winlab/lib/floating"
+import {
+  ReactionButton,
+  ReactionChips,
+  ReactionDialog,
+  ReactionMenuRow,
+  type OnReact,
+  type Reaction,
+} from "@/registry/winlab/blocks/reactions/reactions"
 import { cn } from "@/registry/winlab/lib/utils"
 
 // Messages read top to bottom, newest last. The list opens at the "new messages"
@@ -188,6 +196,8 @@ function Message({
   deleted = false,
   actions = [],
   quote,
+  reactions = [],
+  onReact,
   className,
   children,
 }: {
@@ -206,11 +216,17 @@ function Message({
   actions?: MessageAction[]
   /** What it answers, above the text (ReplyQuote). */
   quote?: React.ReactNode
+  /** The emoji on it, under the text. */
+  reactions?: Reaction[]
+  /** With it, the reader can react: a button in the bar, a row of emoji on
+   * top of the long-press menu, and the chips can be pressed. */
+  onReact?: OnReact
   className?: string
   children?: React.ReactNode
 }) {
   const head = !grouped || !!title
   const live = !deleted
+  const [picking, setPicking] = React.useState(false)
   const text = React.useRef<HTMLDivElement>(null)
   const menu: MessageAction[] = live
     ? [
@@ -348,19 +364,45 @@ function Message({
               <span className="text-muted-foreground">（已編輯）</span>
             )}
           </div>
+          {live && <ReactionChips reactions={reactions} onReact={onReact} />}
         </div>
       </div>
-      {live && actions.length > 0 && <MessageActions actions={actions} />}
+      {live && (actions.length > 0 || onReact) && (
+        <MessageActions
+          actions={actions}
+          reactions={reactions}
+          onReact={onReact}
+        />
+      )}
     </article>
   )
   if (!live) return article
   return (
-    <ContextMenu>
-      <ContextMenuTrigger render={article} />
-      <ContextMenuContent>
-        <MenuItems actions={menu} />
-      </ContextMenuContent>
-    </ContextMenu>
+    <>
+      <ContextMenu>
+        <ContextMenuTrigger render={article} />
+        <ContextMenuContent>
+          {onReact && (
+            <>
+              <ReactionMenuRow
+                reactions={reactions}
+                onReact={onReact}
+                onMore={() => setPicking(true)}
+              />
+              <DropdownMenuSeparator />
+            </>
+          )}
+          <MenuItems actions={menu} />
+        </ContextMenuContent>
+      </ContextMenu>
+      {onReact && (
+        <ReactionDialog
+          open={picking}
+          onOpenChange={setPicking}
+          onReact={onReact}
+        />
+      )}
+    </>
   )
 }
 
@@ -395,7 +437,15 @@ function MenuItems({ actions }: { actions: MessageAction[] }) {
 // would cut the bar at the row's corners); the list stops a swipe at its
 // own edge. The row is above its neighbours while the bar shows, and a hidden
 // bar takes no pointer, since it lies over the row before.
-function MessageActions({ actions }: { actions: MessageAction[] }) {
+function MessageActions({
+  actions,
+  reactions,
+  onReact,
+}: {
+  actions: MessageAction[]
+  reactions: Reaction[]
+  onReact?: OnReact
+}) {
   // For a mouse or a keyboard only: a touch screen never draws this bar
   // (pointer-coarse:hidden), a long press opens the same menu there.
   const quick = actions.filter((a) => !a.destructive && !a.menuOnly).slice(0, 2)
@@ -416,6 +466,14 @@ function MessageActions({ actions }: { actions: MessageAction[] }) {
           "sticky top-0 flex items-center opacity-0 transition-opacity duration-state group-focus-within/message:pointer-events-auto group-focus-within/message:opacity-100 group-hover/message:pointer-events-auto group-hover/message:opacity-100 has-data-popup-open:pointer-events-auto has-data-popup-open:opacity-100"
         )}
       >
+        {onReact && (
+          <ReactionButton
+            reactions={reactions}
+            onReact={onReact}
+            anchor={bar}
+            className={button}
+          />
+        )}
         {quick.map((action) => (
           <Tooltip key={action.label}>
             <TooltipTrigger

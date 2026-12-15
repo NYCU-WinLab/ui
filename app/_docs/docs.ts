@@ -151,6 +151,20 @@ export const docs: Doc[] = [
   },
   {
     group: "區塊",
+    slug: "emoji-picker",
+    title: "表情選擇器",
+    description: "用中文或英文名稱找表情，方向鍵移動，Enter 選。",
+    item: "emoji-picker",
+  },
+  {
+    group: "區塊",
+    slug: "reactions",
+    title: "表情回應",
+    description: "訊息下方的表情和人數，按一下加入或收回，停在上面看是誰。",
+    item: "reactions",
+  },
+  {
+    group: "區塊",
     slug: "message-list",
     title: "訊息清單",
     description:
