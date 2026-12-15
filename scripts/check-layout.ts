@@ -114,13 +114,6 @@ for (const engine of [chromium, webkit]) {
     for (let i = 0; i < (await rows.count()); i++)
       for (const place of ["rest", "top"]) {
         const row = rows.nth(i)
-        await row.evaluate((el, top) => {
-          const list = el.closest<HTMLElement>('[data-slot="message-list"]')!
-          list.scrollIntoView({ block: "center" })
-          const gap =
-            el.getBoundingClientRect().top - list.getBoundingClientRect().top
-          list.scrollTop += top ? gap : gap - list.clientHeight / 2
-        }, place === "top")
         const isWhole = (el: Element) => {
           const bar = el.querySelector('[data-slot="message-actions"]')!
           // WebKit paints a clip that elementFromPoint does not report.
@@ -140,10 +133,17 @@ for (const engine of [chromium, webkit]) {
             [b.right - 2, y],
           ].every(([px, py]) => bar.contains(document.elementFromPoint(px, py)))
         }
-        // Point again, where the row is now, if it is not whole at once: the
-        // page may still settle. A bar that is cut stays cut.
+        // Scroll and point again if it is not whole at once: the page may
+        // still settle (the list opens at its new messages). A bar that is cut stays cut.
         let whole = false
         for (let turn = 0; turn < 10 && !whole; turn++) {
+          await row.evaluate((el, top) => {
+            const list = el.closest<HTMLElement>('[data-slot="message-list"]')!
+            list.scrollIntoView({ block: "center" })
+            const gap =
+              el.getBoundingClientRect().top - list.getBoundingClientRect().top
+            list.scrollTop += top ? gap : gap - list.clientHeight / 2
+          }, place === "top")
           await desk.mouse.move(0, 0)
           const box = (await row.boundingBox())!
           await desk.mouse.move(box.x + 80, box.y + box.height / 2)
@@ -152,6 +152,27 @@ for (const engine of [chromium, webkit]) {
         }
         if (!whole) cut.push(`${i} ${place}`)
       }
+    // The menu of the bar never repeats what the bar shows.
+    for (let i = 0; i < (await rows.count()); i++) {
+      const bar = rows.nth(i).locator('[data-slot="message-actions"]')
+      const shown = await bar
+        .getByRole("button")
+        .evaluateAll((all) => all.map((b) => b.getAttribute("aria-label")))
+      if (!shown.includes("更多動作")) continue
+      await rows.nth(i).hover()
+      await bar.getByRole("button", { name: "更多動作" }).click()
+      await desk.getByRole("menuitem").first().waitFor()
+      const items = await desk.getByRole("menuitem").allInnerTexts()
+      await desk.keyboard.press("Escape")
+      await desk.getByRole("menu").waitFor({ state: "detached" })
+      const twice = items.filter((item) => shown.includes(item.trim()))
+      if (twice.length || !items.length) {
+        console.error(
+          `${engine.name()} /message-list at ${width}px: message ${i} offers ${twice.join(", ") || "an empty menu"} in the bar and the menu`
+        )
+        failed = true
+      }
+    }
     if (cut.length || !(await rows.count())) {
       console.error(
         `${engine.name()} /message-list at ${width}px: the actions of messages are cut off (${cut.join(", ")})`
@@ -250,6 +271,101 @@ for (const engine of [chromium, webkit]) {
     )
     failed = true
   }
+  // A box in a box (DESIGN.md, Radius): the same gap above, below and beside
+  // it, and the outer corner minus that gap as its own.
+  const desktop = await browser.newPage({
+    viewport: { width: 1280, height: 844 },
+  })
+  for (const [path, outer, inner] of [
+    [
+      "attachment",
+      '[data-slot="attachment"]',
+      '[data-slot="attachment-media"], [data-slot="attachment-action"]',
+    ],
+    ["composer", '[data-slot="composer"] .rounded-menu', "button"],
+    ["message-list", '[data-slot="message-actions"]', "button"],
+  ]) {
+    await desktop.goto(`http://127.0.0.1:${port}/${path}`)
+    await desktop.waitForSelector(outer, { state: "attached" })
+    const { count, off } = await desktop.evaluate(
+      ([outer, inner]) => {
+        const off: string[] = []
+        let count = 0
+        for (const frame of document.querySelectorAll<HTMLElement>(outer)) {
+          const boxes = [...frame.querySelectorAll<HTMLElement>(inner)].filter(
+            (box) => box.offsetWidth
+          )
+          if (!boxes.length) continue
+          const o = frame.getBoundingClientRect()
+          const corner = parseFloat(getComputedStyle(frame).borderRadius)
+          for (const box of new Set([boxes[0], boxes.at(-1)!])) {
+            count++
+            const b = box.getBoundingClientRect()
+            const side = Math.min(b.left - o.left, o.right - b.right)
+            const gaps = [b.top - o.top, o.bottom - b.bottom, side]
+            const own = parseFloat(getComputedStyle(box).borderRadius)
+            if (
+              Math.max(...gaps) - Math.min(...gaps) > 1 ||
+              // The outline is 1px of the gap.
+              Math.abs(corner - side - own) > 1.5
+            )
+              off.push(`${gaps.map(Math.round)} corner ${corner}/${own}`)
+          }
+        }
+        return { count, off }
+      },
+      [outer, inner]
+    )
+    if (!count || off.length) {
+      console.error(
+        `${engine.name()} /${path}: a box is not concentric with its frame (${off.join("; ") || "none found"})`
+      )
+      failed = true
+    }
+  }
+  // A picture is whole between the two rows of the viewer, at most its own
+  // size, and the buttons stay on the screen.
+  for (const [width, height] of [
+    [1280, 800],
+    [390, 844],
+    [844, 390],
+  ]) {
+    await desktop.setViewportSize({ width, height })
+    await desktop.goto(`http://127.0.0.1:${port}/image-viewer`)
+    for (const name of ["直長截圖.png", "橫寬照片.jpg", "小圖示.png"]) {
+      await desktop.getByRole("button", { name }).click()
+      const viewer = desktop.locator('[data-slot="image-viewer"]')
+      await viewer.locator("img").waitFor()
+      const wrong = await viewer.evaluate((root) => {
+        const img = root.querySelector("img")!
+        const box = (el: Element) => el.getBoundingClientRect()
+        const i = box(img)
+        const stage = box(
+          root.querySelector('[data-slot="image-viewer-stage"]')!
+        )
+        const ratio = img.naturalWidth / img.naturalHeight
+        return [
+          (i.top < stage.top - 1 || i.bottom > stage.bottom + 1) && "too tall",
+          (i.left < stage.left - 1 || i.right > stage.right + 1) && "too wide",
+          i.width > img.naturalWidth + 1 && "enlarged",
+          Math.abs(i.width - i.height * ratio) > 2 && "squeezed",
+          [...root.querySelectorAll("header button, footer a")].some((b) => {
+            const r = box(b)
+            return r.top < 0 || r.bottom > innerHeight || r.right > innerWidth
+          }) && "a button is off the screen",
+        ].filter(Boolean)
+      })
+      if (wrong.length) {
+        console.error(
+          `${engine.name()} /image-viewer at ${width}x${height}, ${name}: ${wrong.join(", ")}`
+        )
+        failed = true
+      }
+      await desktop.keyboard.press("Escape")
+      await viewer.waitFor({ state: "detached" })
+    }
+  }
+  await desktop.close()
   // One frame per surface (DESIGN.md, Radius): inside a dialog, no control
   // draws a full border of its own around the search input or results.
   await page.goto(`http://127.0.0.1:${port}/command-dialog`)
