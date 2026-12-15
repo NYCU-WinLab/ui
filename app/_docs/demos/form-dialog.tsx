@@ -24,6 +24,9 @@ export function Demo() {
       <FormField label="金額" required>
         <Input name="amount" type="number" inputMode="numeric" />
       </FormField>
+      <FormField label="日期" required>
+        <Input name="date" type="date" />
+      </FormField>
       <FormField label="備註（簽核人看得到）">
         <Textarea name="note" />
       </FormField>
