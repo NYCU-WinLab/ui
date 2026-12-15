@@ -1318,7 +1318,7 @@
       "name": "composer",
       "type": "registry:block",
       "title": "Composer",
-      "description": "The compact message box of chat: grows with the text, Enter sends (never while an input method composes), @ opens a list of people and agents; pasted files go to onFiles, and the files waiting to be sent and the message being answered show above it.",
+      "description": "The compact message box of chat: grows with the text, Enter sends (never while an input method composes), @ opens a list of people and agents; pasted files go to onFiles, and the files waiting to be sent and the message being answered show above it. With draft, unsent text survives a reload.",
       "dependencies": [
         "cn",
         "lucide-react"

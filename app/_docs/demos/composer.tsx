@@ -14,6 +14,7 @@ export function Demo() {
     <div className="flex h-80 w-full flex-col justify-end">
       <Composer
         placeholder="傳訊息"
+        draft="demo"
         mentions={mentionable}
         replyTo={
           replying
