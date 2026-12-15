@@ -77,6 +77,8 @@ The interface is flat and has exactly two layers.
 | 1. Page | Everything that is on the page when it loads: titles, text, lists, tables, long forms | None. No borders around groups, no shadows, no card backgrounds |
 | 2. Overlay | Anything called up on top of the page: `dialog`, `alert-dialog`, the `select` menu, popovers and menus | The `overlay` fill (the background at 85%) over frosted glass (`bg-overlay backdrop-blur-md`, 12px), a border, a shadow, `rounded-surface` or `rounded-menu`, so fields stay legible over any page. The dialog backdrop is frosted glass with no fill |
 
+- Small floating surfaces (menus, select lists, popovers, tool bars, the actions of a message, toasts) are one recipe, `floatingClassName` in `lib/floating.ts`: the menu corner, a border, one shadow, 4px around 40px controls. None draws its own; `tokens:check` rejects `bg-overlay` anywhere else. A menu opened from a bar hangs from the bar (`anchor`), 4px below it, with the same right edge.
+- A picture opens as a lightbox (`image-viewer`): the picture alone on the dimmed, frosted page. Its actions (download, remove) live where the picture was opened from, in the message menu or on the file card.
 - Group page content with spacing and, where a line helps, a divider (`border-t` / `border-b`). Never wrap a group in a frame. Where another kit would use a card, use `section`: a divider above, the group's title and its actions.
 - The one exception is a grid of equal things a member acts on one at a time, such as the ports of a switch or the machines in a rack: each is a `card` (a border and `rounded-control`, no fill, no shadow), and the current one has the `foreground` border. Records, settings and anything read top to bottom stay rows.
 - Every pick-a-value control (select, combobox) looks like an input when closed: one shared trigger class. Never use a button as a field.
@@ -140,8 +142,8 @@ Radii are concentric: an outer corner equals the inner corner plus the padding b
 | Utility | Value | Use |
 |---------|-------|-----|
 | `rounded-control` | `--radius` (16px) | Buttons, inputs, select triggers, menu items |
-| `rounded-menu` | control + 4px | Menus with `p-1` around control-radius items |
-| `rounded-surface` | control + 24px | Dialogs and toasts with `p-6` around controls |
+| `rounded-menu` | control + 4px | Menus, bars and toasts with `p-1` around control-radius items |
+| `rounded-surface` | control + 24px | Dialogs with `p-6` around controls |
 | `rounded-full` | pill / circle | Badges, switches, checkboxes, avatars |
 
 Every corner is an ordinary round corner. No `corner-shape: squircle`: Chromium draws it and Safari does not, so the same radius looks smaller in one browser than the other.

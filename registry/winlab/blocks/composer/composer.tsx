@@ -16,6 +16,7 @@ import {
 } from "@/registry/winlab/ui/dropdown-menu"
 import { Textarea } from "@/registry/winlab/ui/textarea"
 import { NameLine } from "@/registry/winlab/blocks/name-line/name-line"
+import { floatingClassName } from "@/registry/winlab/lib/floating"
 import { cn } from "@/registry/winlab/lib/utils"
 
 /** One entry of the + menu. onSelect may open the caller's own dialog or
@@ -212,7 +213,10 @@ function Composer({
           id={listId}
           role="listbox"
           aria-label="提到"
-          className="absolute inset-x-0 bottom-full z-50 mb-2 flex flex-col rounded-menu border border-border bg-overlay p-1 shadow-lg backdrop-blur-md"
+          className={cn(
+            floatingClassName,
+            "absolute inset-x-0 bottom-full z-50 mb-2 flex flex-col"
+          )}
         >
           {found.map((m, index) => (
             <li

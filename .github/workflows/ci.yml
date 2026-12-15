@@ -79,10 +79,11 @@ jobs:
           bunx shadcn@latest add http://localhost:8099/r/select.json http://localhost:8099/r/table.json -y -o
           ! grep -q 'text-sm' components/ui/select.tsx components/ui/table.tsx
           bunx shadcn@latest add http://localhost:8099/r/popover.json http://localhost:8099/r/command.json -y -o
-          grep -q 'rounded-menu' components/ui/popover.tsx
+          grep -q 'rounded-menu' lib/floating.ts
+          grep -q 'floatingClassName' components/ui/popover.tsx
           grep -q 'cmdk' package.json
           bunx shadcn@latest add http://localhost:8099/r/dropdown-menu.json -y -o
-          grep -q 'rounded-menu' components/ui/dropdown-menu.tsx
+          grep -q 'floatingClassName' components/ui/dropdown-menu.tsx
           bunx shadcn@latest add http://localhost:8099/r/checkbox.json http://localhost:8099/r/switch.json -y -o
           grep -q 'rounded-full' components/ui/checkbox.tsx
           bunx shadcn@latest add http://localhost:8099/r/tabs.json http://localhost:8099/r/avatar.json http://localhost:8099/r/tooltip.json http://localhost:8099/r/separator.json http://localhost:8099/r/collapsible.json -y -o
