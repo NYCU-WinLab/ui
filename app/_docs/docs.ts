@@ -202,6 +202,14 @@ export const docs: Doc[] = [
   },
   {
     group: "區塊",
+    slug: "task-card",
+    title: "工單卡片",
+    description:
+      "聊天裡的工單：狀態、主旨、內容，下面是期限與負責人；過期的期限變色，完成或取消的主旨變淡。",
+    item: "task-card",
+  },
+  {
+    group: "區塊",
     slug: "composer",
     title: "輸入框",
     description:
