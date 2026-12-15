@@ -190,7 +190,7 @@ function Message({
         ) : (
           <time
             dateTime={dateTime}
-            className="block text-right text-muted-foreground tabular-nums opacity-0 group-focus-within/message:opacity-100 group-hover/message:opacity-100"
+            className="block text-right text-muted-foreground tabular-nums opacity-0 group-focus-within/message:opacity-100 group-hover/message:opacity-100 pointer-coarse:opacity-100"
           >
             {time}
           </time>
@@ -304,7 +304,7 @@ function MessageThread({
     <Link
       href={href}
       scroll={false}
-      className="-mx-1 inline-flex items-center gap-2 rounded-control px-1 py-1 font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+      className="-mx-1 inline-flex items-center gap-2 rounded-control px-1 py-1 font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:min-h-10"
     >
       {count} 則回覆
       {last && (
