@@ -26,6 +26,7 @@ import {
   type Mentionable,
 } from "@/registry/winlab/blocks/composer/composer"
 import { MemberList } from "@/registry/winlab/blocks/member-list/member-list"
+import { NameLine } from "@/registry/winlab/blocks/name-line/name-line"
 import {
   DayDivider,
   Mention,
@@ -112,6 +113,11 @@ export function DemoChannels({ filter = true }: { filter?: boolean }) {
         }
       >
         <ChannelItem href="#dm" icon={<UserIcon />} label="助理" />
+        <ChannelItem
+          href="#agent"
+          icon={<UserIcon />}
+          label={<NameLine name="Scout" owner={owner} />}
+        />
         <ChannelItem
           href="#task"
           icon={<ListTodoIcon />}

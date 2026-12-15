@@ -389,6 +389,8 @@ function MenuItems({ actions }: { actions: MessageAction[] }) {
 }
 
 function MessageActions({ actions }: { actions: MessageAction[] }) {
+  // For a mouse or a keyboard only: a touch screen never draws this bar
+  // (pointer-coarse:hidden), a long press opens the same menu there.
   const quick = actions.filter((a) => !a.destructive && !a.menuOnly).slice(0, 2)
   const button =
     "flex size-8 items-center justify-center rounded-control text-muted-foreground transition-colors duration-state outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-4"
