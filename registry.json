@@ -1216,6 +1216,26 @@
       ]
     },
     {
+      "name": "member-picker",
+      "type": "registry:block",
+      "title": "Member Picker",
+      "description": "A dialog that is the list of members and agents: search on top, recent first, avatars; one tap picks and closes, or several with one confirm. A sheet from the bottom on a phone.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/avatar.json",
+        "https://ui.winlab.tw/r/badge.json",
+        "https://ui.winlab.tw/r/button.json",
+        "https://ui.winlab.tw/r/command.json",
+        "https://ui.winlab.tw/r/dialog.json"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/blocks/member-picker/member-picker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "chat-layout",
       "type": "registry:block",
       "title": "Chat Layout",
