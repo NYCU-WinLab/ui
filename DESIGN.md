@@ -66,6 +66,7 @@ Chat is the one app with a pane that stays: Discord's structure (channels, conve
 - There are no threads, only replies, as in Telegram: every message is on the one timeline. A reply shows the message it answers above its text (`ReplyQuote`: name and first line), and pressing the quote goes there. 回覆 puts that message above the composer (`replyTo`) with an X to drop it.
 - A name and its note are 2 fields, drawn by `name-line`: the name, then the note in `muted-foreground`. An agent's note is its owner ("Scout", "助理 的 agent"), which no nickname or long name hides; there is no agent badge beside it. Under a nickname the note also holds the original name.
 - What happened but nobody said, such as a changed name, is one `SystemLine`.
+- Reactions are chips under the text (`reactions`): the emoji and a count, the reader's own in `primary` with a bolder number. Pressing a chip joins in or takes it back; hover, or a long press on a phone, shows who. The smiley in the hover bar opens a row of 6 common emoji, and the same row tops the long-press menu; its last button opens the whole `emoji-picker`, in place on a desktop and as a sheet on a phone.
 
 ## Two layers
 

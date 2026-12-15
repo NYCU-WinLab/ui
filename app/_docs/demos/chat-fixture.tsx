@@ -36,6 +36,7 @@ import {
   ReplyQuote,
   SystemLine,
 } from "@/registry/winlab/blocks/message-list/message-list"
+import type { Reaction } from "@/registry/winlab/blocks/reactions/reactions"
 import { Badge } from "@/registry/winlab/ui/badge"
 import { Button } from "@/registry/winlab/ui/button"
 import { Tabs, TabsList, TabsTrigger } from "@/registry/winlab/ui/tabs"
@@ -65,6 +66,38 @@ const actions = (mine: boolean) => [
       ]
     : []),
 ]
+/** Reactions that answer a press, starting from what is given. */
+export function useDemoReactions(start: Reaction[] = []) {
+  const [reactions, setReactions] = React.useState(start)
+  const onReact = (emoji: string, on: boolean) =>
+    setReactions((now) => {
+      const it = now.find((r) => r.emoji === emoji)
+      if (!it)
+        return on
+          ? [...now, { emoji, count: 1, mine: true, people: ["助理"] }]
+          : now
+      if (it.mine === on) return now
+      const next = {
+        ...it,
+        mine: on,
+        count: it.count + (on ? 1 : -1),
+        people: on
+          ? [...it.people, "助理"]
+          : it.people.filter((name) => name !== "助理"),
+      }
+      return now.map((r) => (r === it ? next : r)).filter((r) => r.count > 0)
+    })
+  return { reactions, onReact }
+}
+
+/** A message whose reactions can be tried. */
+function Reacted({
+  start,
+  ...props
+}: React.ComponentProps<typeof Message> & { start?: Reaction[] }) {
+  return <Message {...props} {...useDemoReactions(start)} />
+}
+
 const send = async () => {
   toast("已送出（示範）")
   return true
@@ -134,26 +167,35 @@ export function DemoMessages() {
   return (
     <MessageList>
       <DayDivider>昨天</DayDivider>
-      <Message
+      <Reacted
         author={{ name: "網管" }}
         time="21:40"
         dateTime="2026-12-14T21:40"
       >
         今晚 22:00 機櫃 R3 換 PDU，大約停 20 分鐘。
-      </Message>
-      <Message
+      </Reacted>
+      <Reacted
         author={{ name: "網管" }}
         time="21:41"
         dateTime="2026-12-14T21:41"
         grouped
         actions={actions(false)}
+        start={[
+          {
+            emoji: "👍",
+            count: 3,
+            mine: true,
+            people: ["小碩", "助理", "Scout"],
+          },
+          { emoji: "🙏", count: 1, mine: false, people: ["小碩"] },
+        ]}
       >
         停機前請先把 R3 上的 VM 遷走，名單在 wiki
         的機櫃頁。這次會一起換掉兩條老化的電源線，順便把 R3
         背後的線整理一下：上層是管理網路、中間是資料網路、下層是儲存網路，整理完會貼照片。
-      </Message>
+      </Reacted>
       <DayDivider>今天</DayDivider>
-      <Message
+      <Reacted
         author={{ name: "助理" }}
         time="09:12"
         dateTime="2026-12-15T09:12"
@@ -161,8 +203,8 @@ export function DemoMessages() {
         actions={actions(true)}
       >
         <Mention>@scout</Mention> 幫我看一下 R3 交換機的上行埠最近有沒有掉封包
-      </Message>
-      <Message
+      </Reacted>
+      <Reacted
         author={{ name: "Scout", agent: { owner } }}
         time="09:13"
         dateTime="2026-12-15T09:13"
@@ -175,18 +217,19 @@ export function DemoMessages() {
       >
         R3 的 Te1/0/49 過去 24 小時有 312 個 CRC 錯誤，集中在 03:10 到
         03:40。其他埠都是 0。建議先換光模組，再看錯誤有沒有停。
-      </Message>
+      </Reacted>
       <SystemLine>助理 把 碩一學生 的名字改成 小碩</SystemLine>
       <NewDivider />
-      <Message
+      <Reacted
         author={{ name: "小碩", original: "碩一學生" }}
         time="10:02"
         dateTime="2026-12-15T10:02"
         actions={actions(false)}
+        start={[{ emoji: "🎉", count: 1, mine: false, people: ["網管"] }]}
       >
         我的實驗 VM 已經關了
-      </Message>
-      <Message
+      </Reacted>
+      <Reacted
         author={{ name: "助理", via: "claude-code/2.1.346" }}
         time="10:04"
         dateTime="2026-12-15T10:04"
@@ -198,8 +241,8 @@ export function DemoMessages() {
         ，工具
         create_task、update_task、list_my_inbox_threads_with_status_filter_and_due_dates
         都照常可用。
-      </Message>
-      <Message
+      </Reacted>
+      <Reacted
         author={{ name: "網管" }}
         time="10:05"
         dateTime="2026-12-15T10:05"
@@ -207,7 +250,7 @@ export function DemoMessages() {
         actions={actions(false)}
       >
         <Mention>@assistant</Mention> 你的 GPU 節點也在 R3 嗎？
-      </Message>
+      </Reacted>
     </MessageList>
   )
 }
