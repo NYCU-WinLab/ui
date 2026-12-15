@@ -432,6 +432,17 @@ for (const engine of [chromium, webkit]) {
       )
       failed = true
     }
+    const sides = await layout.evaluate((frame) =>
+      ["nav", "aside"].map((q) =>
+        Math.round(frame.querySelector(q)!.getBoundingClientRect().width)
+      )
+    )
+    if (sides[0] !== sides[1]) {
+      console.error(
+        `${engine.name()} /chat-layout at ${width}: the list is ${sides[0]}px wide and the aside ${sides[1]}px`
+      )
+      failed = true
+    }
     if (past.length) {
       console.error(
         `${engine.name()} /chat-layout at ${width}: past the right edge: ${past.join(", ")}`
