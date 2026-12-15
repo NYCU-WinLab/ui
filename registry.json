@@ -1206,7 +1206,7 @@
         "https://ui.winlab.tw/r/combobox.json",
         "https://ui.winlab.tw/r/command.json",
         "https://ui.winlab.tw/r/popover.json",
-        "https://ui.winlab.tw/r/badge.json"
+        "https://ui.winlab.tw/r/name-line.json"
       ],
       "files": [
         {
@@ -1223,10 +1223,10 @@
       "dependencies": [],
       "registryDependencies": [
         "https://ui.winlab.tw/r/avatar.json",
-        "https://ui.winlab.tw/r/badge.json",
         "https://ui.winlab.tw/r/button.json",
         "https://ui.winlab.tw/r/command.json",
-        "https://ui.winlab.tw/r/dialog.json"
+        "https://ui.winlab.tw/r/dialog.json",
+        "https://ui.winlab.tw/r/name-line.json"
       ],
       "files": [
         {
@@ -1283,9 +1283,9 @@
       "registryDependencies": [
         "https://ui.winlab.tw/r/utils.json",
         "https://ui.winlab.tw/r/avatar.json",
-        "https://ui.winlab.tw/r/badge.json",
         "https://ui.winlab.tw/r/dropdown-menu.json",
-        "https://ui.winlab.tw/r/tooltip.json"
+        "https://ui.winlab.tw/r/tooltip.json",
+        "https://ui.winlab.tw/r/name-line.json"
       ],
       "files": [
         {
@@ -1326,9 +1326,9 @@
       "registryDependencies": [
         "https://ui.winlab.tw/r/utils.json",
         "https://ui.winlab.tw/r/avatar.json",
-        "https://ui.winlab.tw/r/badge.json",
         "https://ui.winlab.tw/r/dropdown-menu.json",
-        "https://ui.winlab.tw/r/textarea.json"
+        "https://ui.winlab.tw/r/textarea.json",
+        "https://ui.winlab.tw/r/name-line.json"
       ],
       "files": [
         {
@@ -1360,6 +1360,24 @@
       ]
     },
     {
+      "name": "name-line",
+      "type": "registry:block",
+      "title": "Name Line",
+      "description": "A person's or an agent's name with its muted note: the name behind a nickname, an agent's owner.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/blocks/name-line/name-line.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "member-list",
       "type": "registry:block",
       "title": "Member List",
@@ -1370,7 +1388,7 @@
       "registryDependencies": [
         "https://ui.winlab.tw/r/utils.json",
         "https://ui.winlab.tw/r/avatar.json",
-        "https://ui.winlab.tw/r/badge.json"
+        "https://ui.winlab.tw/r/name-line.json"
       ],
       "files": [
         {

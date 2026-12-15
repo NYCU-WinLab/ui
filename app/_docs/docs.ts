@@ -182,6 +182,13 @@ export const docs: Doc[] = [
   },
   {
     group: "區塊",
+    slug: "name-line",
+    title: "名字與註解",
+    description: "名字在前，註解在後：改過名字的人附上原名，agent 附上主人。",
+    item: "name-line",
+  },
+  {
+    group: "區塊",
     slug: "call",
     title: "通話",
     description:

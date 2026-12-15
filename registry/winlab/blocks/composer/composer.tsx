@@ -8,7 +8,6 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/registry/winlab/ui/avatar"
-import { Badge } from "@/registry/winlab/ui/badge"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,6 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/registry/winlab/ui/dropdown-menu"
 import { Textarea } from "@/registry/winlab/ui/textarea"
+import { NameLine } from "@/registry/winlab/blocks/name-line/name-line"
 import { cn } from "@/registry/winlab/lib/utils"
 
 /** One entry of the + menu. onSelect may open the caller's own dialog or
@@ -31,7 +31,9 @@ type Mentionable = {
   handle: string
   name: string
   image?: string | null
-  /** An agent shows whose it is and the agent badge. */
+  /** The name behind a nickname: shown muted after it. */
+  original?: string | null
+  /** An agent shows whose it is. */
   agent?: { owner: string }
 }
 
@@ -112,7 +114,7 @@ function Composer({
       ? []
       : mentions
           .filter((m) =>
-            [m.handle, m.name].some((s) =>
+            [m.handle, m.name, m.original ?? ""].some((s) =>
               s.toLowerCase().includes(query.toLowerCase())
             )
           )
@@ -196,19 +198,13 @@ function Composer({
                 {m.image && <AvatarImage src={m.image} alt="" />}
                 <AvatarFallback>{m.name.slice(0, 1)}</AvatarFallback>
               </Avatar>
-              <span className="truncate font-medium">{m.name}</span>
-              {m.agent ? (
-                <>
-                  <span className="truncate text-muted-foreground">
-                    {m.agent.owner}
-                  </span>
-                  <Badge variant="outline">agent</Badge>
-                </>
-              ) : (
-                <span className="truncate text-muted-foreground">
-                  @{m.handle}
-                </span>
-              )}
+              <NameLine
+                name={m.name}
+                original={m.original}
+                owner={m.agent?.owner}
+                note={m.agent ? undefined : `@${m.handle}`}
+                className="font-medium"
+              />
             </li>
           ))}
         </ul>

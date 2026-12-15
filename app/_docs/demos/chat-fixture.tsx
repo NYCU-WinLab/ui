@@ -8,6 +8,7 @@ import {
   PencilIcon,
   ListTodoIcon,
   PlusIcon,
+  TagIcon,
   Trash2Icon,
   UserIcon,
   UsersIcon,
@@ -32,6 +33,7 @@ import {
   MessageList,
   NewDivider,
   ReplyQuote,
+  SystemLine,
 } from "@/registry/winlab/blocks/message-list/message-list"
 import { Badge } from "@/registry/winlab/ui/badge"
 import { Button } from "@/registry/winlab/ui/button"
@@ -43,12 +45,13 @@ export const mentionable: Mentionable[] = [
   { handle: "scout", name: "Scout", agent: { owner } },
   { handle: "netadmin", name: "網管" },
   { handle: "assistant", name: "助理" },
-  { handle: "student", name: "碩一學生" },
+  { handle: "student", name: "小碩", original: "碩一學生" },
 ]
 
 const noop = () => toast("這是示範")
 const actions = (mine: boolean) => [
   { label: "回覆", icon: <MessageSquareIcon />, onSelect: noop, swipe: true },
+  { label: "改名字", icon: <TagIcon />, onSelect: noop, menuOnly: true },
   ...(mine
     ? [
         { label: "編輯", icon: <PencilIcon />, onSelect: noop },
@@ -167,9 +170,10 @@ export function DemoMessages() {
         R3 的 Te1/0/49 過去 24 小時有 312 個 CRC 錯誤，集中在 03:10 到
         03:40。其他埠都是 0。建議先換光模組，再看錯誤有沒有停。
       </Message>
+      <SystemLine>助理 把 碩一學生 的名字改成 小碩</SystemLine>
       <NewDivider />
       <Message
-        author={{ name: "碩一學生" }}
+        author={{ name: "小碩", original: "碩一學生" }}
         time="10:02"
         dateTime="2026-12-15T10:02"
         actions={actions(false)}
@@ -233,6 +237,12 @@ export function DemoConversation({ onMembers }: { onMembers?: () => void }) {
   )
 }
 
+const rename = (
+  <Button variant="ghost" size="icon" aria-label="改名字" onClick={noop}>
+    <PencilIcon />
+  </Button>
+)
+
 export function DemoMembers() {
   return (
     <MemberList
@@ -242,12 +252,14 @@ export function DemoMembers() {
           people: [
             { id: "1", name: "網管", role: "擁有者" },
             { id: "2", name: "助理" },
-            { id: "3", name: "碩一學生" },
+            { id: "3", name: "小碩", original: "碩一學生", action: rename },
           ],
         },
         {
           title: "Agent",
-          people: [{ id: "4", name: "Scout", agent: { owner } }],
+          people: [
+            { id: "4", name: "Scout", agent: { owner }, action: rename },
+          ],
         },
       ]}
     />

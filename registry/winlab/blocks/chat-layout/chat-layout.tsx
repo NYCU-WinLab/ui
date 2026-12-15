@@ -96,7 +96,7 @@ function ChatPane({
     >
       <header className="flex min-h-12 shrink-0 items-center gap-2">
         <div className="flex min-w-0 flex-1 items-baseline gap-2">
-          <h2 className="shrink-0 truncate font-semibold">{title}</h2>
+          <h2 className="min-w-0 truncate font-semibold">{title}</h2>
           {detail && (
             <span className="truncate text-muted-foreground">{detail}</span>
           )}
