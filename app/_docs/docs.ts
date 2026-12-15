@@ -151,6 +151,13 @@ export const docs: Doc[] = [
   },
   {
     group: "區塊",
+    slug: "announcement",
+    title: "公告",
+    description: "聊天裡的公告卡：標籤、標題、內容，未讀時整圈主色外框，發的人看得到幾人已讀。",
+    item: "announcement",
+  },
+  {
+    group: "區塊",
     slug: "composer",
     title: "輸入框",
     description:
