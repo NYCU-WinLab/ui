@@ -55,7 +55,7 @@ const patterns = [
   { name: "CSS font-size", regex: /\bfont-size\s*:/g },
 ]
 
-// rounded-surface is the radius of an overlay with p-6 around controls
+// rounded-surface is the radius of an overlay with p-4 around controls
 // (DESIGN.md, Corners); anything inside one, or on a page, is a control,
 // a menu or a pill.
 const surfaces = ["dialog.tsx", "alert-dialog.tsx"]
