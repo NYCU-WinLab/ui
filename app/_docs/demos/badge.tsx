@@ -1,4 +1,4 @@
-import { Badge } from "@/registry/winlab/ui/badge"
+import { Badge, CountBadge } from "@/registry/winlab/ui/badge"
 
 export function Demo() {
   return (
@@ -9,6 +9,9 @@ export function Demo() {
       <Badge variant="success">已核准</Badge>
       <Badge variant="warning">待簽核</Badge>
       <Badge variant="destructive">已退回</Badge>
+      <CountBadge count={3} />
+      <CountBadge count={120} />
+      <CountBadge count={12} quiet />
     </div>
   )
 }
