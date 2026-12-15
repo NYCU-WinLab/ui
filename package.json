@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "registry:build": "shadcn build",
     "theme:check": "bun scripts/check-theme.ts",
-    "tokens:check": "bun scripts/check-tokens.ts"
+    "tokens:check": "bun scripts/check-tokens.ts",
+    "layout:check": "bun scripts/check-layout.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
@@ -39,6 +40,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.3",
+    "playwright": "^1.66.0",
     "prettier": "^3.9.9",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4",
