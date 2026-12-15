@@ -10,6 +10,8 @@ export function Demo() {
         <Input id="item" placeholder="例如：計程車、文具" />
         <Button>新增</Button>
       </div>
+      <Label htmlFor="starts">時間</Label>
+      <Input id="starts" type="time" defaultValue="14:00" />
     </div>
   )
 }

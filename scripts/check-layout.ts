@@ -98,6 +98,69 @@ for (const engine of [chromium, webkit]) {
     failed = true
   }
 
+  // The bar of a pointed-at message is whole: at rest, and with the message
+  // right under the pane's head. The middle of each edge must be the bar
+  // itself, not something that clips or covers it.
+  for (const width of [1280, 390]) {
+    const desk = await browser.newPage({ viewport: { width, height: 844 } })
+    await desk.goto(`http://127.0.0.1:${port}/message-list`)
+    await desk.waitForSelector('[data-slot="message-actions"]')
+    // Late fonts move the messages away from the pointer.
+    await desk.evaluate(() => document.fonts.ready.then(() => {}))
+    const rows = desk.locator(
+      '[data-slot="message"]:has([data-slot="message-actions"])'
+    )
+    const cut: string[] = []
+    for (let i = 0; i < (await rows.count()); i++)
+      for (const place of ["rest", "top"]) {
+        const row = rows.nth(i)
+        await row.evaluate((el, top) => {
+          const list = el.closest<HTMLElement>('[data-slot="message-list"]')!
+          list.scrollIntoView({ block: "center" })
+          const gap =
+            el.getBoundingClientRect().top - list.getBoundingClientRect().top
+          list.scrollTop += top ? gap : gap - list.clientHeight / 2
+        }, place === "top")
+        const isWhole = (el: Element) => {
+          const bar = el.querySelector('[data-slot="message-actions"]')!
+          // WebKit paints a clip that elementFromPoint does not report.
+          for (
+            let up = bar.parentElement!;
+            up.dataset.slot !== "message-list";
+            up = up.parentElement!
+          )
+            if (getComputedStyle(up).overflow !== "visible") return false
+          const b = bar.getBoundingClientRect()
+          const x = b.left + b.width / 2
+          const y = b.top + b.height / 2
+          return [
+            [x, b.top + 2],
+            [x, b.bottom - 2],
+            [b.left + 2, y],
+            [b.right - 2, y],
+          ].every(([px, py]) => bar.contains(document.elementFromPoint(px, py)))
+        }
+        // Point again, where the row is now, if it is not whole at once: the
+        // page may still settle. A bar that is cut stays cut.
+        let whole = false
+        for (let turn = 0; turn < 10 && !whole; turn++) {
+          await desk.mouse.move(0, 0)
+          const box = (await row.boundingBox())!
+          await desk.mouse.move(box.x + 80, box.y + box.height / 2)
+          await desk.waitForTimeout(50 * turn)
+          whole = await row.evaluate(isWhole)
+        }
+        if (!whole) cut.push(`${i} ${place}`)
+      }
+    if (cut.length || !(await rows.count())) {
+      console.error(
+        `${engine.name()} /message-list at ${width}px: the actions of messages are cut off (${cut.join(", ")})`
+      )
+      failed = true
+    }
+    await desk.close()
+  }
+
   // A row's action in the member list can be tapped: 40px each way, and a
   // touch presses it.
   await page.goto(`http://127.0.0.1:${port}/member-list`)
@@ -117,12 +180,22 @@ for (const engine of [chromium, webkit]) {
     failed = true
   }
 
-  // A date field in a dialog stays inside the dialog (iOS Safari sizes
-  // temporal inputs itself unless appearance is none; see input.tsx).
-  await page.goto(`http://127.0.0.1:${port}/form-dialog`)
-  await page.getByRole("button", { name: "新增支出" }).first().click()
-  const date = page.locator('[role="dialog"] input[type="date"]')
+  // A native time field stays inside its column (iOS Safari sizes temporal
+  // inputs itself unless appearance is none; see input.tsx).
+  await page.goto(`http://127.0.0.1:${port}/input`)
+  const date = page.locator('input[type="time"]')
   await date.waitFor()
+  // In the middle of the field: block puts it at the top in Safari.
+  const middle = await date.evaluate((input) => {
+    const style = getComputedStyle(input)
+    return style.display === "flex" && style.alignItems === "center"
+  })
+  if (!middle) {
+    console.error(
+      `${engine.name()} /input: the time is not centered in its field`
+    )
+    failed = true
+  }
   const fit = await date.evaluate((input) => {
     const field = input.parentElement!.getBoundingClientRect()
     const box = input.getBoundingClientRect()
@@ -133,7 +206,47 @@ for (const engine of [chromium, webkit]) {
   })
   if (fit.appearance !== "none" || !fit.inside) {
     console.error(
-      `${engine.name()} /form-dialog: the date field is not held to its column (${JSON.stringify(fit)})`
+      `${engine.name()} /input: the time field is not held to its column (${JSON.stringify(fit)})`
+    )
+    failed = true
+  }
+  // A date in a form is the registry's picker: as tall as an input, and open
+  // it is inside the screen with the focus on a day.
+  await page.goto(`http://127.0.0.1:${port}/form-dialog`)
+  await page.getByRole("button", { name: "新增支出" }).first().click()
+  const picker = page.getByRole("dialog").getByLabel("日期")
+  const tall = await picker.evaluate(
+    (button: HTMLElement) => button.offsetHeight
+  )
+  await picker.focus()
+  await page.keyboard.press("Enter")
+  const onDay = await page
+    .waitForFunction(() => document.activeElement?.hasAttribute("data-day"), {
+      timeout: 2000,
+    })
+    .then(
+      () => true,
+      () => false
+    )
+  // Measured once it has finished growing in.
+  await page.evaluate(() =>
+    Promise.allSettled(document.getAnimations().map((a) => a.finished))
+  )
+  const month = await page
+    .locator('[data-slot="popover-content"]')
+    .boundingBox()
+  const size = page.viewportSize()!
+  if (
+    tall !== 40 ||
+    !onDay ||
+    !month ||
+    month.x < 0 ||
+    month.y < 0 ||
+    month.x + month.width > size.width ||
+    month.y + month.height > size.height
+  ) {
+    console.error(
+      `${engine.name()} /form-dialog: the date picker is off (${JSON.stringify({ tall, onDay, month })})`
     )
     failed = true
   }

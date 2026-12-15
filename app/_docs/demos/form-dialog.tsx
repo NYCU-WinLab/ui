@@ -1,5 +1,6 @@
 "use client"
 
+import { DatePicker } from "@/registry/winlab/blocks/date-picker/date-picker"
 import {
   FormDialog,
   FormField,
@@ -25,7 +26,7 @@ export function Demo() {
         <Input name="amount" type="number" inputMode="numeric" />
       </FormField>
       <FormField label="日期" required>
-        <Input name="date" type="date" />
+        <DatePicker name="date" />
       </FormField>
       <FormField label="備註（簽核人看得到）">
         <Textarea name="note" />
