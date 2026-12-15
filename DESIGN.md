@@ -139,6 +139,8 @@ Radii are concentric: an outer corner equals the inner corner plus the padding b
 
 Every corner is an ordinary round corner. No `corner-shape: squircle`: Chromium draws it and Safari does not, so the same radius looks smaller in one browser than the other.
 
+One frame per surface: a bordered control never sits directly inside a bordered container of the same shape. A search input in a dialog or popover has no border; the surface's outline is the only one, and a `border-t` divides the input from the results (`CommandDialog`). Where two frames must stay, they follow the concentric rule with the same gap on all 4 sides. `layout:check` opens the search dialog at 390px and fails on a second frame.
+
 A new container picks its radius from this rule, not by eye. If its padding is not 4px or 24px, it either changes padding or adds a token here.
 
 ## Color
