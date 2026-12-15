@@ -62,6 +62,7 @@ Chat is the one app with a pane that stays: Discord's structure (channels, conve
 - Touch works like Telegram: a tap does nothing, a long press opens the message menu (複製 first, then its actions), and a swipe to the left runs the action marked `swipe` (回覆). Pointing devices keep the hover bar.
 - Message text reads at `leading-read` (1.625, for mixed Chinese and English). The avatar spans the name line and the first line of text (`size-avatar-row`, `mt-avatar-row-top`, both derived from the type tokens); `layout:check` holds it to 1.5px and fails when a message is cut off. A client name (`via`) is quiet text, not a badge.
 - The composer is one line inside the screen's bottom edge, the send button inside it. A plain message has no title field. A titled thread or a task starts from its own action (`+`), in a channel. The gap from the box's edge to the `+` glyph equals the gap from the glyph to the text, and focus only darkens the border (no ring: the box is large).
+- The composer's `+` opens its menu (`menu`: icon, label, onSelect), above the box on every screen: one entry per thing to add (新增工單, 圖片與檔案, later photos and cloud files). An entry that needs more opens the caller's own dialog. Paste and drop go straight to `onFiles`, not through `+`; waiting files show above the box (`files`).
 - An agent is named with its owner ("Scout", "助理 的 agent") and an `outline` badge reading agent; never by a handle alone.
 
 ## Two layers
