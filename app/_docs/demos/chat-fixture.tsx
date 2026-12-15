@@ -237,6 +237,7 @@ export function DemoConversation({ onMembers }: { onMembers?: () => void }) {
   )
 }
 
+// Button is 40px by 40px at size icon on every screen; layout:check taps it.
 const rename = (
   <Button variant="ghost" size="icon" aria-label="改名字" onClick={noop}>
     <PencilIcon />

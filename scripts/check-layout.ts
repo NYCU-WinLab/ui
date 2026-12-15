@@ -98,6 +98,25 @@ for (const engine of [chromium, webkit]) {
     failed = true
   }
 
+  // A row's action in the member list can be tapped: 40px each way, and a
+  // touch presses it.
+  await page.goto(`http://127.0.0.1:${port}/member-list`)
+  const rename = page.getByRole("button", { name: "改名字" }).first()
+  const target = await rename.boundingBox()
+  await rename.tap()
+  const pressed = await page
+    .getByText("這是示範")
+    .first()
+    .waitFor({ timeout: 5000 })
+    .then(() => true)
+    .catch(() => false)
+  if (!target || target.width < 40 || target.height < 40 || !pressed) {
+    console.error(
+      `${engine.name()} /member-list: the rename button is no 40px touch target (${JSON.stringify({ target, pressed })})`
+    )
+    failed = true
+  }
+
   // A date field in a dialog stays inside the dialog (iOS Safari sizes
   // temporal inputs itself unless appearance is none; see input.tsx).
   await page.goto(`http://127.0.0.1:${port}/form-dialog`)
@@ -150,5 +169,5 @@ for (const engine of [chromium, webkit]) {
 server.close()
 if (failed) process.exit(1)
 console.log(
-  "at 390px no message list scrolls sideways, no message is cut off, avatars span two lines, date fields fit and the search dialog has one frame"
+  "at 390px no message list scrolls sideways, no message is cut off, avatars span two lines, a member row's action is a 40px touch target, date fields fit and the search dialog has one frame"
 )
