@@ -105,6 +105,8 @@ for (const engine of [chromium, webkit]) {
     const desk = await browser.newPage({ viewport: { width, height: 844 } })
     await desk.goto(`http://127.0.0.1:${port}/message-list`)
     await desk.waitForSelector('[data-slot="message-actions"]')
+    // Late fonts move the messages away from the pointer.
+    await desk.evaluate(() => document.fonts.ready.then(() => {}))
     const rows = desk.locator(
       '[data-slot="message"]:has([data-slot="message-actions"])'
     )
@@ -119,9 +121,6 @@ for (const engine of [chromium, webkit]) {
             el.getBoundingClientRect().top - list.getBoundingClientRect().top
           list.scrollTop += top ? gap : gap - list.clientHeight / 2
         }, place === "top")
-        await desk.mouse.move(0, 0)
-        const box = (await row.boundingBox())!
-        await desk.mouse.move(box.x + 80, box.y + box.height / 2)
         const isWhole = (el: Element) => {
           const bar = el.querySelector('[data-slot="message-actions"]')!
           // WebKit paints a clip that elementFromPoint does not report.
@@ -141,15 +140,16 @@ for (const engine of [chromium, webkit]) {
             [b.right - 2, y],
           ].every(([px, py]) => bar.contains(document.elementFromPoint(px, py)))
         }
-        // The hover shows a frame or two after the pointer moves.
-        const whole = await desk
-          .waitForFunction(isWhole, await row.elementHandle(), {
-            timeout: 1000,
-          })
-          .then(
-            () => true,
-            () => false
-          )
+        // Point again, where the row is now, if it is not whole at once: the
+        // page may still settle. A bar that is cut stays cut.
+        let whole = false
+        for (let turn = 0; turn < 10 && !whole; turn++) {
+          await desk.mouse.move(0, 0)
+          const box = (await row.boundingBox())!
+          await desk.mouse.move(box.x + 80, box.y + box.height / 2)
+          await desk.waitForTimeout(50 * turn)
+          whole = await row.evaluate(isWhole)
+        }
         if (!whole) cut.push(`${i} ${place}`)
       }
     if (cut.length || !(await rows.count())) {
