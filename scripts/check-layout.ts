@@ -54,8 +54,28 @@ for (const engine of [chromium, webkit]) {
       }
     }
   }
+  // A date field in a dialog stays inside the dialog (iOS Safari sizes
+  // temporal inputs itself unless appearance is none; see input.tsx).
+  await page.goto(`http://127.0.0.1:${port}/form-dialog`)
+  await page.getByRole("button", { name: "新增支出" }).first().click()
+  const date = page.locator('[role="dialog"] input[type="date"]')
+  await date.waitFor()
+  const fit = await date.evaluate((input) => {
+    const field = input.parentElement!.getBoundingClientRect()
+    const box = input.getBoundingClientRect()
+    return {
+      appearance: getComputedStyle(input).appearance,
+      inside: box.right <= field.right + 0.5,
+    }
+  })
+  if (fit.appearance !== "none" || !fit.inside) {
+    console.error(
+      `${engine.name()} /form-dialog: the date field is not held to its column (${JSON.stringify(fit)})`
+    )
+    failed = true
+  }
   await browser.close()
 }
 server.close()
 if (failed) process.exit(1)
-console.log("no message list scrolls sideways at 390px")
+console.log("no message list scrolls sideways and date fields fit at 390px")
