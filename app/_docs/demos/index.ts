@@ -41,6 +41,7 @@ import { Demo as AlertDialog } from "@/app/_docs/demos/alert-dialog"
 import { Demo as Popover } from "@/app/_docs/demos/popover"
 import { Demo as Toolbar } from "@/app/_docs/demos/toolbar"
 import { Demo as Command } from "@/app/_docs/demos/command"
+import { Demo as CommandDialog } from "@/app/_docs/demos/command-dialog"
 import { Demo as DropdownMenu } from "@/app/_docs/demos/dropdown-menu"
 import { Demo as Tabs } from "@/app/_docs/demos/tabs"
 import { Demo as TerminalDemo } from "@/app/_docs/demos/terminal"
@@ -102,6 +103,7 @@ export const demos: Record<string, ComponentType> = {
   popover: Popover,
   toolbar: Toolbar,
   command: Command,
+  "command-dialog": CommandDialog,
   "dropdown-menu": DropdownMenu,
   tabs: Tabs,
   terminal: TerminalDemo,

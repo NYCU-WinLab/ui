@@ -74,8 +74,37 @@ for (const engine of [chromium, webkit]) {
     )
     failed = true
   }
+  // One frame per surface (DESIGN.md, Radius): inside a dialog, no control
+  // draws a full border of its own around the search input or results.
+  await page.goto(`http://127.0.0.1:${port}/command-dialog`)
+  await page.getByRole("button", { name: "搜尋" }).first().click()
+  await page.locator('[role="dialog"] [cmdk-input]').waitFor()
+  await page.keyboard.type("請")
+  const framed = await page.$$eval('[role="dialog"] *', (all) =>
+    all
+      .filter((element) => {
+        const style = getComputedStyle(element)
+        return ["Top", "Right", "Bottom", "Left"].every(
+          (side) =>
+            parseFloat(
+              style.getPropertyValue(`border-${side.toLowerCase()}-width`)
+            ) > 0 &&
+            style.getPropertyValue(`border-${side.toLowerCase()}-style`) !==
+              "none"
+        )
+      })
+      .map((element) => element.getAttribute("data-slot") ?? element.tagName)
+  )
+  if (framed.length > 0) {
+    console.error(
+      `${engine.name()} /command-dialog: a second frame inside the dialog (${framed.join(", ")})`
+    )
+    failed = true
+  }
   await browser.close()
 }
 server.close()
 if (failed) process.exit(1)
-console.log("no message list scrolls sideways and date fields fit at 390px")
+console.log(
+  "no message list scrolls sideways, date fields fit and the search dialog has one frame at 390px"
+)

@@ -349,6 +349,13 @@ export const docs: Doc[] = [
   },
   {
     group: "元件",
+    slug: "command-dialog",
+    title: "搜尋對話框",
+    description: "整站搜尋：一個外框，輸入框在上，結果往下長。",
+    item: "command",
+  },
+  {
+    group: "元件",
     slug: "dropdown-menu",
     title: "動作選單",
     description: "一列動作，可以分組和放子選單。",

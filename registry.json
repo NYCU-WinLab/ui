@@ -546,7 +546,7 @@
       "name": "command",
       "type": "registry:ui",
       "title": "Command",
-      "description": "Searchable list for a combobox inside a popover.",
+      "description": "Searchable list for a combobox popover or a site-wide search dialog.",
       "dependencies": [
         "cmdk",
         "cn",
@@ -559,7 +559,8 @@
         }
       ],
       "registryDependencies": [
-        "https://ui.winlab.tw/r/utils.json"
+        "https://ui.winlab.tw/r/utils.json",
+        "https://ui.winlab.tw/r/dialog.json"
       ]
     },
     {
