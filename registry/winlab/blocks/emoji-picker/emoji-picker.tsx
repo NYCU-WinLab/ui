@@ -123,7 +123,9 @@ function EmojiPicker({
   }
   function onKeyDown(event: React.KeyboardEvent) {
     // A Chinese input method is still composing: the keys are its own.
-    if (event.nativeEvent.isComposing || !total) return
+    // Safari marks the Enter that picks a candidate only by its keyCode.
+    const composing = event.nativeEvent.isComposing || event.keyCode === 229
+    if (composing || !total) return
     const row = rows.findIndex((r) => r.includes(active))
     const column = row < 0 ? 0 : rows[row].indexOf(active)
     const at = (r: number[]) => r[Math.min(column, r.length - 1)]
@@ -134,7 +136,7 @@ function EmojiPicker({
       else go(at(rows[row - 1]))
     } else if (event.key === "ArrowRight" && active >= 0) go(active + 1)
     else if (event.key === "ArrowLeft" && active >= 0) go(active - 1)
-    else if (event.key === "Enter") {
+    else if (event.key === "Enter" && !composing) {
       const chosen = flat[active] ?? (query.trim() ? flat[0] : undefined)
       if (chosen) onPick(chosen.emoji)
     } else return
