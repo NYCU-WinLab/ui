@@ -8,7 +8,6 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/registry/winlab/ui/avatar"
-import { Badge } from "@/registry/winlab/ui/badge"
 import {
   ContextMenu,
   ContextMenuContent,
@@ -24,6 +23,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/registry/winlab/ui/tooltip"
+import { NameLine } from "@/registry/winlab/blocks/name-line/name-line"
 import { cn } from "@/registry/winlab/lib/utils"
 
 // Messages read top to bottom, newest last. The list opens at the "new messages"
@@ -131,11 +131,26 @@ function NewDivider() {
   )
 }
 
+/** Something that happened in the conversation, not said by anyone: a
+ * changed name. One quiet line, with no avatar, time or actions. */
+function SystemLine({ children }: { children: React.ReactNode }) {
+  return (
+    <p
+      data-slot="system-line"
+      className="mt-3 shrink-0 px-2 py-1 text-center wrap-anywhere text-muted-foreground"
+    >
+      {children}
+    </p>
+  )
+}
+
 type Author = {
   name: string
   /** A picture; without one the avatar shows the first letter. */
   image?: string | null
-  /** An agent shows whose it is and the agent badge. */
+  /** The name behind a nickname: shown muted after it. */
+  original?: string | null
+  /** An agent shows whose it is. */
   agent?: { owner: string }
   /** A member's message sent through a program (an MCP client): its name,
    * as an outline badge. */
@@ -148,6 +163,8 @@ type MessageAction = {
   onSelect: () => void
   /** Comes last in the menu, after a line. */
   destructive?: boolean
+  /** Only in the menus, never as an icon beside them. */
+  menuOnly?: boolean
   /** On a touch screen, swiping the message left runs it: the reply. */
   swipe?: boolean
 }
@@ -295,15 +312,12 @@ function Message({
         <div className="flex min-w-0 flex-1 flex-col">
           {head && (
             <header className="flex min-w-0 flex-wrap items-center gap-x-2">
-              <span className="truncate font-medium">{author.name}</span>
-              {author.agent && (
-                <>
-                  <span className="truncate text-muted-foreground">
-                    {author.agent.owner}
-                  </span>
-                  <Badge variant="outline">agent</Badge>
-                </>
-              )}
+              <NameLine
+                name={author.name}
+                original={author.original}
+                owner={author.agent?.owner}
+                className="font-medium"
+              />
               {author.via && (
                 <span className="max-w-40 truncate text-muted-foreground">
                   {author.via}
@@ -375,7 +389,9 @@ function MenuItems({ actions }: { actions: MessageAction[] }) {
 }
 
 function MessageActions({ actions }: { actions: MessageAction[] }) {
-  const quick = actions.filter((a) => !a.destructive).slice(0, 2)
+  // For a mouse or a keyboard only: a touch screen never draws this bar
+  // (pointer-coarse:hidden), a long press opens the same menu there.
+  const quick = actions.filter((a) => !a.destructive && !a.menuOnly).slice(0, 2)
   const button =
     "flex size-8 items-center justify-center rounded-control text-muted-foreground transition-colors duration-state outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-4"
   return (
@@ -449,6 +465,7 @@ export {
   MessageList,
   NewDivider,
   ReplyQuote,
+  SystemLine,
   type Author,
   type MessageAction,
 }

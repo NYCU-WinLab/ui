@@ -5,17 +5,21 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/registry/winlab/ui/avatar"
-import { Badge } from "@/registry/winlab/ui/badge"
+import { NameLine } from "@/registry/winlab/blocks/name-line/name-line"
 import { cn } from "@/registry/winlab/lib/utils"
 
 type Person = {
   id: string
   name: string
   image?: string | null
-  /** An agent shows whose it is and the agent badge. */
+  /** The name behind a nickname: shown muted after it. */
+  original?: string | null
+  /** An agent shows whose it is. */
   agent?: { owner: string }
   /** After the name, muted: a role such as owner. */
   role?: string
+  /** At the end of the row: one icon button, such as rename. */
+  action?: React.ReactNode
 }
 
 // Who is in a conversation, as Discord's member pane: people first, then
@@ -46,15 +50,14 @@ function MemberList({
                     {person.image && <AvatarImage src={person.image} alt="" />}
                     <AvatarFallback>{person.name.slice(0, 1)}</AvatarFallback>
                   </Avatar>
-                  <span className="flex min-w-0 flex-1 items-center gap-2">
-                    <span className="truncate">{person.name}</span>
-                    {(person.agent || person.role) && (
-                      <span className="truncate text-muted-foreground">
-                        {person.agent ? person.agent.owner : person.role}
-                      </span>
-                    )}
-                    {person.agent && <Badge variant="outline">agent</Badge>}
-                  </span>
+                  <NameLine
+                    name={person.name}
+                    original={person.original}
+                    owner={person.agent?.owner}
+                    note={person.role}
+                    className="flex-1"
+                  />
+                  {person.action}
                 </li>
               ))}
             </ul>
