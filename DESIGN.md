@@ -96,7 +96,7 @@ The interface is flat and has exactly two layers.
 ## Lists
 
 - Rows are separated by dividers (`border-b`), never framed: no card per row, no border around the list. A row's text lines up with the page's left edge.
-- Row actions follow how many there are:
+- Row actions follow how many there are (a settings page has its own rule, see Settings):
 
 | Actions on a row | Shape |
 |------------------|-------|
@@ -105,6 +105,24 @@ The interface is flat and has exactly two layers.
 
 - A delete button stays muted on the row. Red belongs to the confirmation that follows, not to the trigger.
 - Every action that cannot be undone asks first, in the `confirm-dialog` block. Its confirm button names the verb ("刪除", "撤回"), never "確定".
+
+## Settings
+
+A settings page is made of `settings-list` rows. The name is on the left, one control is at the end, and no row wraps on a phone: a name that does not fit is cut.
+
+| What the member does | Control |
+|----------------------|---------|
+| Turns something on or off | `SettingsSwitch`. It saves itself |
+| Picks one of a few | `SettingsSelect`. It saves itself; every one has the same width |
+| Acts on a thing they own (a device, an agent, a key, a webhook) | `row-menu`, even for a single action |
+| Types a value | A button or a menu item that opens a `form-dialog`, never a field in the row |
+
+- Never a text button or a link for an action, and never two buttons in a row.
+- An action names its object: 移除這台裝置的通知, 撤銷這把金鑰, not 移除. The same word never means two things on a page.
+- What removes or stops a thing is the last item of its menu, after a separator, and asks first in a `confirm-dialog`. There is no red on the page.
+- At most one primary button in a section: the one that adds a thing (新增 agent).
+- Groups have names a member would say (通知, 其他裝置), not names of the system. A page with more than about 10 rows splits into `tabs`, what few members need under 進階.
+- A row shows the name and at most one fact. The rest of what is known about the thing opens from its menu (看金鑰資料).
 
 ## Status and categories
 

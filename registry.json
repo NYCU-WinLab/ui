@@ -1723,6 +1723,45 @@
       ]
     },
     {
+      "name": "row-menu",
+      "type": "registry:block",
+      "title": "Row Menu",
+      "description": "The actions of a row, behind one button at its end.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/button.json",
+        "https://ui.winlab.tw/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/blocks/row-menu/row-menu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-list",
+      "type": "registry:block",
+      "title": "Settings List",
+      "description": "Rows of settings and of things a member owns: a name, then one switch, select or menu at the end; no row wraps.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/utils.json",
+        "https://ui.winlab.tw/r/select.json",
+        "https://ui.winlab.tw/r/switch.json"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/blocks/settings-list/settings-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "claude-code",
       "type": "registry:block",
       "title": "Claude Code",

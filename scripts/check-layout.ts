@@ -418,6 +418,30 @@ for (const engine of [chromium, webkit]) {
     failed = true
   }
   await desktop.close()
+  // Settings rows (DESIGN.md, Settings): one line of controls, so a row is
+  // never taller than a name and one fact, and every row ends at one edge.
+  await page.goto(`http://127.0.0.1:${port}/settings-list`)
+  await page.locator('[data-slot="settings-row"]').first().waitFor()
+  await page.evaluate(() => document.fonts.ready.then(() => {}))
+  const rows = await page.$$eval('[data-slot="settings-row"]', (all) =>
+    all.map((row) => {
+      const box = row.getBoundingClientRect()
+      const control = row.lastElementChild!.getBoundingClientRect()
+      return {
+        name: row.textContent,
+        height: box.height,
+        end: Math.round(box.right - control.right),
+        out: box.right > innerWidth,
+      }
+    })
+  )
+  const uneven = rows.filter((r) => r.height > 66 || r.end !== 0 || r.out)
+  if (!rows.length || uneven.length) {
+    console.error(
+      `${engine.name()} /settings-list: rows wrap or end at different edges (${JSON.stringify(uneven)})`
+    )
+    failed = true
+  }
   // One frame per surface (DESIGN.md, Radius): inside a dialog, no control
   // draws a full border of its own around the search input or results.
   await page.goto(`http://127.0.0.1:${port}/command-dialog`)
@@ -450,5 +474,5 @@ for (const engine of [chromium, webkit]) {
 server.close()
 if (failed) process.exit(1)
 console.log(
-  "at 390px no message list scrolls sideways, no message is cut off, avatars span two lines, a member row's action is a 40px touch target, date fields fit and the search dialog has one frame"
+  "at 390px no message list scrolls sideways, no message is cut off, avatars span two lines, a member row's action is a 40px touch target, date fields fit, no settings row wraps and the search dialog has one frame"
 )
