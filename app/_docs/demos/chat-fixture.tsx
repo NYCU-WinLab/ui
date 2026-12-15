@@ -49,7 +49,7 @@ export const mentionable: Mentionable[] = [
 
 const noop = () => toast("這是示範")
 const actions = (mine: boolean) => [
-  { label: "回覆", icon: <MessageSquareIcon />, onSelect: noop },
+  { label: "回覆", icon: <MessageSquareIcon />, onSelect: noop, swipe: true },
   ...(mine
     ? [
         { label: "編輯", icon: <PencilIcon />, onSelect: noop },

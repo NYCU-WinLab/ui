@@ -54,6 +54,50 @@ for (const engine of [chromium, webkit]) {
       }
     }
   }
+  // An avatar spans the name line and the first line under it: its top at
+  // the name's em-box top, its bottom at that line's em-box bottom.
+  await page.goto(`http://127.0.0.1:${port}/message-list`)
+  const off = await page.evaluate(() =>
+    [...document.querySelectorAll('[data-slot="message"]')].flatMap((m) => {
+      const avatar = m.querySelector('[data-slot="avatar"]')
+      const header = m.querySelector("header")
+      const next = header?.nextElementSibling
+      if (!avatar || !header || !next) return []
+      const box = (el: Element) => {
+        const r = el.getBoundingClientRect()
+        const s = getComputedStyle(el)
+        return { r, lh: parseFloat(s.lineHeight), fs: parseFloat(s.fontSize) }
+      }
+      const a = avatar.getBoundingClientRect()
+      const h = box(header)
+      const t = box(next)
+      return [
+        Math.max(
+          Math.abs(a.top - (h.r.top + (h.lh - h.fs) / 2)),
+          Math.abs(a.bottom - (t.r.top + (t.lh + t.fs) / 2))
+        ),
+      ]
+    })
+  )
+  const clipped = await page.evaluate(
+    () =>
+      [...document.querySelectorAll('[data-slot="message"]')].filter(
+        (m) => m.scrollHeight > m.clientHeight + 1
+      ).length
+  )
+  if (clipped) {
+    console.error(
+      `${engine.name()} /message-list: ${clipped} messages are cut off`
+    )
+    failed = true
+  }
+  if (!off.length || Math.max(...off) > 1.5) {
+    console.error(
+      `${engine.name()} /message-list: avatars are off the two lines by ${JSON.stringify(off)}px`
+    )
+    failed = true
+  }
+
   // A date field in a dialog stays inside the dialog (iOS Safari sizes
   // temporal inputs itself unless appearance is none; see input.tsx).
   await page.goto(`http://127.0.0.1:${port}/form-dialog`)
@@ -106,5 +150,5 @@ for (const engine of [chromium, webkit]) {
 server.close()
 if (failed) process.exit(1)
 console.log(
-  "no message list scrolls sideways, date fields fit and the search dialog has one frame at 390px"
+  "at 390px no message list scrolls sideways, no message is cut off, avatars span two lines, date fields fit and the search dialog has one frame"
 )
