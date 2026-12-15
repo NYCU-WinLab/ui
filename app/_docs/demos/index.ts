@@ -9,6 +9,7 @@ import { Demo as PageHeaderDemo } from "@/app/_docs/demos/page-header"
 import { Demo as SectionDemo } from "@/app/_docs/demos/section"
 import { Demo as ListSkeletonDemo } from "@/app/_docs/demos/list-skeleton"
 import { Demo as MemberComboboxDemo } from "@/app/_docs/demos/member-combobox"
+import { Demo as MemberPickerDemo } from "@/app/_docs/demos/member-picker"
 import { Demo as FieldListDemo } from "@/app/_docs/demos/field-list"
 import { Demo as StatusPageDemo } from "@/app/_docs/demos/status-page"
 import { Demo as ConsentDemo } from "@/app/_docs/demos/consent"
@@ -76,6 +77,7 @@ export const demos: Record<string, ComponentType> = {
   section: SectionDemo,
   "list-skeleton": ListSkeletonDemo,
   "member-combobox": MemberComboboxDemo,
+  "member-picker": MemberPickerDemo,
   "field-list": FieldListDemo,
   "status-page": StatusPageDemo,
   consent: ConsentDemo,

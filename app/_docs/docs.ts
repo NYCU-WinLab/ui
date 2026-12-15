@@ -136,6 +136,14 @@ export const docs: Doc[] = [
   },
   {
     group: "區塊",
+    slug: "member-picker",
+    title: "成員名單對話框",
+    description:
+      "對話框就是名單：上方搜尋，點一下就完成；多選才有確認鈕。手機從底部升起。",
+    item: "member-picker",
+  },
+  {
+    group: "區塊",
     slug: "channel-list",
     title: "頻道清單",
     description: "聊天左欄：分區、未讀記號、提到你的次數，目前的頻道有底色。",
