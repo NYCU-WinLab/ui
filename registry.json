@@ -1092,6 +1092,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "https://ui.winlab.tw/r/badge.json",
         "https://ui.winlab.tw/r/utils.json",
         "https://ui.winlab.tw/r/tooltip.json",
         "https://ui.winlab.tw/r/popover.json",
@@ -1280,11 +1281,12 @@
       "name": "channel-list",
       "type": "registry:block",
       "title": "Channel List",
-      "description": "The channel pane of chat: titled sections of rows with an unread mark, a mention count and the current row.",
+      "description": "The channel pane of chat: titled sections of rows with the number of unread messages, filled when they ask for the reader, and the current row.",
       "dependencies": [
         "cn"
       ],
       "registryDependencies": [
+        "https://ui.winlab.tw/r/badge.json",
         "https://ui.winlab.tw/r/utils.json"
       ],
       "files": [

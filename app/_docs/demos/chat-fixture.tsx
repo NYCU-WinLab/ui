@@ -128,13 +128,13 @@ export function DemoChannels({ filter = true }: { filter?: boolean }) {
           label="b09-機房"
           current
         />
-        <ChannelItem href="#all" icon={<HashIcon />} label="大家" unread />
+        <ChannelItem href="#all" icon={<HashIcon />} label="大家" unread={12} />
         <ChannelItem
           href="#papers"
           icon={<LockIcon />}
           label="論文討論"
-          unread
-          mentions={1}
+          unread={3}
+          alert
         />
       </ChannelSection>
       <ChannelSection
@@ -145,7 +145,13 @@ export function DemoChannels({ filter = true }: { filter?: boolean }) {
           </Button>
         }
       >
-        <ChannelItem href="#dm" icon={<UserIcon />} label="助理" />
+        <ChannelItem
+          href="#dm"
+          icon={<UserIcon />}
+          label="助理"
+          unread={120}
+          alert
+        />
         <ChannelItem
           href="#agent"
           icon={<UserIcon />}
