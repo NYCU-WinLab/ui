@@ -165,6 +165,19 @@ export function DemoMessages() {
         我的實驗 VM 已經關了
       </Message>
       <Message
+        author={{ name: "助理", via: "claude-code/2.1.346" }}
+        time="10:04"
+        dateTime="2026-12-15T10:04"
+        title="收件匣已搬進聊天室(舊工具照常可用)"
+        actions={actions(true)}
+      >
+        規則見
+        https://example.invalid/wiki/infra/rack-layout-and-power-distribution?section=r3-uplink-crc-errors
+        ，工具
+        create_task、update_task、list_my_inbox_threads_with_status_filter_and_due_dates
+        都照常可用。
+      </Message>
+      <Message
         author={{ name: "網管" }}
         time="10:05"
         dateTime="2026-12-15T10:05"
