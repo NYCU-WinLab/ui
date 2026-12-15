@@ -83,7 +83,7 @@ function MessageList({
           list.scrollHeight - list.scrollTop - list.clientHeight < 64
       }}
       className={cn(
-        "flex min-h-0 flex-1 flex-col overflow-y-auto pt-4 pb-2",
+        "flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto pt-4 pb-2",
         className
       )}
       {...props}
@@ -272,7 +272,7 @@ function Message({
         drag.current = null
       }}
       className={cn(
-        "group/message relative flex shrink-0 gap-4 overflow-hidden rounded-control border-l-2 border-transparent px-2 py-1 transition-colors duration-state data-popup-open:bg-muted pointer-coarse:select-none pointer-coarse:[-webkit-touch-callout:none] pointer-fine:focus-within:bg-muted pointer-fine:hover:bg-muted",
+        "group/message relative flex shrink-0 gap-4 rounded-control border-l-2 border-transparent px-2 py-1 transition-colors duration-state focus-within:z-10 hover:z-10 data-popup-open:bg-muted pointer-coarse:select-none pointer-coarse:[-webkit-touch-callout:none] pointer-fine:focus-within:bg-muted pointer-fine:hover:bg-muted",
         head && "mt-3",
         mentioned && "border-primary bg-primary/10 hover:bg-primary/10",
         className
@@ -388,6 +388,12 @@ function MenuItems({ actions }: { actions: MessageAction[] }) {
   )
 }
 
+// The bar sits half above its row. In the row under the pane's head there is
+// no room above, so it slides down (sticky) inside a box that starts above
+// the row and ends just below it: it is never cut. The row clips nothing (Safari
+// would cut the bar at the row's corners); the list stops a swipe at its
+// own edge. The row is above its neighbours while the bar shows, and a hidden
+// bar takes no pointer, since it lies over the row before.
 function MessageActions({ actions }: { actions: MessageAction[] }) {
   // For a mouse or a keyboard only: a touch screen never draws this bar
   // (pointer-coarse:hidden), a long press opens the same menu there.
@@ -395,32 +401,37 @@ function MessageActions({ actions }: { actions: MessageAction[] }) {
   const button =
     "flex size-8 items-center justify-center rounded-control text-muted-foreground transition-colors duration-state outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-4"
   return (
-    <div className="absolute -top-4 right-2 flex items-center gap-1 rounded-menu border border-border bg-overlay p-1 opacity-0 shadow-lg backdrop-blur-md transition-opacity duration-state group-focus-within/message:opacity-100 group-hover/message:opacity-100 has-data-popup-open:opacity-100 pointer-coarse:hidden">
-      {quick.map((action) => (
-        <Tooltip key={action.label}>
-          <TooltipTrigger
-            render={
-              <button
-                type="button"
-                aria-label={action.label}
-                onClick={action.onSelect}
-                className={button}
-              />
-            }
-          >
-            {action.icon}
-          </TooltipTrigger>
-          <TooltipContent>{action.label}</TooltipContent>
-        </Tooltip>
-      ))}
-      <DropdownMenu>
-        <DropdownMenuTrigger aria-label="更多動作" className={button}>
-          <EllipsisIcon />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <MenuItems actions={actions} />
-        </DropdownMenuContent>
-      </DropdownMenu>
+    <div className="pointer-events-none absolute -top-4 right-2 -bottom-2 pointer-coarse:hidden">
+      <div
+        data-slot="message-actions"
+        className="sticky top-0 flex items-center gap-1 rounded-menu border border-border bg-overlay p-1 opacity-0 shadow-lg backdrop-blur-md transition-opacity duration-state group-focus-within/message:pointer-events-auto group-focus-within/message:opacity-100 group-hover/message:pointer-events-auto group-hover/message:opacity-100 has-data-popup-open:pointer-events-auto has-data-popup-open:opacity-100"
+      >
+        {quick.map((action) => (
+          <Tooltip key={action.label}>
+            <TooltipTrigger
+              render={
+                <button
+                  type="button"
+                  aria-label={action.label}
+                  onClick={action.onSelect}
+                  className={button}
+                />
+              }
+            >
+              {action.icon}
+            </TooltipTrigger>
+            <TooltipContent>{action.label}</TooltipContent>
+          </Tooltip>
+        ))}
+        <DropdownMenu>
+          <DropdownMenuTrigger aria-label="更多動作" className={button}>
+            <EllipsisIcon />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <MenuItems actions={actions} />
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
     </div>
   )
 }
