@@ -122,7 +122,7 @@ for (const engine of [chromium, webkit]) {
         await desk.mouse.move(0, 0)
         const box = (await row.boundingBox())!
         await desk.mouse.move(box.x + 80, box.y + box.height / 2)
-        const whole = await row.evaluate((el) => {
+        const isWhole = (el: Element) => {
           const bar = el.querySelector('[data-slot="message-actions"]')!
           // WebKit paints a clip that elementFromPoint does not report.
           for (
@@ -140,7 +140,16 @@ for (const engine of [chromium, webkit]) {
             [b.left + 2, y],
             [b.right - 2, y],
           ].every(([px, py]) => bar.contains(document.elementFromPoint(px, py)))
-        })
+        }
+        // The hover shows a frame or two after the pointer moves.
+        const whole = await desk
+          .waitForFunction(isWhole, await row.elementHandle(), {
+            timeout: 1000,
+          })
+          .then(
+            () => true,
+            () => false
+          )
         if (!whole) cut.push(`${i} ${place}`)
       }
     if (cut.length || !(await rows.count())) {
@@ -171,11 +180,10 @@ for (const engine of [chromium, webkit]) {
     failed = true
   }
 
-  // A date field in a dialog stays inside the dialog (iOS Safari sizes
-  // temporal inputs itself unless appearance is none; see input.tsx).
-  await page.goto(`http://127.0.0.1:${port}/form-dialog`)
-  await page.getByRole("button", { name: "新增支出" }).first().click()
-  const date = page.locator('[role="dialog"] input[type="date"]')
+  // A native time field stays inside its column (iOS Safari sizes temporal
+  // inputs itself unless appearance is none; see input.tsx).
+  await page.goto(`http://127.0.0.1:${port}/input`)
+  const date = page.locator('input[type="time"]')
   await date.waitFor()
   // In the middle of the field: block puts it at the top in Safari.
   const middle = await date.evaluate((input) => {
@@ -184,7 +192,7 @@ for (const engine of [chromium, webkit]) {
   })
   if (!middle) {
     console.error(
-      `${engine.name()} /form-dialog: the date is not centered in its field`
+      `${engine.name()} /input: the time is not centered in its field`
     )
     failed = true
   }
@@ -198,7 +206,47 @@ for (const engine of [chromium, webkit]) {
   })
   if (fit.appearance !== "none" || !fit.inside) {
     console.error(
-      `${engine.name()} /form-dialog: the date field is not held to its column (${JSON.stringify(fit)})`
+      `${engine.name()} /input: the time field is not held to its column (${JSON.stringify(fit)})`
+    )
+    failed = true
+  }
+  // A date in a form is the registry's picker: as tall as an input, and open
+  // it is inside the screen with the focus on a day.
+  await page.goto(`http://127.0.0.1:${port}/form-dialog`)
+  await page.getByRole("button", { name: "新增支出" }).first().click()
+  const picker = page.getByRole("dialog").getByLabel("日期")
+  const tall = await picker.evaluate(
+    (button: HTMLElement) => button.offsetHeight
+  )
+  await picker.focus()
+  await page.keyboard.press("Enter")
+  const onDay = await page
+    .waitForFunction(() => document.activeElement?.hasAttribute("data-day"), {
+      timeout: 2000,
+    })
+    .then(
+      () => true,
+      () => false
+    )
+  // Measured once it has finished growing in.
+  await page.evaluate(() =>
+    Promise.allSettled(document.getAnimations().map((a) => a.finished))
+  )
+  const month = await page
+    .locator('[data-slot="popover-content"]')
+    .boundingBox()
+  const size = page.viewportSize()!
+  if (
+    tall !== 40 ||
+    !onDay ||
+    !month ||
+    month.x < 0 ||
+    month.y < 0 ||
+    month.x + month.width > size.width ||
+    month.y + month.height > size.height
+  ) {
+    console.error(
+      `${engine.name()} /form-dialog: the date picker is off (${JSON.stringify({ tall, onDay, month })})`
     )
     failed = true
   }
