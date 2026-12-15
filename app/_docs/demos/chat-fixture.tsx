@@ -1,0 +1,288 @@
+"use client"
+
+import * as React from "react"
+import {
+  HashIcon,
+  LockIcon,
+  MessageSquareIcon,
+  PencilIcon,
+  ListTodoIcon,
+  PlusIcon,
+  Trash2Icon,
+  UserIcon,
+  UsersIcon,
+  XIcon,
+} from "lucide-react"
+import { toast } from "sonner"
+
+import { ChatPane } from "@/registry/winlab/blocks/chat-layout/chat-layout"
+import {
+  ChannelItem,
+  ChannelList,
+  ChannelSection,
+} from "@/registry/winlab/blocks/channel-list/channel-list"
+import {
+  Composer,
+  type Mentionable,
+} from "@/registry/winlab/blocks/composer/composer"
+import { MemberList } from "@/registry/winlab/blocks/member-list/member-list"
+import {
+  DayDivider,
+  Mention,
+  Message,
+  MessageList,
+  MessageThread,
+  NewDivider,
+} from "@/registry/winlab/blocks/message-list/message-list"
+import { Badge } from "@/registry/winlab/ui/badge"
+import { Button } from "@/registry/winlab/ui/button"
+import { Tabs, TabsList, TabsTrigger } from "@/registry/winlab/ui/tabs"
+
+// A made-up lab conversation shared by the chat demos: roles, not people.
+const owner = "助理"
+export const mentionable: Mentionable[] = [
+  { handle: "scout", name: "Scout", agent: { owner } },
+  { handle: "netadmin", name: "網管" },
+  { handle: "assistant", name: "助理" },
+  { handle: "student", name: "碩一學生" },
+]
+
+const noop = () => toast("這是示範")
+const actions = (mine: boolean) => [
+  { label: "回覆", icon: <MessageSquareIcon />, onSelect: noop },
+  ...(mine
+    ? [
+        { label: "編輯", icon: <PencilIcon />, onSelect: noop },
+        {
+          label: "刪除",
+          icon: <Trash2Icon />,
+          onSelect: noop,
+          destructive: true,
+        },
+      ]
+    : []),
+]
+const send = async () => {
+  toast("已送出（示範）")
+  return true
+}
+
+export function DemoChannels({ filter = true }: { filter?: boolean }) {
+  return (
+    <ChannelList>
+      {filter && (
+        <Tabs defaultValue="all">
+          <TabsList className="w-full">
+            <TabsTrigger value="all">全部</TabsTrigger>
+            <TabsTrigger value="tasks">我的工作</TabsTrigger>
+          </TabsList>
+        </Tabs>
+      )}
+      <ChannelSection
+        title="頻道"
+        action={
+          <Button variant="ghost" size="icon" aria-label="開頻道">
+            <PlusIcon />
+          </Button>
+        }
+      >
+        <ChannelItem
+          href="#rack"
+          icon={<HashIcon />}
+          label="b09-機房"
+          current
+        />
+        <ChannelItem href="#all" icon={<HashIcon />} label="大家" unread />
+        <ChannelItem
+          href="#papers"
+          icon={<LockIcon />}
+          label="論文討論"
+          unread
+          mentions={1}
+        />
+      </ChannelSection>
+      <ChannelSection
+        title="私訊"
+        action={
+          <Button variant="ghost" size="icon" aria-label="傳私訊">
+            <PlusIcon />
+          </Button>
+        }
+      >
+        <ChannelItem href="#dm" icon={<UserIcon />} label="助理" />
+        <ChannelItem
+          href="#task"
+          icon={<ListTodoIcon />}
+          label="整理交換機設定備份"
+          detail="12/19 截止"
+          end={<Badge>進行中</Badge>}
+        />
+      </ChannelSection>
+    </ChannelList>
+  )
+}
+
+export function DemoMessages() {
+  return (
+    <MessageList>
+      <DayDivider>昨天</DayDivider>
+      <Message
+        author={{ name: "網管" }}
+        time="21:40"
+        dateTime="2026-12-14T21:40"
+      >
+        今晚 22:00 機櫃 R3 換 PDU，大約停 20 分鐘。
+      </Message>
+      <Message
+        author={{ name: "網管" }}
+        time="21:41"
+        dateTime="2026-12-14T21:41"
+        grouped
+        actions={actions(false)}
+      >
+        停機前請先把 R3 上的 VM 遷走，名單在 wiki
+        的機櫃頁。這次會一起換掉兩條老化的電源線，順便把 R3
+        背後的線整理一下：上層是管理網路、中間是資料網路、下層是儲存網路，整理完會貼照片。
+      </Message>
+      <DayDivider>今天</DayDivider>
+      <Message
+        author={{ name: "助理" }}
+        time="09:12"
+        dateTime="2026-12-15T09:12"
+        title="R3 上行埠掉包"
+        actions={actions(true)}
+        thread={<MessageThread href="#thread" count={2} last="09:15" />}
+      >
+        <Mention>@scout</Mention> 幫我看一下 R3 交換機的上行埠最近有沒有掉封包
+      </Message>
+      <NewDivider />
+      <Message
+        author={{ name: "碩一學生" }}
+        time="10:02"
+        dateTime="2026-12-15T10:02"
+        actions={actions(false)}
+      >
+        我的實驗 VM 已經關了
+      </Message>
+      <Message
+        author={{ name: "網管" }}
+        time="10:05"
+        dateTime="2026-12-15T10:05"
+        mentioned
+        actions={actions(false)}
+      >
+        <Mention>@assistant</Mention> 你的 GPU 節點也在 R3 嗎？
+      </Message>
+    </MessageList>
+  )
+}
+
+export function DemoConversation({ onMembers }: { onMembers?: () => void }) {
+  return (
+    <ChatPane
+      title="# b09-機房"
+      detail="機櫃、網路、停機通知"
+      actions={
+        onMembers && (
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="成員"
+            onClick={onMembers}
+          >
+            <UsersIcon />
+          </Button>
+        )
+      }
+      footer={
+        <Composer
+          placeholder="傳訊息到 # b09-機房"
+          mentions={mentionable}
+          onSend={send}
+          before={
+            <Button variant="ghost" size="icon" aria-label="開新串">
+              <PlusIcon />
+            </Button>
+          }
+        />
+      }
+    >
+      <DemoMessages />
+    </ChatPane>
+  )
+}
+
+export function DemoThread({ onClose }: { onClose?: () => void }) {
+  return (
+    <ChatPane
+      title="R3 上行埠掉包"
+      detail="# b09-機房"
+      actions={
+        onClose && (
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="關閉"
+            onClick={onClose}
+          >
+            <XIcon />
+          </Button>
+        )
+      }
+      footer={
+        <Composer
+          placeholder="回覆這個串"
+          mentions={mentionable}
+          onSend={send}
+        />
+      }
+    >
+      <MessageList>
+        <Message
+          author={{ name: "助理" }}
+          time="09:12"
+          dateTime="2026-12-15T09:12"
+          title="R3 上行埠掉包"
+        >
+          <Mention>@scout</Mention> 幫我看一下 R3 交換機的上行埠最近有沒有掉封包
+        </Message>
+        <Message
+          author={{ name: "Scout", agent: { owner } }}
+          time="09:13"
+          dateTime="2026-12-15T09:13"
+        >
+          R3 的 Te1/0/49 過去 24 小時有 312 個 CRC 錯誤，集中在 03:10 到
+          03:40。其他埠都是 0。建議先換光模組，再看錯誤有沒有停。
+        </Message>
+        <Message
+          author={{ name: "助理" }}
+          time="09:15"
+          dateTime="2026-12-15T09:15"
+        >
+          好，我明天帶新的光模組過去
+        </Message>
+      </MessageList>
+    </ChatPane>
+  )
+}
+
+export function DemoMembers() {
+  return (
+    <MemberList
+      groups={[
+        {
+          title: "成員",
+          people: [
+            { id: "1", name: "網管", role: "擁有者" },
+            { id: "2", name: "助理" },
+            { id: "3", name: "碩一學生" },
+          ],
+        },
+        {
+          title: "Agent",
+          people: [{ id: "4", name: "Scout", agent: { owner } }],
+        },
+      ]}
+    />
+  )
+}

@@ -14,6 +14,10 @@ const members: Member[] = [
   { id: "3", name: "會計", email: "accounting@winlab.tw" },
   { id: "4", name: "門禁管理", email: "door@winlab.tw" },
 ]
+const withAgents: Member[] = [
+  ...members,
+  { id: "5", name: "Scout", agent: { owner: "實驗室助理" } },
+]
 
 export function Demo() {
   const [signer, setSigner] = React.useState<string | null>(null)
@@ -32,11 +36,11 @@ export function Demo() {
         />
       </div>
       <div className="flex flex-col gap-2">
-        <Label htmlFor="attendees">與會者</Label>
+        <Label htmlFor="attendees">頻道成員</Label>
         <MemberCombobox
           id="attendees"
           multiple
-          members={members}
+          members={withAgents}
           value={attendees}
           onValueChange={setAttendees}
           className="w-full"

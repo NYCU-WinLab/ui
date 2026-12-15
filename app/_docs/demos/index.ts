@@ -14,6 +14,11 @@ import { Demo as StatusPageDemo } from "@/app/_docs/demos/status-page"
 import { Demo as ConsentDemo } from "@/app/_docs/demos/consent"
 import { Demo as DatePickerDemo } from "@/app/_docs/demos/date-picker"
 import { Demo as Wide } from "@/app/_docs/demos/wide"
+import { Demo as ChatLayoutDemo } from "@/app/_docs/demos/chat-layout"
+import { Demo as ChannelListDemo } from "@/app/_docs/demos/channel-list"
+import { Demo as MessageListDemo } from "@/app/_docs/demos/message-list"
+import { Demo as ComposerDemo } from "@/app/_docs/demos/composer"
+import { Demo as MemberListDemo } from "@/app/_docs/demos/member-list"
 import { Demo as ActionPanelDemo } from "@/app/_docs/demos/action-panel"
 import { Demo as FileUploadDemo } from "@/app/_docs/demos/file-upload"
 import { Demo as Button } from "@/app/_docs/demos/button"
@@ -118,4 +123,9 @@ export const demos: Record<string, ComponentType> = {
   orb: Orb,
   progress: Progress,
   chart: Chart,
+  "chat-layout": ChatLayoutDemo,
+  "channel-list": ChannelListDemo,
+  "message-list": MessageListDemo,
+  composer: ComposerDemo,
+  "member-list": MemberListDemo,
 }
