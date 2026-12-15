@@ -136,17 +136,19 @@ function AppShell({
   return (
     <TooltipProvider>
       {/* Content scrolling under the corners fades into frosted glass. The
+        band stays solid behind the corner text and fades only past it, so
+        a field scrolling under the footer never shows through the words. The
         bands carry the page's color: iOS Safari tints its own bars from a
         fixed element at the screen's edge, and a transparent one turns
         them black. */}
       <div
         aria-hidden
-        className="pointer-events-none fixed inset-x-0 top-0 z-40 h-16 bg-background mask-b-from-0% backdrop-blur-md"
+        className="pointer-events-none fixed inset-x-0 top-0 z-40 h-16 bg-background mask-b-from-80% backdrop-blur-md"
       />
       {!bottomOff && (
         <div
           aria-hidden
-          className="pointer-events-none fixed inset-x-0 bottom-0 z-40 h-16 bg-background mask-t-from-0% backdrop-blur-md"
+          className="pointer-events-none fixed inset-x-0 bottom-0 z-40 h-16 bg-background mask-t-from-80% backdrop-blur-md"
         />
       )}
 
