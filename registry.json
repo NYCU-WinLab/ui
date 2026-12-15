@@ -171,6 +171,9 @@
           "leading-read": "1.625",
           "spacing-avatar-row": "calc((1.5rem + 1rem * 1.625) / 2 + 1rem)",
           "spacing-avatar-row-top": "calc((1.5rem - 1rem) / 2)",
+          "spacing-edge": "max(1rem, env(safe-area-inset-bottom))",
+          "spacing-edge-top": "max(1rem, env(safe-area-inset-top))",
+          "spacing-edge-right": "max(1rem, env(safe-area-inset-right))",
           "font-sans": "var(--font-inter), var(--font-noto-sans-jp), var(--font-noto-sans-tc), sans-serif",
           "font-heading": "var(--font-inter), var(--font-noto-sans-jp), var(--font-noto-sans-tc), sans-serif",
           "font-mono": "var(--font-jetbrains-mono), var(--font-noto-sans-jp), var(--font-noto-sans-tc), monospace",
@@ -1687,13 +1690,15 @@
       "name": "image-viewer",
       "type": "registry:block",
       "title": "Image Viewer",
-      "description": "A lightbox: only the picture over the dimmed page, always whole, never larger than it is; a swipe, the arrow keys or a press goes to the next.",
+      "description": "A lightbox: the picture over the dimmed page, always whole, never larger than it is, with download and close at the top right; a swipe, the arrow keys or a press goes to the next.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://ui.winlab.tw/r/button.json"
+        "https://ui.winlab.tw/r/floating.json",
+        "https://ui.winlab.tw/r/tooltip.json",
+        "https://ui.winlab.tw/r/utils.json"
       ],
       "files": [
         {

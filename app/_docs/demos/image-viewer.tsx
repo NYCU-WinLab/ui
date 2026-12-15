@@ -27,7 +27,11 @@ export function Demo() {
           {p.alt}
         </Button>
       ))}
-      <ImageViewer images={pictures} index={index} onIndexChange={setIndex} />
+      <ImageViewer
+        images={pictures.map((p) => ({ ...p, download: p.src }))}
+        index={index}
+        onIndexChange={setIndex}
+      />
     </div>
   )
 }
