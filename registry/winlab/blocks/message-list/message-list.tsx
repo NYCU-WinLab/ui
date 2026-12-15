@@ -262,7 +262,10 @@ function MessageActions({ actions }: { actions: MessageAction[] }) {
         </Tooltip>
       ))}
       <DropdownMenu>
-        <DropdownMenuTrigger aria-label="更多動作" className={button}>
+        <DropdownMenuTrigger
+          aria-label="更多動作"
+          className={cn(button, "pointer-coarse:size-10")}
+        >
           <EllipsisIcon />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
