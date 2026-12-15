@@ -1395,6 +1395,26 @@
       ]
     },
     {
+      "name": "task-card",
+      "type": "registry:block",
+      "title": "Task card",
+      "description": "A task inside a chat message, in the announcement's frame: the status badge (or a menu around it), the subject, what is asked, then the due day (warning color when overdue) and the assignees; a done or cancelled task keeps a quiet subject.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/utils.json",
+        "https://ui.winlab.tw/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/blocks/task-card/task-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "composer",
       "type": "registry:block",
       "title": "Composer",

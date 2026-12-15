@@ -97,6 +97,7 @@ Moving an existing shadcn (Radix) app over: see [MIGRATING.md](MIGRATING.md) for
 | `status-page` | `registry:block` | A spotlight page that says what happened and the way out: not found, an error, no access; the site's own 404 uses it |
 | `consent` | `registry:block` | A spotlight page where a member lets a program act for them, such as an MCP client signing in; a plain form posting `allow=yes` or `allow=no` |
 | `date-picker` | `registry:block` | A date field with the same closed look as `select`; opens a `calendar`, closes on choice, can block days, and posts yyyy-mm-dd under `name` for `form-dialog` |
+| `task-card` | `registry:block` | A task inside a chat message, in the announcement's frame: status, subject, what is asked, the due day and the assignees; an overdue day is in the warning color, a finished task's subject is quiet |
 | `image-viewer` | `registry:block` | A lightbox: the picture over the dimmed page, whole and at most its own size, with download and close at the top right; several go left and right with a swipe or the arrow keys |
 | `emoji-picker` | `registry:block` | Every emoji in a grid, searched by its Traditional Chinese or English name, with the arrow keys; for a popover or a dialog |
 | `reactions` | `registry:block` | Emoji on a message: chips with a count and who reacted, and a row of common emoji that opens the whole picker |
