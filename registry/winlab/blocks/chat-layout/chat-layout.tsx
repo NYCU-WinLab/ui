@@ -83,7 +83,7 @@ function ChatLayout({
         <div
           inert={!open}
           className={cn(
-            "min-h-0 w-full md:-mr-1 md:flex md:shrink-0 md:overflow-hidden md:transition-all md:duration-overlay",
+            "min-h-0 w-full md:-mr-1 md:flex md:shrink-0 md:overflow-hidden md:transition-all md:duration-overlay md:motion-reduce:transition-none",
             view === "aside" ? "flex" : "hidden",
             open ? "md:w-77 xl:w-85" : "md:w-0 md:opacity-0",
             hydrated && "starting:md:w-0 starting:md:opacity-0"
