@@ -225,6 +225,13 @@ export const docs: Doc[] = [
   },
   {
     group: "區塊",
+    slug: "image-viewer",
+    title: "圖片檢視",
+    description: "一張圖鋪滿畫面，永遠看得到整張，也擋不到按鈕。",
+    item: "image-viewer",
+  },
+  {
+    group: "區塊",
     slug: "action-panel",
     title: "單一動作",
     description:

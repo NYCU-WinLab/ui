@@ -1614,6 +1614,25 @@
       ]
     },
     {
+      "name": "image-viewer",
+      "type": "registry:block",
+      "title": "Image Viewer",
+      "description": "One picture over the whole screen: always whole, never larger than it is, with the name and the actions in rows it cannot cover.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/blocks/image-viewer/image-viewer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "expand-row",
       "type": "registry:block",
       "title": "Expand Row",

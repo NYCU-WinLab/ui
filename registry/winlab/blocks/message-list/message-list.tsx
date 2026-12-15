@@ -398,6 +398,8 @@ function MessageActions({ actions }: { actions: MessageAction[] }) {
   // For a mouse or a keyboard only: a touch screen never draws this bar
   // (pointer-coarse:hidden), a long press opens the same menu there.
   const quick = actions.filter((a) => !a.destructive && !a.menuOnly).slice(0, 2)
+  // The menu holds what the bar does not; with nothing left there is none.
+  const rest = actions.filter((a) => !quick.includes(a))
   const button =
     "flex size-8 items-center justify-center rounded-control text-muted-foreground transition-colors duration-state outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-4"
   return (
@@ -423,14 +425,16 @@ function MessageActions({ actions }: { actions: MessageAction[] }) {
             <TooltipContent>{action.label}</TooltipContent>
           </Tooltip>
         ))}
-        <DropdownMenu>
-          <DropdownMenuTrigger aria-label="更多動作" className={button}>
-            <EllipsisIcon />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <MenuItems actions={actions} />
-          </DropdownMenuContent>
-        </DropdownMenu>
+        {rest.length > 0 && (
+          <DropdownMenu>
+            <DropdownMenuTrigger aria-label="更多動作" className={button}>
+              <EllipsisIcon />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <MenuItems actions={rest} />
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
       </div>
     </div>
   )
@@ -456,7 +460,7 @@ function ReplyQuote({
       type="button"
       data-slot="reply-quote"
       onClick={onSelect}
-      className="mb-1 flex max-w-full min-w-0 flex-col self-start border-l-2 border-input px-2 text-left leading-read text-muted-foreground transition-colors duration-state outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+      className="mb-1 flex max-w-full min-w-0 flex-col self-start border-l-2 border-input px-2 text-left leading-read text-muted-foreground transition-colors duration-state outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:min-h-10"
     >
       <span className="max-w-full truncate font-medium">{name}</span>
       <span className="max-w-full truncate">{children}</span>

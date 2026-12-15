@@ -63,6 +63,7 @@ import { Demo as AvatarStackDemo } from "@/app/_docs/demos/avatar-stack"
 import { Demo as CountdownDemo } from "@/app/_docs/demos/countdown"
 import { Demo as MarkdownDemo } from "@/app/_docs/demos/markdown"
 import { Demo as WeekCalendarDemo } from "@/app/_docs/demos/week-calendar"
+import { Demo as ImageViewerDemo } from "@/app/_docs/demos/image-viewer"
 import { Demo as ExpandRowDemo } from "@/app/_docs/demos/expand-row"
 import { Demo as Chart } from "@/app/_docs/demos/chart"
 import { Demo as Progress } from "@/app/_docs/demos/progress"
@@ -125,6 +126,7 @@ export const demos: Record<string, ComponentType> = {
   countdown: CountdownDemo,
   "week-calendar": WeekCalendarDemo,
   markdown: MarkdownDemo,
+  "image-viewer": ImageViewerDemo,
   "expand-row": ExpandRowDemo,
   "number-ticker": NumberTicker,
   orb: Orb,
