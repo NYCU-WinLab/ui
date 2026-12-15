@@ -227,7 +227,7 @@ function Message({
   const head = !grouped || !!title
   const live = !deleted
   const [picking, setPicking] = React.useState(false)
-  const text = React.useRef<HTMLDivElement>(null)
+  const text = React.useRef<HTMLSpanElement>(null)
   const menu: MessageAction[] = live
     ? [
         {
@@ -353,13 +353,12 @@ function Message({
             <p className="leading-read font-semibold wrap-anywhere">{title}</p>
           )}
           <div
-            ref={text}
             className={cn(
               "max-w-prose leading-read wrap-anywhere whitespace-pre-wrap",
               deleted && "text-muted-foreground"
             )}
           >
-            {deleted ? "訊息已刪除" : children}
+            <span ref={text}>{deleted ? "訊息已刪除" : children}</span>
             {edited && !deleted && (
               <span className="text-muted-foreground">（已編輯）</span>
             )}
