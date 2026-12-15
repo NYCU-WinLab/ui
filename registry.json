@@ -1239,7 +1239,7 @@
       "name": "chat-layout",
       "type": "registry:block",
       "title": "Chat Layout",
-      "description": "Chat in three panes split by lines (channels, conversation, members or a thread); one pane at a time on a phone. ChatPane is a pane with a head row, a scrolling body and a foot.",
+      "description": "Chat in three panes split by lines (channels, conversation, members); one pane at a time on a phone. ChatPane is a pane with a head row, a scrolling body and a foot.",
       "dependencies": [
         "cn"
       ],
@@ -1275,7 +1275,7 @@
       "name": "message-list",
       "type": "registry:block",
       "title": "Message List",
-      "description": "Chat messages: runs by one author grouped, day and new-message lines, hover actions with a menu that touch screens always show, thread links and mentions.",
+      "description": "Chat messages: runs by one author grouped, day and new-message lines, hover actions with a menu that a long press opens on a touch screen, replies that quote the message they answer, and mentions.",
       "dependencies": [
         "cn",
         "lucide-react"
@@ -1318,7 +1318,7 @@
       "name": "composer",
       "type": "registry:block",
       "title": "Composer",
-      "description": "The compact message box of chat: grows with the text, Enter sends (never while an input method composes), @ opens a list of people and agents; pasted files go to onFiles, and the files waiting to be sent show above it.",
+      "description": "The compact message box of chat: grows with the text, Enter sends (never while an input method composes), @ opens a list of people and agents; pasted files go to onFiles, and the files waiting to be sent and the message being answered show above it.",
       "dependencies": [
         "cn",
         "lucide-react"

@@ -36,10 +36,10 @@ type PickerMember = {
 }
 
 type MemberPickerProps = {
-  /** The dialog's title: 傳私訊, 加成員. */
+  /** The dialog's title. */
   title: string
   members: PickerMember[]
-  /** Ids listed first, under 最近, in this order: recent conversations. */
+  /** Ids listed first, in this order: recent conversations. */
   recent?: string[]
   trigger: React.ReactElement
   open?: boolean
@@ -52,7 +52,7 @@ type MemberPickerProps = {
     }
   | {
       multiple: true
-      /** The confirm button's label, with the count after it: 加入. */
+      /** The confirm button's label; the count follows it. */
       confirmLabel: string
       onConfirm: (ids: string[]) => void | Promise<void>
     }

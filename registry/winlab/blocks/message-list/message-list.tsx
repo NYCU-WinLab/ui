@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import Link from "next/link"
 import { CopyIcon, EllipsisIcon, ReplyIcon } from "lucide-react"
 
 import {
@@ -154,7 +153,7 @@ function Message({
   edited = false,
   deleted = false,
   actions = [],
-  thread,
+  quote,
   className,
   children,
 }: {
@@ -164,15 +163,15 @@ function Message({
   /** The moment, for the time element and screen readers. */
   dateTime: string
   grouped?: boolean
-  /** The title of a thread that starts here. */
+  /** A bold first line: the subject of a task or an old titled message. */
   title?: React.ReactNode
   /** The message mentions the reader: a primary tint and a bar at the left. */
   mentioned?: boolean
   edited?: boolean
   deleted?: boolean
   actions?: MessageAction[]
-  /** The thread under it (MessageThread). */
-  thread?: React.ReactNode
+  /** What it answers, above the text (ReplyQuote). */
+  quote?: React.ReactNode
   className?: string
   children?: React.ReactNode
 }) {
@@ -302,6 +301,7 @@ function Message({
               </time>
             </header>
           )}
+          {live && quote}
           {title && (
             <p className="leading-read font-semibold wrap-anywhere">{title}</p>
           )}
@@ -317,7 +317,6 @@ function Message({
               <span className="text-muted-foreground">（已編輯）</span>
             )}
           </div>
-          {thread}
         </div>
       </div>
       {live && actions.length > 0 && <MessageActions actions={actions} />}
@@ -394,29 +393,31 @@ function MessageActions({ actions }: { actions: MessageAction[] }) {
   )
 }
 
-/** Under a message that has a thread: how many replies and when the last
- * came; it opens the thread. */
-function MessageThread({
-  href,
-  count,
-  last,
+/** Above the text of a reply: whose message it answers and how it starts.
+ * Pressing it goes to that message. Two lines, cut at the pane's edge, on
+ * the text's line height with no gap above: the avatar spans the name line
+ * and the first line under it. */
+function ReplyQuote({
+  name,
+  onSelect,
+  children,
 }: {
-  href: string
-  count: number
-  /** When the last reply came, as shown. */
-  last?: string
+  /** Who wrote the original. */
+  name: string
+  onSelect?: () => void
+  /** The start of the original, as plain text. */
+  children: React.ReactNode
 }) {
   return (
-    <Link
-      href={href}
-      scroll={false}
-      className="-mx-1 inline-flex items-center gap-2 rounded-control px-1 py-1 font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:min-h-10"
+    <button
+      type="button"
+      data-slot="reply-quote"
+      onClick={onSelect}
+      className="mb-1 flex max-w-full min-w-0 flex-col self-start rounded-control border-l-2 border-input px-2 text-left leading-read text-muted-foreground transition-colors duration-state outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
     >
-      {count} 則回覆
-      {last && (
-        <span className="font-normal text-muted-foreground">最後 {last}</span>
-      )}
-    </Link>
+      <span className="max-w-full truncate font-medium">{name}</span>
+      <span className="max-w-full truncate">{children}</span>
+    </button>
   )
 }
 
@@ -430,8 +431,8 @@ export {
   Mention,
   Message,
   MessageList,
-  MessageThread,
   NewDivider,
+  ReplyQuote,
   type Author,
   type MessageAction,
 }
