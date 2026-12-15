@@ -68,6 +68,7 @@ import { Demo as WeekCalendarDemo } from "@/app/_docs/demos/week-calendar"
 import { Demo as ImageViewerDemo } from "@/app/_docs/demos/image-viewer"
 import { Demo as ExpandRowDemo } from "@/app/_docs/demos/expand-row"
 import { Demo as RowMenuDemo } from "@/app/_docs/demos/row-menu"
+import { Demo as PlayerBarDemo } from "@/app/_docs/demos/player-bar"
 import { Demo as SettingsListDemo } from "@/app/_docs/demos/settings-list"
 import { Demo as Chart } from "@/app/_docs/demos/chart"
 import { Demo as Progress } from "@/app/_docs/demos/progress"
@@ -133,6 +134,7 @@ export const demos: Record<string, ComponentType> = {
   "image-viewer": ImageViewerDemo,
   "expand-row": ExpandRowDemo,
   "row-menu": RowMenuDemo,
+  "player-bar": PlayerBarDemo,
   "settings-list": SettingsListDemo,
   "number-ticker": NumberTicker,
   orb: Orb,

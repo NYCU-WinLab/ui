@@ -509,6 +509,34 @@ for (const engine of [chromium, webkit]) {
     )
     failed = true
   }
+  // A player bar with a long title: inside the screen, every button a 40px
+  // target, and its panel as wide as the bar, 8px above it.
+  await page.goto(`http://127.0.0.1:${port}/player-bar`)
+  await page.locator('[data-slot="toolbar"]').waitFor()
+  await page.getByRole("button", { name: "展開" }).click()
+  await page.locator('[data-slot="toolbar-panel-content"]').waitFor()
+  await page.waitForTimeout(400)
+  const bar = await page.evaluate(() => {
+    const at = (slot: string) =>
+      document.querySelector(`[data-slot="${slot}"]`)!
+    const b = at("toolbar").getBoundingClientRect()
+    const p = at("toolbar-panel-content").getBoundingClientRect()
+    return {
+      out: b.left < 0 || b.right > innerWidth,
+      gap: Math.round(b.top - p.bottom),
+      wider: Math.round(p.width - b.width),
+      small: [...at("toolbar").querySelectorAll("button")].filter((button) => {
+        const r = button.getBoundingClientRect()
+        return r.width < 40 || r.height < 40
+      }).length,
+    }
+  })
+  if (bar.out || bar.gap !== 8 || bar.wider !== 0 || bar.small) {
+    console.error(
+      `${engine.name()} /player-bar: the bar or its panel is off (${JSON.stringify(bar)})`
+    )
+    failed = true
+  }
   // One frame per surface (DESIGN.md, Radius): inside a dialog, no control
   // draws a full border of its own around the search input or results.
   await page.goto(`http://127.0.0.1:${port}/command-dialog`)
@@ -541,5 +569,5 @@ for (const engine of [chromium, webkit]) {
 server.close()
 if (failed) process.exit(1)
 console.log(
-  "at 390px no message list scrolls sideways, no message is cut off, avatars span two lines, a member row's action is a 40px touch target, date fields fit, no settings row wraps and the search dialog has one frame"
+  "at 390px no message list scrolls sideways, no message is cut off, avatars span two lines, a member row's action is a 40px touch target, date fields fit, no settings row wraps, the player bar fits and the search dialog has one frame"
 )
