@@ -26,12 +26,18 @@ type Mentionable = {
 // send button inside it. Enter sends, Shift+Enter breaks the line; Enter
 // that picks a character in an input method never sends. Typing @ opens a
 // list of the people and agents who can be mentioned: arrows move, Enter or
-// Tab picks, Escape closes.
+// Tab picks, Escape closes. Files pasted into the box go to onFiles; the
+// files waiting to be sent show above the box (files), and with ready the
+// message may go with no text.
 function Composer({
   placeholder,
   mentions = [],
   onSend,
   before,
+  files,
+  ready = false,
+  busy = false,
+  onFiles,
   disabled = false,
   maxLength = 5000,
   className,
@@ -43,6 +49,14 @@ function Composer({
   onSend: (body: string) => Promise<boolean>
   /** Left of the text: one icon button, such as a new thread (+). */
   before?: React.ReactNode
+  /** Above the box: the files that go with the message. */
+  files?: React.ReactNode
+  /** Something besides text is ready to send (files): empty text may go. */
+  ready?: boolean
+  /** Not yet: files are still uploading. */
+  busy?: boolean
+  /** Files pasted into the box. */
+  onFiles?: (files: File[]) => void
   disabled?: boolean
   maxLength?: number
   className?: string
@@ -96,7 +110,7 @@ function Composer({
 
   async function send() {
     const text = body.trim()
-    if (!text || pending || disabled) return
+    if ((!text && !ready) || pending || disabled || busy) return
     setPending(true)
     try {
       if (await onSend(text)) setBody("")
@@ -158,6 +172,7 @@ function Composer({
           ))}
         </ul>
       )}
+      {files}
       <div className="flex items-end gap-1 rounded-menu border border-input p-1 transition-colors duration-state focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 dark:bg-input/30">
         {before}
         <Textarea
@@ -181,6 +196,12 @@ function Composer({
             track(event.currentTarget.value, event.currentTarget.selectionStart)
           }
           onBlur={() => setQuery(null)}
+          onPaste={(event) => {
+            const pasted = Array.from(event.clipboardData.files)
+            if (!onFiles || pasted.length === 0) return
+            event.preventDefault()
+            onFiles(pasted)
+          }}
           onKeyDown={(event) => {
             const composing =
               event.nativeEvent.isComposing || event.keyCode === 229
@@ -223,10 +244,10 @@ function Composer({
         <button
           type="submit"
           aria-label={pending ? "送出中" : "送出"}
-          disabled={!body.trim() || pending || disabled}
+          disabled={(!body.trim() && !ready) || pending || disabled || busy}
           className={cn(
             "flex size-10 shrink-0 items-center justify-center rounded-control transition-colors duration-state outline-none focus-visible:ring-3 focus-visible:ring-primary/50 [&_svg]:size-5",
-            body.trim()
+            (body.trim() || ready) && !busy
               ? "bg-primary text-primary-foreground hover:bg-primary/90"
               : "bg-muted text-muted-foreground"
           )}

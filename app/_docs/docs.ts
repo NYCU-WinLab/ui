@@ -153,7 +153,7 @@ export const docs: Doc[] = [
     group: "區塊",
     slug: "composer",
     title: "輸入框",
-    description: "一行輸入框跟著字變高，Enter 送出，打 @ 選人或 agent。",
+    description: "一行輸入框跟著字變高，Enter 送出，打 @ 選人或 agent，貼上的檔案交給頁面上傳。",
     item: "composer",
   },
   {
