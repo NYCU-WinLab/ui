@@ -108,6 +108,20 @@ export const docs: Doc[] = [
   },
   {
     group: "區塊",
+    slug: "settings-list",
+    title: "設定列",
+    description: "設定頁的列：左邊名字，列尾 1 個開關、選單或「⋯」，不換行。",
+    item: "settings-list",
+  },
+  {
+    group: "區塊",
+    slug: "row-menu",
+    title: "列的動作",
+    description: "一列的動作都收在列尾的「⋯」。",
+    item: "row-menu",
+  },
+  {
+    group: "區塊",
     slug: "section",
     title: "區塊分組",
     description: "頁面上的一組內容：上方一條分隔線與標題，不用卡片。",
