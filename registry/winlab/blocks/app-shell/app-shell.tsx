@@ -261,16 +261,9 @@ function AppShell({
           <div className="w-full max-w-2xl">{children}</div>
         </main>
       ) : layout === "wide" ? (
-        <main className={cn("w-full px-4 pt-24", end)}>
-          {children}
-        </main>
+        <main className={cn("w-full px-4 pt-24", end)}>{children}</main>
       ) : (
-        <main
-          className={cn(
-            "mx-auto w-full max-w-4xl px-6 pt-24",
-            end
-          )}
-        >
+        <main className={cn("mx-auto w-full max-w-4xl px-6 pt-24", end)}>
           {children}
         </main>
       )}
