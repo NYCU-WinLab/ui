@@ -1,3 +1,5 @@
+"use client"
+
 import { Announcement } from "@/registry/winlab/blocks/announcement/announcement"
 
 export function Demo() {
