@@ -159,7 +159,7 @@ function Composer({
               {m.agent ? (
                 <>
                   <span className="truncate text-muted-foreground">
-                    {m.agent.owner} 的 agent
+                    {m.agent.owner}
                   </span>
                   <Badge variant="outline">agent</Badge>
                 </>

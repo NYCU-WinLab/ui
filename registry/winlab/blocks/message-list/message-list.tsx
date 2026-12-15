@@ -284,7 +284,7 @@ function Message({
               {author.agent && (
                 <>
                   <span className="truncate text-muted-foreground">
-                    {author.agent.owner} 的 agent
+                    {author.agent.owner}
                   </span>
                   <Badge variant="outline">agent</Badge>
                 </>

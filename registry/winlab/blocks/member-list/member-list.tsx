@@ -50,9 +50,7 @@ function MemberList({
                     <span className="truncate">{person.name}</span>
                     {(person.agent || person.role) && (
                       <span className="truncate text-muted-foreground">
-                        {person.agent
-                          ? `${person.agent.owner} 的 agent`
-                          : person.role}
+                        {person.agent ? person.agent.owner : person.role}
                       </span>
                     )}
                     {person.agent && <Badge variant="outline">agent</Badge>}
