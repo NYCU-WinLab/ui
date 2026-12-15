@@ -388,7 +388,12 @@ for (const engine of [chromium, webkit]) {
       const body = frame.querySelector('[data-slot="message"] p')
       if (body) body.textContent = "x".repeat(600)
       const edge = frame.getBoundingClientRect().right
-      return [...frame.children]
+      // The aside's wrapper reaches 4px out on purpose, for focus rings.
+      return [
+        ...frame.querySelectorAll(
+          ":scope > nav, :scope > section, :scope > div > aside"
+        ),
+      ]
         .filter((e) => e.getBoundingClientRect().right > edge + 1)
         .map((e) => e.tagName.toLowerCase())
     })
@@ -429,6 +434,17 @@ for (const engine of [chromium, webkit]) {
     if (short.length) {
       console.error(
         `${engine.name()} /chat-layout at ${width}, bottom edge: ${short.join(", ")}`
+      )
+      failed = true
+    }
+    const sides = await layout.evaluate((frame) =>
+      ["nav", "aside"].map((q) =>
+        Math.round(frame.querySelector(q)!.getBoundingClientRect().width)
+      )
+    )
+    if (sides[0] !== sides[1]) {
+      console.error(
+        `${engine.name()} /chat-layout at ${width}: the list is ${sides[0]}px wide and the aside ${sides[1]}px`
       )
       failed = true
     }
