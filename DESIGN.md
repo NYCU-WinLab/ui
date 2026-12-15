@@ -51,18 +51,19 @@ Every app page has one loud thing and keeps the rest quiet.
 
 ## Chat
 
-Chat is the one app with a pane that stays: Discord's structure (channels, conversation, members or a thread) in the page's own colors, and Telegram's phone layout. It uses `fill`, `chat-layout`, `channel-list`, `message-list`, `composer` and `member-list`.
+Chat is the one app with a pane that stays: Discord's structure (channels, conversation, members) in the page's own colors, and Telegram's phone layout. It uses `fill`, `chat-layout`, `channel-list`, `message-list`, `composer` and `member-list`.
 
 - The panes are split by a line (`border-l`), never by a second fill: the channel pane is not a sidebar with its own surface. Only the current channel row has the `muted` fill.
-- Below `md` one pane shows at a time, in the order of a phone app: the list, the conversation, the thread. The breadcrumb is the way back (Chat / # 頻道 / 串); there is no separate back bar.
+- Below `md` one pane shows at a time, in the order of a phone app: the list, the conversation, the members. The breadcrumb is the way back (Chat / # 頻道); there is no separate back bar.
 - Messages are rows, not bubbles: a run by one author within a few minutes shows the avatar, name and time once. No divider between messages; a day line and the 新訊息 line are the only lines in the list.
-- Inside chat, an @mention, the 新訊息 line, a mention count and a thread link use `primary`: they are what the reader is looking for, the way the focus is on other pages. A message that mentions the reader gets a `primary` tint and a bar at its left edge.
+- Inside chat, an @mention, the 新訊息 line, and a mention count use `primary`: they are what the reader is looking for, the way the focus is on other pages. A message that mentions the reader gets a `primary` tint and a bar at its left edge.
 - Actions on a message: the first two as icon buttons and a `⋯` menu with all of them, shown on hover or focus. Touch screens have no hover; see the next rules. Nothing ever sits on top of the text.
 - Nothing in the list is wider than its pane: message text, titles and badges break or truncate (`wrap-anywhere`), and no row uses a negative margin to reach past the pane. `bun run layout:check` loads the message demos at 390px in Chromium and WebKit and fails when a list scrolls sideways.
 - Touch works like Telegram: a tap does nothing, a long press opens the message menu (複製 first, then its actions), and a swipe to the left runs the action marked `swipe` (回覆). Pointing devices keep the hover bar.
 - Message text reads at `leading-read` (1.625, for mixed Chinese and English). The avatar spans the name line and the first line of text (`size-avatar-row`, `mt-avatar-row-top`, both derived from the type tokens); `layout:check` holds it to 1.5px and fails when a message is cut off. A client name (`via`) is quiet text, not a badge.
-- The composer is one line inside the screen's bottom edge, the send button inside it. A plain message has no title field. A titled thread or a task starts from its own action (`+`), in a channel. The gap from the box's edge to the `+` glyph equals the gap from the glyph to the text, and focus only darkens the border (no ring: the box is large).
+- The composer is one line inside the screen's bottom edge, the send button inside it. A plain message has no title field. A task starts from its own action (`+`), in a channel. The gap from the box's edge to the `+` glyph equals the gap from the glyph to the text, and focus only darkens the border (no ring: the box is large).
 - The composer's `+` opens its menu (`menu`: icon, label, onSelect), above the box on every screen: one entry per thing to add (新增工單, 圖片與檔案, later photos and cloud files). An entry that needs more opens the caller's own dialog. Paste and drop go straight to `onFiles`, not through `+`; waiting files show above the box (`files`).
+- There are no threads, only replies, as in Telegram: every message is on the one timeline. A reply shows the message it answers above its text (`ReplyQuote`: name and first line), and pressing the quote goes there. 回覆 puts that message above the composer (`replyTo`) with an X to drop it.
 - An agent is named with its owner ("Scout", "助理 的 agent") and an `outline` badge reading agent; never by a handle alone.
 
 ## Two layers

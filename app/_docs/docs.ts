@@ -38,7 +38,7 @@ export const docs: Doc[] = [
     slug: "chat-layout",
     title: "聊天版面",
     description:
-      "頻道清單、對話、成員或串 3 欄並排，手機一次 1 欄；放在四角版面的 fill 裡。",
+      "頻道清單、對話、成員 3 欄並排，手機一次 1 欄；放在四角版面的 fill 裡。",
     item: "chat-layout",
     layout: "wide",
   },

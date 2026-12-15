@@ -11,7 +11,6 @@ import {
   Trash2Icon,
   UserIcon,
   UsersIcon,
-  XIcon,
 } from "lucide-react"
 import { toast } from "sonner"
 
@@ -31,8 +30,8 @@ import {
   Mention,
   Message,
   MessageList,
-  MessageThread,
   NewDivider,
+  ReplyQuote,
 } from "@/registry/winlab/blocks/message-list/message-list"
 import { Badge } from "@/registry/winlab/ui/badge"
 import { Button } from "@/registry/winlab/ui/button"
@@ -151,9 +150,22 @@ export function DemoMessages() {
         dateTime="2026-12-15T09:12"
         title="R3 上行埠掉包"
         actions={actions(true)}
-        thread={<MessageThread href="#thread" count={2} last="09:15" />}
       >
         <Mention>@scout</Mention> 幫我看一下 R3 交換機的上行埠最近有沒有掉封包
+      </Message>
+      <Message
+        author={{ name: "Scout", agent: { owner } }}
+        time="09:13"
+        dateTime="2026-12-15T09:13"
+        actions={actions(false)}
+        quote={
+          <ReplyQuote name="助理" onSelect={noop}>
+            @scout 幫我看一下 R3 交換機的上行埠最近有沒有掉封包
+          </ReplyQuote>
+        }
+      >
+        R3 的 Te1/0/49 過去 24 小時有 312 個 CRC 錯誤，集中在 03:10 到
+        03:40。其他埠都是 0。建議先換光模組，再看錯誤有沒有停。
       </Message>
       <NewDivider />
       <Message
@@ -212,69 +224,11 @@ export function DemoConversation({ onMembers }: { onMembers?: () => void }) {
           placeholder="傳訊息到 # b09-機房"
           mentions={mentionable}
           onSend={send}
-          before={
-            <Button variant="ghost" size="icon" aria-label="開新串">
-              <PlusIcon />
-            </Button>
-          }
+          menu={[{ label: "新增工單", icon: <ListTodoIcon />, onSelect: noop }]}
         />
       }
     >
       <DemoMessages />
-    </ChatPane>
-  )
-}
-
-export function DemoThread({ onClose }: { onClose?: () => void }) {
-  return (
-    <ChatPane
-      title="R3 上行埠掉包"
-      detail="# b09-機房"
-      actions={
-        onClose && (
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label="關閉"
-            onClick={onClose}
-          >
-            <XIcon />
-          </Button>
-        )
-      }
-      footer={
-        <Composer
-          placeholder="回覆這個串"
-          mentions={mentionable}
-          onSend={send}
-        />
-      }
-    >
-      <MessageList>
-        <Message
-          author={{ name: "助理" }}
-          time="09:12"
-          dateTime="2026-12-15T09:12"
-          title="R3 上行埠掉包"
-        >
-          <Mention>@scout</Mention> 幫我看一下 R3 交換機的上行埠最近有沒有掉封包
-        </Message>
-        <Message
-          author={{ name: "Scout", agent: { owner } }}
-          time="09:13"
-          dateTime="2026-12-15T09:13"
-        >
-          R3 的 Te1/0/49 過去 24 小時有 312 個 CRC 錯誤，集中在 03:10 到
-          03:40。其他埠都是 0。建議先換光模組，再看錯誤有沒有停。
-        </Message>
-        <Message
-          author={{ name: "助理" }}
-          time="09:15"
-          dateTime="2026-12-15T09:15"
-        >
-          好，我明天帶新的光模組過去
-        </Message>
-      </MessageList>
     </ChatPane>
   )
 }
