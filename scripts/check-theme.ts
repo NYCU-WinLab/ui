@@ -24,7 +24,12 @@ function readBlock(selector: string) {
   return Object.fromEntries(
     [...body.matchAll(/--([\w*-]+):\s*([^;]+);/g)].map((m) => [
       m[1],
-      m[2].replace(/\s+/g, " ").trim(),
+      // Prettier breaks a long calc() after its parenthesis.
+      m[2]
+        .replace(/\s+/g, " ")
+        .replace(/\( /g, "(")
+        .replace(/ \)/g, ")")
+        .trim(),
     ])
   )
 }

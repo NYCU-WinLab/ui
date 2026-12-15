@@ -111,6 +111,7 @@ Moving an existing shadcn (Radix) app over: see [MIGRATING.md](MIGRATING.md) for
 | `claude-code` | `registry:block` | Claude Code's screen in a `terminal` for demos and install guides: welcome, prompts, MCP calls, permission questions, the `/plugins` menus (marketplaces, the plugin list with its search box, plugin details) and `/mcp`; content through props; colors are `claude-*` tokens from Claude Code's dark theme |
 | `typing` | `registry:lib` | Timed keystrokes for typing animations: a steady pace (100ms a key, about 120 WPM) with jitter; Chinese typed as zhuyin that turns into the character on its tone key; `InputBox` shows the zhuyin with `composing` |
 | `expand-row` | `registry:block` | A list row that opens in place to show its details |
+| `player-bar` | `registry:block` | A music player as one floating row for `app-shell`'s `dock`: cover, title and a detail line, the app's own controls, progress along the bottom edge, and a panel for the rest |
 | `settings-list` | `registry:block` | The rows of a settings page: a name, then one switch, select or menu at the end; switches and selects save themselves; no row wraps on a phone |
 | `row-menu` | `registry:block` | The actions of a row about something the member owns, behind one `⋯` button |
 | `badge` | `registry:ui` | Status label; variants `default`, `muted`, `outline`, `destructive`, `success`, `warning` |

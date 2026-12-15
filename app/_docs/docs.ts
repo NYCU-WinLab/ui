@@ -108,6 +108,13 @@ export const docs: Doc[] = [
   },
   {
     group: "區塊",
+    slug: "player-bar",
+    title: "播放列",
+    description: "浮在頁面底部的播放器，其他控制從列上展開。",
+    item: "player-bar",
+  },
+  {
+    group: "區塊",
     slug: "settings-list",
     title: "設定列",
     description: "設定頁的列：左邊名字，列尾 1 個開關、選單或「⋯」，不換行。",

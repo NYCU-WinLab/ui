@@ -13,11 +13,14 @@ import { floatingClassName } from "@/registry/winlab/lib/floating"
 import { cn } from "@/registry/winlab/lib/utils"
 
 // Unstyled sonner, styled with the tokens only: the floating surface, with
-// the action button 4px inside it like a row in a menu.
+// the action button 4px inside it like a row in a menu. They sit above a dock
+// (app-shell) when the page has one.
 const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
       className="toaster group"
+      offset={{ bottom: "calc(1.5rem + var(--dock, 0px))" }}
+      mobileOffset={{ bottom: "calc(1rem + var(--dock, 0px))" }}
       icons={{
         success: <CircleCheckIcon className="size-4 text-success" />,
         info: <InfoIcon className="size-4 text-muted-foreground" />,
