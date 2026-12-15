@@ -174,6 +174,14 @@ export const docs: Doc[] = [
   },
   {
     group: "區塊",
+    slug: "call",
+    title: "通話",
+    description:
+      "通話畫面的零件：每人一格(畫面或名字首字、說話時亮框、麥克風與連線標記)、依人數排的格子，和控制列。",
+    item: "call",
+  },
+  {
+    group: "區塊",
     slug: "field-list",
     title: "明細清單",
     description: "一筆資料的欄位與值，名稱在左、內容在右。",
