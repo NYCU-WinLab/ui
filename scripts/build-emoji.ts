@@ -33,6 +33,7 @@ const clean = (words: string[]) =>
   [...new Set(words.flatMap((w) => w.toLowerCase().split(/\s+/)))]
     .join(" ")
     .replace(/[|\n"\\]/g, "")
+    .replace(/[–—]/g, "-")
 const out = groups
   .filter((g) => g.key !== "component")
   .map((g) => {
@@ -40,7 +41,7 @@ const out = groups
       .filter((e) => e.group === g.order && e.version <= NEWEST)
       .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
       .map((e) => {
-        const name = e.label.replace(/[|\n"\\]/g, "")
+        const name = e.label.replace(/[|\n"\\]/g, "").replace(/[–—]/g, "-")
         const other = en.get(e.hexcode)
         const english = clean([other?.label ?? ""])
         const words = clean([...(e.tags ?? []), ...(other?.tags ?? [])])
