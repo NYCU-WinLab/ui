@@ -20,6 +20,7 @@ import { Demo as ChannelListDemo } from "@/app/_docs/demos/channel-list"
 import { Demo as AnnouncementDemo } from "@/app/_docs/demos/announcement"
 import { Demo as MessageListDemo } from "@/app/_docs/demos/message-list"
 import { Demo as ComposerDemo } from "@/app/_docs/demos/composer"
+import { Demo as CallDemo } from "@/app/_docs/demos/call"
 import { Demo as MemberListDemo } from "@/app/_docs/demos/member-list"
 import { Demo as ActionPanelDemo } from "@/app/_docs/demos/action-panel"
 import { Demo as FileUploadDemo } from "@/app/_docs/demos/file-upload"
@@ -133,5 +134,6 @@ export const demos: Record<string, ComponentType> = {
   "message-list": MessageListDemo,
   announcement: AnnouncementDemo,
   composer: ComposerDemo,
+  call: CallDemo,
   "member-list": MemberListDemo,
 }

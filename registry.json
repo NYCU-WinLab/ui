@@ -1338,6 +1338,28 @@
       ]
     },
     {
+      "name": "call",
+      "type": "registry:block",
+      "title": "Call",
+      "description": "The pieces of a voice and video call: tiles (video or the first letter, a ring while speaking, the name chip with microphone-off and weak-signal marks, slots for overlays and a corner button), the grid sized by count, and the control bar with toggles, a badge, the microphone level and the leave button. No media library inside: the app passes the video element and the states from its own hooks.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/utils.json",
+        "https://ui.winlab.tw/r/button.json",
+        "https://ui.winlab.tw/r/toggle.json",
+        "https://ui.winlab.tw/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/blocks/call/call.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "member-list",
       "type": "registry:block",
       "title": "Member List",
