@@ -212,7 +212,7 @@ function Composer({
       {replyTo && (
         <div
           data-slot="composer-reply"
-          className="flex items-center gap-3 pb-1 pl-3"
+          className="flex items-center gap-3 pt-2 pb-1 pl-3"
         >
           <ReplyIcon
             aria-hidden

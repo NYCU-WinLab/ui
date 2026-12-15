@@ -53,7 +53,23 @@ function MessageList({
       if (atBottom.current) list.scrollTop = list.scrollHeight
     })
     grew.observe(list, { childList: true, subtree: true })
-    return () => grew.disconnect()
+    // The box under the list grows (a reply, files, more lines, a keyboard):
+    // the newest message stays in sight. Whether the list was at the bottom
+    // is worked out from the height before the change, not from atBottom: a
+    // jump to a message in the same frame has not sent its scroll event yet.
+    let height = list.clientHeight
+    const shrank = new ResizeObserver(() => {
+      const was = height
+      height = list.clientHeight
+      if (height === was) return
+      if (list.scrollHeight - list.scrollTop - was < 64)
+        list.scrollTop = list.scrollHeight
+    })
+    shrank.observe(list)
+    return () => {
+      grew.disconnect()
+      shrank.disconnect()
+    }
   }, [])
 
   return (
@@ -427,7 +443,7 @@ function ReplyQuote({
       type="button"
       data-slot="reply-quote"
       onClick={onSelect}
-      className="mb-1 flex max-w-full min-w-0 flex-col self-start rounded-control border-l-2 border-input px-2 text-left leading-read text-muted-foreground transition-colors duration-state outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+      className="mb-1 flex max-w-full min-w-0 flex-col self-start border-l-2 border-input px-2 text-left leading-read text-muted-foreground transition-colors duration-state outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
     >
       <span className="max-w-full truncate font-medium">{name}</span>
       <span className="max-w-full truncate">{children}</span>
