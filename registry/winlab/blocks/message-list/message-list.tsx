@@ -461,6 +461,9 @@ function MessageActions({
       <div
         data-slot="message-actions"
         ref={bar}
+        // Hover is for a mouse only. On a touch screen a long press on the
+        // message opens all of these actions in a menu (ContextMenu in
+        // Message), so nothing here is out of reach.
         className={cn(
           floatingClassName,
           "sticky top-0 flex items-center opacity-0 transition-opacity duration-state group-focus-within/message:pointer-events-auto group-focus-within/message:opacity-100 group-hover/message:pointer-events-auto group-hover/message:opacity-100 has-data-popup-open:pointer-events-auto has-data-popup-open:opacity-100"
