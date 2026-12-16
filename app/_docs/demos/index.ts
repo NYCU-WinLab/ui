@@ -18,6 +18,8 @@ import { Demo as Wide } from "@/app/_docs/demos/wide"
 import { Demo as ChatLayoutDemo } from "@/app/_docs/demos/chat-layout"
 import { Demo as ChannelListDemo } from "@/app/_docs/demos/channel-list"
 import { Demo as AnnouncementDemo } from "@/app/_docs/demos/announcement"
+import { Demo as FileListDemo } from "@/app/_docs/demos/file-list"
+import { Demo as UploadBarDemo } from "@/app/_docs/demos/upload-bar"
 import { Demo as TaskCardDemo } from "@/app/_docs/demos/task-card"
 import { Demo as EmojiPickerDemo } from "@/app/_docs/demos/emoji-picker"
 import { Demo as ReactionsDemo } from "@/app/_docs/demos/reactions"
@@ -148,6 +150,8 @@ export const demos: Record<string, ComponentType> = {
   "message-list": MessageListDemo,
   announcement: AnnouncementDemo,
   "task-card": TaskCardDemo,
+  "file-list": FileListDemo,
+  "upload-bar": UploadBarDemo,
   composer: ComposerDemo,
   call: CallDemo,
   "member-list": MemberListDemo,

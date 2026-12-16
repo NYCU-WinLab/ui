@@ -210,6 +210,22 @@ export const docs: Doc[] = [
   },
   {
     group: "區塊",
+    slug: "file-list",
+    title: "檔案清單",
+    description:
+      "檔案與資料夾一列一個：圖示、名稱，後面對齊擁有者、大小、時間；手機收到名稱下面。給 checked 就變成選檔案。",
+    item: "file-list",
+  },
+  {
+    group: "區塊",
+    slug: "upload-bar",
+    title: "上傳進度",
+    description:
+      "欄位底部的一列：正在傳的檔案、第幾個、傳了多少；失敗時同一列可以重試。",
+    item: "upload-bar",
+  },
+  {
+    group: "區塊",
     slug: "composer",
     title: "輸入框",
     description:
