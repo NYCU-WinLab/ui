@@ -70,6 +70,15 @@ Chat is the one app with a pane that stays: Discord's structure (channels, conve
 - What happened but nobody said, such as a changed name, is one `SystemLine`.
 - Reactions are chips under the text (`reactions`): the emoji and a count, the reader's own in `primary` with a bolder number. Pressing a chip joins in or takes it back; hover, or a long press on a phone, shows who. The smiley in the hover bar opens a row of 6 common emoji, and the same row tops the long-press menu; its last button opens the whole `emoji-picker`, in place on a desktop and as a sheet on a phone.
 
+## Files
+
+A file app uses chat's structure: `fill`, `chat-layout`, places on the left (`channel-list`), the folder in the middle (`file-list` in a `ChatPane`), and one thing's sharing or details in the aside.
+
+- A press on a row opens it. Everything else is in the row's menu, so a row has no buttons of its own.
+- The folder's path is the pane's head, not a second breadcrumb in the corner.
+- Uploads under way are one `upload-bar` at the foot of the pane, for all of them together. It stays while members move between folders.
+- Deleting puts things in the trash and the toast offers 復原: no confirm. Only emptying the trash confirms.
+
 ## Two layers
 
 The interface is flat and has exactly two layers.

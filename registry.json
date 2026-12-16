@@ -1415,6 +1415,43 @@
       ]
     },
     {
+      "name": "file-list",
+      "type": "registry:block",
+      "title": "File list",
+      "description": "Files and folders as rows: an icon by kind, the name, then who, how large and when in columns that line up (under the name on a phone); the whole row opens it, a menu stands at its end, and with checked a row is a choice.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/blocks/file-list/file-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "upload-bar",
+      "type": "registry:block",
+      "title": "Upload bar",
+      "description": "What is on its way up, as one line at the foot of a pane: the file, how many, how far; one that failed takes the line with a retry.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/button.json",
+        "https://ui.winlab.tw/r/progress.json"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/blocks/upload-bar/upload-bar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "composer",
       "type": "registry:block",
       "title": "Composer",
