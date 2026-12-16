@@ -210,6 +210,14 @@ export const docs: Doc[] = [
   },
   {
     group: "區塊",
+    slug: "poll-card",
+    title: "投票卡片",
+    description:
+      "聊天裡的投票：問題、選項與票數，按選項就投，再按一次收回；可以單選或複選，有截止時間，也能打開看誰投了什麼。",
+    item: "poll-card",
+  },
+  {
+    group: "區塊",
     slug: "file-list",
     title: "檔案清單",
     description:

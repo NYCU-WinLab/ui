@@ -21,6 +21,7 @@ import { Demo as AnnouncementDemo } from "@/app/_docs/demos/announcement"
 import { Demo as FileListDemo } from "@/app/_docs/demos/file-list"
 import { Demo as UploadBarDemo } from "@/app/_docs/demos/upload-bar"
 import { Demo as TaskCardDemo } from "@/app/_docs/demos/task-card"
+import { Demo as PollCardDemo } from "@/app/_docs/demos/poll-card"
 import { Demo as EmojiPickerDemo } from "@/app/_docs/demos/emoji-picker"
 import { Demo as ReactionsDemo } from "@/app/_docs/demos/reactions"
 import { Demo as MessageListDemo } from "@/app/_docs/demos/message-list"
@@ -150,6 +151,7 @@ export const demos: Record<string, ComponentType> = {
   "message-list": MessageListDemo,
   announcement: AnnouncementDemo,
   "task-card": TaskCardDemo,
+  "poll-card": PollCardDemo,
   "file-list": FileListDemo,
   "upload-bar": UploadBarDemo,
   composer: ComposerDemo,
