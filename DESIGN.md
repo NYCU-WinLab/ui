@@ -77,7 +77,7 @@ A file app uses chat's structure: `fill`, `chat-layout`, places on the left (`ch
 - A press on a row opens it. Everything else is in the row's menu, so a row has no buttons of its own.
 - The folder's path is the pane's head, not a second breadcrumb in the corner.
 - Uploads under way are one `upload-bar` at the foot of the pane, for all of them together. It stays while members move between folders.
-- Deleting puts things in the trash and the toast offers 復原: no confirm. Only emptying the trash confirms.
+- Deleting puts things in the trash, and the toast offers to undo it: no confirm. Only emptying the trash confirms.
 
 ## Two layers
 
