@@ -100,6 +100,7 @@ Moving an existing shadcn (Radix) app over: see [MIGRATING.md](MIGRATING.md) for
 | `task-card` | `registry:block` | A task inside a chat message, in the announcement's frame: status, subject, what is asked, the due day and the assignees; an overdue day is in the warning color, a finished task's subject is quiet |
 | `file-list` | `registry:block` | Files and folders as rows: icon, name, owner, size and time in columns (under the name on a phone), a menu at the end; with `checked` a row is a choice |
 | `upload-bar` | `registry:block` | The uploads under way as one line at the foot of a pane: file, count, progress, retry and cancel |
+| `poll-card` | `registry:block` | A poll inside a chat message, in the announcement's frame: the question and a row per option that is the vote itself, with its count and faces; one choice or several, the closing time, and a way to who chose what |
 | `image-viewer` | `registry:block` | A lightbox: the picture over the dimmed page, whole and at most its own size, with download and close at the top right; several go left and right with a swipe or the arrow keys |
 | `emoji-picker` | `registry:block` | Every emoji in a grid, searched by its Traditional Chinese or English name, with the arrow keys; for a popover or a dialog |
 | `reactions` | `registry:block` | Emoji on a message: chips with a count and who reacted, and a row of common emoji that opens the whole picker |

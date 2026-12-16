@@ -1452,6 +1452,27 @@
       ]
     },
     {
+      "name": "poll-card",
+      "type": "registry:block",
+      "title": "Poll card",
+      "description": "A poll inside a chat message, in the announcement's frame: the question, then a row per option that is the vote itself (press to choose, press again to take it back) with its count, bar and faces; one choice or several, when it closes, and a way to who chose what. Closed, the rows only show and the one with the most votes is bold.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/utils.json",
+        "https://ui.winlab.tw/r/avatar.json",
+        "https://ui.winlab.tw/r/progress.json"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/blocks/poll-card/poll-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "composer",
       "type": "registry:block",
       "title": "Composer",
