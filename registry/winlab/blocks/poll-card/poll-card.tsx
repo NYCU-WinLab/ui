@@ -41,7 +41,8 @@ function PollCard({
 }: Omit<React.ComponentProps<"article">, "children"> & {
   question: React.ReactNode
   options: PollOption[]
-  /** Several options may be chosen: their marks are checks, not dots. */
+  /** Several options may be chosen: their marks are checks, faint until
+   * chosen, not dots. */
   multiple?: boolean
   closed?: boolean
   /** When it closes, already in words: "今天 11:00 截止". */
@@ -67,7 +68,11 @@ function PollCard({
       {...props}
     >
       <p className="font-semibold wrap-anywhere">{question}</p>
-      <div role="group" aria-label="選項" className="flex flex-col">
+      <div
+        role="group"
+        aria-label={multiple ? "選項，可複選" : "選項"}
+        className="flex flex-col"
+      >
         {options.map((option) => (
           <OptionRow
             key={option.id}
@@ -91,7 +96,6 @@ function PollCard({
         ) : (
           <span>{people}</span>
         )}
-        {multiple && !closed && <span>可複選</span>}
         {(closed || closes) && (
           <span
             data-slot="poll-card-closes"
@@ -132,12 +136,14 @@ function OptionRow({
             !onPress && !mine && "invisible"
           )}
         >
-          {mine &&
-            (multiple ? (
-              <CheckIcon strokeWidth={3} className="size-3.5" />
-            ) : (
-              <span className="size-2 rounded-full bg-current" />
-            ))}
+          {multiple ? (
+            <CheckIcon
+              strokeWidth={3}
+              className={cn("size-3.5", !mine && "text-input")}
+            />
+          ) : (
+            mine && <span className="size-2 rounded-full bg-current" />
+          )}
         </span>
         <span
           className={cn(
