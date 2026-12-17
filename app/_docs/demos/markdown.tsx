@@ -17,6 +17,26 @@ const source = `## 本週進度
 
 ![架構圖](https://ui.winlab.tw/icon.png)`
 
+// A chat message: what an agent writes, then what a person types in a hurry.
+const message = `部署完成，請看 \`/changelog\`。
+改了 2 個地方：
+- \`lib/chat.ts\` 的 **send** 流程
+- 新增一則更新說明
+
+\`\`\`json
+{"channel": "general", "notify": "none"}
+\`\`\`
+2*3*4 = 24，__init__ 照打，約 ~5 分
+按 <Enter> 送出
+# 不是標題`
+
 export function Demo() {
-  return <Markdown>{source}</Markdown>
+  return (
+    <div className="flex flex-col gap-8">
+      <Markdown>{source}</Markdown>
+      <Markdown message className="max-w-prose leading-read">
+        {message}
+      </Markdown>
+    </div>
+  )
 }
