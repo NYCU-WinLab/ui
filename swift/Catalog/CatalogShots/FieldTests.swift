@@ -2,7 +2,7 @@ import XCTest
 
 /// The send button sits as far from the composer's top, bottom and trailing edges as `FieldGeometry.inset`, by
 /// construction: this measures the 3 gaps on screen, at the default text size and a large one, in one line and in
-/// several (where only bottom and trailing count). scripts/catalog.sh runs it in light and dark.
+/// several, from a sentence long enough to wrap (where only bottom and trailing count; a line break in a launch argument does not survive). scripts/catalog.sh runs it in light and dark.
 final class FieldTests: XCTestCase {
     struct Case {
         let name: String
@@ -14,8 +14,8 @@ final class FieldTests: XCTestCase {
     static let cases = [
         Case(name: "one line", text: "明天見", size: nil, oneLine: true),
         Case(name: "one line, large text", text: "明天見", size: "UICTContentSizeCategoryAccessibilityL", oneLine: true),
-        Case(name: "several lines", text: "第一行\n第二行\n第三行", size: nil, oneLine: false),
-        Case(name: "several lines, large text", text: "第一行\n第二行", size: "UICTContentSizeCategoryXXXL", oneLine: false),
+        Case(name: "several lines", text: "這是一段很長的訊息，會在輸入框裡自動換成好幾行，用來確認送出鈕仍然貼在右下角，和下緣與右緣一樣遠。", size: nil, oneLine: false),
+        Case(name: "several lines, large text", text: "這是一段很長的訊息，會在輸入框裡自動換成好幾行，用來確認送出鈕仍然貼在右下角，和下緣與右緣一樣遠。", size: "UICTContentSizeCategoryXXXL", oneLine: false),
     ]
 
     @MainActor
