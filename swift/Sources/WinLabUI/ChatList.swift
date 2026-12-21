@@ -132,7 +132,7 @@ public struct ChatListRow<Picture: View>: View {
     }
 }
 
-/// A part of the chat list (頻道, 私訊) in a plain list, with the system's section header. Nothing when empty.
+/// A part of the chat list (channels, direct messages) in a plain list, with the system's section header. Nothing when empty.
 public struct ChatSection<Content: View>: View {
     let title: String
     let isEmpty: Bool

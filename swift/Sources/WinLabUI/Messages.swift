@@ -68,7 +68,7 @@ public struct ReplyQuote: View {
     }
 }
 
-/// The quiet centred line above a message after a pause: 今天 上午 10:32, 昨天, a weekday, then the date.
+/// The quiet centred line above a message after a pause: today's time, yesterday, a weekday, then the date.
 public struct TimeLine: View {
     let date: Date
 
@@ -159,7 +159,7 @@ public struct Reactions: View {
 }
 
 public extension Date {
-    /// The quiet line above a message after a pause: 今天 上午 10:32, 昨天, a weekday within a week, then the date.
+    /// The quiet line above a message after a pause: today's time, yesterday, a weekday within a week, then the date.
     var chatTime: String {
         let calendar = Calendar.current
         let time = formatted(date: .omitted, time: .shortened)

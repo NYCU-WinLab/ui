@@ -217,7 +217,7 @@ public struct AnnouncementCard: View {
 // MARK: Link cards
 
 /// A card of a lab thing (a bento order, a meeting, a photo, a cloud file, a wiki page): its picture or symbol,
-/// title, a short state such as 點餐中, a detail, and a chevron. Pressing it opens the thing.
+/// title, a short state such as 'taking orders', a detail, and a chevron. Pressing it opens the thing.
 public struct LinkCard: View {
     let title: String
     let detail: String?
