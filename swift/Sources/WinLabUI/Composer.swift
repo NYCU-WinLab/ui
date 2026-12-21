@@ -161,11 +161,12 @@ public struct Composer: View {
                         .background(Color.brand, in: .circle)
                 }
                 .buttonStyle(.plain)
-                // Grown to the 44 pt a finger needs, over the inset around it.
-                .tapTarget(max(field.inset, (Control.tap - field.control) / 2))
+                // Named before the inset and the touch area, so its frame is the drawn circle (FieldTests reads it).
                 .accessibilityLabel("傳送")
                 .accessibilityIdentifier("send")
                 .padding(field.inset)
+                // The circle and its inset, grown to the 44 pt a finger needs.
+                .tapTarget(max(0, (Control.tap - field.height) / 2))
                 .transition(.scale.combined(with: .opacity))
             }
         }

@@ -91,12 +91,15 @@ public enum ChatSize {
     public static let bubblePaddingV: CGFloat = Space.medium
     /// The room between 2 lines of one paragraph.
     public static let lineSpacing: CGFloat = 6
-    /// The room between 2 blocks of one message (paragraphs, a list, code, a quote, a table): the room between 2
-    /// lines and 0.7 of a line more, so each paragraph reads as one. A line is about 1.25 of the words' size.
+    /// The line spacing of the Kilo app's Markdown words (its MarkdownText), which the gap between blocks starts
+    /// from: measured side by side, starting from our 6 left paragraphs 2.5 pt closer than Kilo's.
+    static let markdownLineSpacing: CGFloat = 8
+    /// The room between 2 blocks of one message (paragraphs, a list, code, a quote, a table): Kilo's Markdown line
+    /// spacing and 0.7 of a line more, so each paragraph reads as one. A line is about 1.25 of the words' size.
     public static func blockGap(size: CGFloat) -> CGFloat {
-        lineSpacing + (size * 1.25 * 0.7).rounded()
+        markdownLineSpacing + (size * 1.25 * 0.7).rounded()
     }
-    /// `blockGap(size:)` at the reader's body text size (21 at the default 17 pt).
+    /// `blockGap(size:)` at the reader's body text size (23 at the default 17 pt).
     public static var blockGap: CGFloat { blockGap(size: UIFont.preferredFont(forTextStyle: .body).pointSize) }
     /// The room between 2 lines of a code block, set closer than words.
     public static let codeLineSpacing: CGFloat = 3
