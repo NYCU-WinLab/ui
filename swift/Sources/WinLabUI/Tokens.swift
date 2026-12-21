@@ -108,9 +108,10 @@ public enum ChatSize {
     /// How far each level of a nested list moves in, and the least width of a list's marker (• or 12.).
     public static let listIndent: CGFloat = Space.edge
     public static let listMarker: CGFloat = 14
-    /// Between 2 bubbles of one person's run, and between 2 runs (another person, or after a call or a system line).
+    /// Between 2 bubbles of one person's run, and between 2 runs (another person, or after a call or a system line):
+    /// 24, as the Kilo app leaves between speakers.
     public static let runGap: CGFloat = Space.tight
-    public static let speakerGap: CGFloat = Space.tight + Space.medium
+    public static let speakerGap: CGFloat = Space.section
     /// The send button's room from the composer's edges, at the default text size (`FieldGeometry`).
     public static let fieldInset: CGFloat = 5
     /// The widest a bubble's words run, so long messages wrap at a readable line on a wide screen.
