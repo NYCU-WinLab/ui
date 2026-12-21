@@ -1,0 +1,43 @@
+name: swift
+
+# WinLabUI, the SwiftUI side, on its own workflow: it runs only when the Swift side or the web colours it checks
+# change, and a queue for a macOS runner never holds the website back.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "swift/**"
+      - "Package.swift"
+      - "app/globals.css"
+      - "scripts/catalog.sh"
+      - ".github/workflows/swift.yml"
+  push:
+    branches: [main]
+    paths:
+      - "swift/**"
+      - "Package.swift"
+      - "app/globals.css"
+      - "scripts/catalog.sh"
+      - ".github/workflows/swift.yml"
+
+concurrency:
+  group: swift-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The token tests, then every catalogue screen rendered in light and dark on an iOS simulator.
+  catalog:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
+          brew install xcodegen
+      - run: scripts/catalog.sh
+      - name: Catalogue screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalog
+          path: swift/build/shots

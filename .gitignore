@@ -41,3 +41,8 @@ next-env.d.ts
 # registry output (built by `shadcn build`)
 /public/r/
 !.env.example
+/swift/Catalog/Catalog.xcodeproj
+/swift/Catalog/Catalog/Info.plist
+/swift/build
+/.build
+/.swiftpm
