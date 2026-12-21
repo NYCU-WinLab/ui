@@ -83,20 +83,20 @@ public enum ChatSize {
     public static let runAvatar: CGFloat = 28
     /// The room a bubble leaves on the far side of the screen.
     public static let farSide: CGFloat = 56
-    // The words of a message. These are the values Loki approved in the Kilo app (zyx-tw/app: ChatBubble,
-    // MarkdownText, ChatMetrics) and in the portal's web chat; a chat view writes none of them itself.
+    // The words of a message: the values Loki approved in the Kilo app's chat (zyx-tw/app: ChatBubble,
+    // ChatMetrics.blockGap, MarkdownText), as NYCU-WinLab/ios#13 collected them. A chat view writes none itself.
 
     /// The words of a bubble from its sides, and from its top and bottom.
     public static let bubblePaddingH: CGFloat = Space.large
     public static let bubblePaddingV: CGFloat = Space.medium
     /// The room between 2 lines of one paragraph.
-    public static let lineSpacing: CGFloat = 8
+    public static let lineSpacing: CGFloat = 6
     /// The room between 2 blocks of one message (paragraphs, a list, code, a quote, a table): the room between 2
     /// lines and 0.7 of a line more, so each paragraph reads as one. A line is about 1.25 of the words' size.
     public static func blockGap(size: CGFloat) -> CGFloat {
         lineSpacing + (size * 1.25 * 0.7).rounded()
     }
-    /// `blockGap(size:)` at the reader's body text size (23 at the default 17 pt).
+    /// `blockGap(size:)` at the reader's body text size (21 at the default 17 pt).
     public static var blockGap: CGFloat { blockGap(size: UIFont.preferredFont(forTextStyle: .body).pointSize) }
     /// The room between 2 lines of a code block, set closer than words.
     public static let codeLineSpacing: CGFloat = 3
@@ -105,9 +105,11 @@ public enum ChatSize {
     /// How far each level of a nested list moves in, and the least width of a list's marker (• or 12.).
     public static let listIndent: CGFloat = Space.edge
     public static let listMarker: CGFloat = 14
-    /// Between 2 bubbles of one person's run, and between 2 people's runs.
+    /// Between 2 bubbles of one person's run, and between 2 runs (another person, or after a call or a system line).
     public static let runGap: CGFloat = Space.tight
-    public static let speakerGap: CGFloat = Space.section
+    public static let speakerGap: CGFloat = Space.tight + Space.medium
+    /// The send button's room from the composer's edges, at the default text size (`FieldGeometry`).
+    public static let fieldInset: CGFloat = 5
     /// The widest a bubble's words run, so long messages wrap at a readable line on a wide screen.
     public static let bubbleText: CGFloat = 520
     /// Cards in the bubble column: as wide as a bubble may be.

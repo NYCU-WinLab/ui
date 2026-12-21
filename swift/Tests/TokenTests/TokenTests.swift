@@ -65,16 +65,12 @@ import UIKit
 }
 
 /// The composer's control is the field less the inset on each side, and their corners share a centre.
-@Suite @MainActor struct FieldGeometryTests {
-    @Test(arguments: [DynamicTypeSize.xSmall, .large, .xxxLarge, .accessibility3])
-    func controlIsInsetEquallyAndConcentric(_ size: DynamicTypeSize) {
-        let field = FieldGeometry(size)
-        #expect(field.control + 2 * FieldGeometry.inset == field.height)
+@Suite struct FieldGeometryTests {
+    @Test(arguments: [(40.0, 5.0), (52.5, 6.5), (36.0, 4.0)])
+    func controlIsInsetEquallyAndConcentric(_ height: Double, _ inset: Double) {
+        let field = FieldGeometry(height: height, inset: inset)
+        #expect(field.control + 2 * field.inset == field.height)
         #expect(field.corner == field.height / 2)
         #expect(field.textEnd == field.height)
-    }
-
-    @Test func growsWithTheText() {
-        #expect(FieldGeometry(.accessibility3).height > FieldGeometry(.large).height)
     }
 }

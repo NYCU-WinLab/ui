@@ -3,38 +3,30 @@ import UIKit
 
 /// The geometry of a field with a round control inside it, such as the composer's capsule and its send button. Every
 /// number follows from the field's one-line height and one inset, so the control sits the same distance from each
-/// edge it touches, at every text size:
+/// edge it touches:
 ///
-/// - the field is one line of body text with `Space.small` above and below;
-/// - the control is the field less the inset on both sides, so top, bottom and trailing gaps are all `inset`;
+/// - the control is the field less the inset on both sides, so the top, bottom and trailing gaps are all `inset`;
 /// - the field's corner is the control's corner plus the inset (concentric), here a capsule.
 ///
 /// In a field that grew to several lines the control stays at the bottom, its bottom and trailing gaps equal.
 public struct FieldGeometry: Equatable, Sendable {
-    /// The room between a control and each edge of the field it touches.
-    public static let inset: CGFloat = Space.tight
-
-    /// One line of the field's text, with its room above and below.
+    /// One line of the field: its text and the room above and below it.
     public let height: CGFloat
+    /// The room between the control and each edge of the field it touches.
+    public let inset: CGFloat
+
+    public init(height: CGFloat, inset: CGFloat) {
+        self.height = height
+        self.inset = inset
+    }
+
     /// The round control inside the field.
-    public var control: CGFloat { height - 2 * Self.inset }
+    public var control: CGFloat { height - 2 * inset }
     /// The field's corner, concentric with the control's.
-    public var corner: CGFloat { control / 2 + Self.inset }
+    public var corner: CGFloat { control / 2 + inset }
     /// The room the field's text leaves at its end for the control.
-    public var textEnd: CGFloat { control + 2 * Self.inset }
-
-    /// `lineHeight` is one line of the field's font.
-    public init(lineHeight: CGFloat) {
-        height = (lineHeight + 2 * Space.small).rounded(.up)
-    }
-
-    /// The geometry for body text at a Dynamic Type size.
-    public init(_ size: DynamicTypeSize) {
-        let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(size))
-        self.init(lineHeight: UIFont.preferredFont(forTextStyle: .body, compatibleWith: traits).lineHeight)
-    }
+    public var textEnd: CGFloat { control + 2 * inset }
 }
-
 
 /// The input row of Messages, the web's `composer` on a phone: a small round + at the left, then one capsule one
 /// line tall that grows to `ChatSize.composerLines`. Photos waiting to go sit in the top of the capsule; the send
@@ -52,7 +44,9 @@ public struct Composer: View {
         }
     }
 
-    @Environment(\.dynamicTypeSize) private var typeSize
+    /// The one-line height and the send button's inset, both growing with the reader's text size.
+    @ScaledMetric(relativeTo: .body) private var height = Control.field
+    @ScaledMetric(relativeTo: .body) private var inset = ChatSize.fieldInset
     @Binding var text: String
     let typing: FocusState<Bool>.Binding
     let images: [UIImage]
@@ -79,7 +73,7 @@ public struct Composer: View {
     private var ready: Bool { !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !images.isEmpty }
 
     public var body: some View {
-        let field = FieldGeometry(typeSize)
+        let field = FieldGeometry(height: height, inset: inset)
         VStack(alignment: .leading, spacing: Space.small) {
             if let reply {
                 HStack {
@@ -99,7 +93,7 @@ public struct Composer: View {
             HStack(alignment: .bottom, spacing: Space.small) {
                 Button(action: plus) {
                     Image(systemName: "plus")
-                        .font(.body.weight(.medium))
+                        .font(.title3.weight(.medium))
                         .foregroundStyle(.secondary)
                         .frame(width: field.height, height: field.height)
                         .contentShape(.circle)
@@ -111,7 +105,8 @@ public struct Composer: View {
                 capsule(field)
             }
         }
-        .padding(.horizontal, Space.medium)
+        // Level with the header's round buttons, as in Messages.
+        .padding(.horizontal, Space.large)
         .padding(.vertical, Space.small)
     }
 
@@ -142,7 +137,6 @@ public struct Composer: View {
                 }
                 Divider()
             }
-            // One line is `field.height` tall: the text's line and `Space.small` above and below it.
             TextField("訊息", text: $text, axis: .vertical)
                 .font(.body)
                 .lineLimit(1...ChatSize.composerLines)
@@ -153,7 +147,7 @@ public struct Composer: View {
                 .frame(minHeight: field.height)
                 .accessibilityIdentifier("composer")
         }
-        // The send button hangs from the field's bottom trailing corner, `FieldGeometry.inset` from both edges; in
+        // The send button hangs from the field's bottom trailing corner, `field.inset` from both edges; in
         // one line the field is the button and that inset on each side, so the top gap is the same.
         .overlay(alignment: .bottomTrailing) {
             if ready {
@@ -166,10 +160,10 @@ public struct Composer: View {
                 }
                 .buttonStyle(.plain)
                 // Grown to the 44 pt a finger needs, over the inset around it.
-                .tapTarget(max(FieldGeometry.inset, (Control.tap - field.control) / 2))
+                .tapTarget(max(field.inset, (Control.tap - field.control) / 2))
                 .accessibilityLabel("傳送")
                 .accessibilityIdentifier("send")
-                .padding(FieldGeometry.inset)
+                .padding(field.inset)
                 .transition(.scale.combined(with: .opacity))
             }
         }

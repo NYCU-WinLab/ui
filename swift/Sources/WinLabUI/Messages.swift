@@ -80,7 +80,7 @@ public struct TimeLine: View {
             .font(.caption)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity)
-            .padding(.top, ChatSize.speakerGap)
+            .padding(.top, Space.medium)
             .padding(.bottom, Space.small)
     }
 }
@@ -160,10 +160,10 @@ public struct Reactions: View {
 }
 
 public extension ChatSize {
-    /// The room above a row of the timeline: none under a time line (it brings its own), `runGap` inside one
-    /// person's run, `speakerGap` where another person (or the same one after something else) begins.
-    static func rowGap(afterTimeLine: Bool, newRun: Bool) -> CGFloat {
-        afterTimeLine ? 0 : newRun ? speakerGap : runGap
+    /// The room above a row of the timeline: `speakerGap` where a new run begins, else `runGap`. A time line brings
+    /// its own room above it, so a row under one passes `newRun: false`.
+    static func rowGap(newRun: Bool) -> CGFloat {
+        newRun ? speakerGap : runGap
     }
 }
 
