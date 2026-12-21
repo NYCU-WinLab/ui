@@ -1,0 +1,63 @@
+# The WinLabUI catalogue: one screen per component, light and dark, rendered to screenshots by CatalogShots on CI's
+# simulator (scripts/catalog.sh). Generated with xcodegen; the .xcodeproj is not committed.
+name: Catalog
+options:
+  bundleIdPrefix: tw.winlab
+  deploymentTarget:
+    iOS: "26.0"
+packages:
+  WinLabUI:
+    path: ../..
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Catalog:
+    type: application
+    platform: iOS
+    sources:
+      - Catalog
+      # The same long message the web docs draw (app/_docs/demos/markdown.tsx).
+      - path: ../../fixtures/long-message.json
+        buildPhase: resources
+    dependencies:
+      - package: WinLabUI
+    info:
+      path: Catalog/Info.plist
+      properties:
+        CFBundleDisplayName: WinLabUI
+        CFBundleDevelopmentRegion: zh-Hant
+        CFBundleLocalizations: [zh-Hant]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: tw.winlab.catalog
+        TARGETED_DEVICE_FAMILY: "1"
+  CatalogShots:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [CatalogShots]
+    dependencies:
+      - target: Catalog
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: tw.winlab.catalog.shots
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+schemes:
+  Catalog:
+    build:
+      targets:
+        Catalog: all
+    test:
+      targets:
+        - CatalogShots
