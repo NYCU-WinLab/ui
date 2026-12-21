@@ -70,6 +70,7 @@ public struct PollCard: View {
                         .buttonStyle(.plain)
                         .disabled(closed || vote == nil)
                         .accessibilityLabel("\(option.text) \(option.count) 票\(option.mine ? " 已選" : "")")
+                        .accessibilityIdentifier("poll-option")
                 }
                 Text(footer).font(.footnote).foregroundStyle(.secondary)
             }
@@ -89,6 +90,8 @@ public struct PollCard: View {
         }
         .padding(.horizontal, Space.medium)
         .padding(.vertical, Space.small)
+        // A row is a button: never shorter than the 44 pt a finger needs.
+        .frame(minHeight: Control.tap)
         .background(alignment: .leading) {
             GeometryReader { box in
                 Rectangle().fill(Color.brand.opacity(option.mine ? 0.22 : 0.1))

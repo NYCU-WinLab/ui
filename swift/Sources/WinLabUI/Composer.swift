@@ -9,7 +9,7 @@ import UIKit
 /// - the field's corner is the control's corner plus the inset (concentric), here a capsule.
 ///
 /// In a field that grew to several lines the control stays at the bottom, its bottom and trailing gaps equal.
-public struct FieldGeometry: Equatable, Sendable {
+public nonisolated struct FieldGeometry: Equatable, Sendable {
     /// One line of the field: its text and the room above and below it.
     public let height: CGFloat
     /// The room between the control and each edge of the field it touches.

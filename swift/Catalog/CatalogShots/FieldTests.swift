@@ -43,4 +43,21 @@ final class FieldTests: XCTestCase {
             app.terminate()
         }
     }
+
+    /// Each poll option is a button at least 44 pt high, and a touch on it lands.
+    @MainActor
+    func testPollOptionsMeetTheTapSize() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-screen", "cards"]
+        app.launch()
+        // Found by their spoken label, the votes word every option ends its label with.
+        let options = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", " 票"))
+        XCTAssertTrue(options.firstMatch.waitForExistence(timeout: 10), "no poll option")
+        for index in 0..<options.count {
+            let height = options.element(boundBy: index).frame.height
+            XCTAssertGreaterThanOrEqual(height, 44, "option \(index) is \(height) pt high")
+        }
+        options.firstMatch.tap()
+        XCTAssertTrue(options.firstMatch.isHittable)
+    }
 }
