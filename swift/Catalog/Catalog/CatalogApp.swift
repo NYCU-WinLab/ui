@@ -219,6 +219,8 @@ struct CardsScreen: View {
                 }
                 LinkCard(title: "Lab meeting", detail: "週一 下午 2:00", systemImage: "calendar") {}
                 FileCard(name: "thesis-draft.pdf", isPDF: true) {}
+                FileCard(name: "slides.key", status: .loading(0.4)) {}
+                FileCard(name: "data.csv", status: .failed("Download failed. Tap to try again.")) {}
                 QuietCard("你看不到這張照片")
             }
             .chatSide(.theirs)

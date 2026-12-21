@@ -351,13 +351,23 @@ public struct QuietCard: View {
 
 /// A file that is not a picture: its kind, its name, and a download sign. Pressing it opens the file.
 public struct FileCard: View {
+    /// Where the download of the file stands: nothing yet, under way (its share when known), or failed and why.
+    public enum Status: Equatable, Sendable {
+        case idle
+        case loading(Double?)
+        case failed(String)
+    }
+
     let name: String
     let isPDF: Bool
+    let status: Status
     let open: () -> Void
 
-    public init(name: String, isPDF: Bool = false, open: @escaping () -> Void) {
+    /// A tap downloads the file and previews it; a failure says why under the name, and another tap tries again.
+    public init(name: String, isPDF: Bool = false, status: Status = .idle, open: @escaping () -> Void) {
         self.name = name
         self.isPDF = isPDF
+        self.status = status
         self.open = open
     }
 
@@ -366,9 +376,26 @@ public struct FileCard: View {
             CardFrame {
                 HStack(spacing: Space.medium) {
                     CardSymbol(systemImage: isPDF ? "doc.richtext" : "doc")
-                    Text(name).font(.callout.weight(.semibold)).lineLimit(2)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Image(systemName: "arrow.down.circle").foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: Space.hairline) {
+                        Text(name).font(.callout.weight(.semibold)).lineLimit(2)
+                        if case .failed(let reason) = status {
+                            Text(reason).font(.caption).foregroundStyle(.red)
+                                .accessibilityIdentifier("file-error")
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    switch status {
+                    case .loading(let done):
+                        Group {
+                            if let done { ProgressView(value: done) } else { ProgressView() }
+                        }
+                        .progressViewStyle(.circular)
+                        .accessibilityIdentifier("file-progress")
+                    case .failed:
+                        Image(systemName: "arrow.clockwise.circle").foregroundStyle(.secondary)
+                    case .idle:
+                        Image(systemName: "arrow.down.circle").foregroundStyle(.secondary)
+                    }
                 }
                 .padding(Space.medium)
             }
