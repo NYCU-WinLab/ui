@@ -176,8 +176,11 @@ public struct Composer: View {
                 .transition(.scale.combined(with: .opacity))
             }
         }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("input")
+        // The capsule as an element of its own, its frame the capsule's: a container's frame would be only the union
+        // of its children, short of the capsule's edges (tests measure the send button's gaps against it).
+        .background {
+            Color.clear.accessibilityElement().accessibilityIdentifier("input")
+        }
         .glassEffect(.regular.interactive(), in: .rect(cornerRadius: field.corner, style: .continuous))
         .animation(.snappy, value: ready)
     }
