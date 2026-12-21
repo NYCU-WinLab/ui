@@ -211,6 +211,8 @@ struct ConversationSample: View {
                     BubblesSample()
                 }
                 .defaultScrollAnchor(.bottom)
+                .scrollEdgeEffectStyle(.soft, for: .top)
+                .contentMargins(.top, ChatSize.headerClearance, for: .scrollContent)
                 Composer(text: $draft, typing: $typing, plus: {}, send: {})
             }
             .conversationHeader(name: "王小明", unread: 3, back: {}, details: {}) {

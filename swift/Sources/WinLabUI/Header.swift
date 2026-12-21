@@ -30,6 +30,7 @@ public struct ConversationTitle<Picture: View>: View {
                 .padding(.vertical, Space.tight)
                 .glassEffect(.regular, in: .capsule)
             }
+            .offset(y: ChatSize.headerDrop)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(name)
@@ -63,7 +64,8 @@ public struct BackButton: View {
 
 /// The header of a conversation: the back button at the left, the title in the middle, `trailing` (such as a call
 /// button) at the right, all in the system's floating glass with no bar behind them. `title` names the screen for
-/// VoiceOver.
+/// VoiceOver. The picture hangs below the bar: the screen's timeline starts `ChatSize.headerClearance` lower
+/// (`.contentMargins(.top, ChatSize.headerClearance, for: .scrollContent)`).
 ///
 /// The system back button is hidden, so the app keeps the edge swipe that goes back by being the delegate of
 /// `UINavigationController.interactivePopGestureRecognizer`.

@@ -105,6 +105,10 @@ public enum ChatSize {
     /// The conversation's picture at the top, and how far its name's pill rises over it.
     public static let headerAvatar: CGFloat = 56
     public static let headerOverlap: CGFloat = 10
+    /// How far the header's picture sits below the middle of the bar: clear of the status bar, level with Messages'.
+    public static let headerDrop: CGFloat = 16
+    /// The room a timeline leaves at its top for the header's picture and name, which hang below the bar.
+    public static let headerClearance: CGFloat = headerDrop + headerOverlap + Space.medium
 }
 
 public extension View {
