@@ -2,7 +2,7 @@ import XCTest
 
 /// Renders every catalogue screen to a screenshot attachment named `<n>-<screen>`; scripts/catalog.sh exports them.
 final class CatalogShots: XCTestCase {
-    static let screens = ["tokens", "list", "bubbles", "cards", "conversation", "composer", "tabs"]
+    static let screens = ["tokens", "list", "bubbles", "cards", "conversation", "composer", "tabs", "long"]
 
     @MainActor
     func testScreens() throws {

@@ -20,7 +20,11 @@ targets:
   Catalog:
     type: application
     platform: iOS
-    sources: [Catalog]
+    sources:
+      - Catalog
+      # The same long message the web docs draw (app/_docs/demos/markdown.tsx).
+      - path: ../../fixtures/long-message.json
+        buildPhase: resources
     dependencies:
       - package: WinLabUI
     info:

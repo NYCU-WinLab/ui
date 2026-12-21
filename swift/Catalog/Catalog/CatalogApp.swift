@@ -5,7 +5,7 @@ import WinLabUI
 // Every name, message and number is made up.
 
 enum Screen: String, CaseIterable, Identifiable {
-    case tokens, list, bubbles, cards, conversation, composer, tabs
+    case tokens, list, bubbles, cards, conversation, composer, tabs, long, field
     var id: String { rawValue }
 }
 
@@ -40,6 +40,8 @@ struct CatalogScreen: View {
             case .conversation: ConversationSample()
             case .composer: ComposerScreen()
             case .tabs: TabsScreen()
+            case .long: LongMessageScreen()
+            case .field: FieldScreen()
             }
         }
         .accessibilityIdentifier("screen-\(screen.rawValue)")
@@ -134,9 +136,9 @@ struct ListScreen: View {
 
 struct BubblesSample: View {
     var body: some View {
-        VStack(spacing: Space.hairline) {
+        VStack(spacing: 0) {
             TimeLine(.now.addingTimeInterval(-3600))
-            VStack(alignment: .leading, spacing: Space.hairline) {
+            VStack(alignment: .leading, spacing: ChatSize.runGap) {
                 SenderName("王小明")
                 HStack(alignment: .bottom, spacing: Space.small) {
                     Color.clear.frame(width: ChatSize.runAvatar, height: 1)
@@ -154,7 +156,7 @@ struct BubblesSample: View {
             }
             .chatSide(.theirs)
             SystemLine("Alice Chen 把頻道名稱改成「論文討論」")
-            VStack(alignment: .trailing, spacing: Space.hairline) {
+            VStack(alignment: .trailing, spacing: ChatSize.runGap) {
                 MessageBubble(side: .mine) {
                     VStack(alignment: .leading, spacing: Space.tight) {
                         ReplyQuote(author: "王小明", text: "今天的 meeting 改到 3 點")
@@ -166,9 +168,32 @@ struct BubblesSample: View {
                 }
             }
             .chatSide(.mine)
-            .padding(.top, Space.small)
+            .padding(.top, ChatSize.speakerGap)
         }
         .padding(.horizontal, Space.medium)
+    }
+}
+
+// MARK: Long message
+
+/// 3 paragraphs and a numbered list in Chinese, Latin and digits, from fixtures/long-message.json: the web docs draw
+/// the same text, and CI puts the two side by side (long-message.png).
+struct LongMessageScreen: View {
+    static let text: String = {
+        struct Fixture: Decodable { let text: String }
+        guard let url = Bundle.main.url(forResource: "long-message", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let fixture = try? JSONDecoder().decode(Fixture.self, from: data) else { return "fixture missing" }
+        return fixture.text
+    }()
+
+    var body: some View {
+        ScrollView {
+            MessageBubble(side: .theirs) { MessageText(text: Self.text) }
+                .chatSide(.theirs)
+                .padding(Space.medium)
+                .accessibilityIdentifier("long-message")
+        }
     }
 }
 
@@ -251,6 +276,21 @@ struct ComposerScreen: View {
         UIGraphicsImageRenderer(size: CGSize(width: 120, height: 120)).image { context in
             color.setFill()
             context.fill(CGRect(x: 0, y: 0, width: 120, height: 120))
+        }
+    }
+}
+
+// MARK: Field
+
+/// One composer with the words of the launch argument `-text`, for CatalogShots to measure the send button's gaps.
+struct FieldScreen: View {
+    @State private var text = UserDefaults.standard.string(forKey: "text") ?? "明天見"
+    @FocusState private var typing: Bool
+
+    var body: some View {
+        VStack {
+            Spacer()
+            Composer(text: $text, typing: $typing, plus: {}, send: {})
         }
     }
 }

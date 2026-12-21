@@ -1,3 +1,4 @@
+import longMessage from "@/fixtures/long-message.json"
 import { Markdown } from "@/registry/winlab/blocks/markdown/markdown"
 
 const source = `## 本週進度
@@ -37,6 +38,12 @@ export function Demo() {
       <Markdown message className="max-w-prose leading-read">
         {message}
       </Markdown>
+      {/* The long message the iPhone's WinLabUI catalogue draws too (swift workflow, long-message.png). */}
+      <div data-fixture="long-message">
+        <Markdown message className="max-w-prose leading-read">
+          {longMessage.text}
+        </Markdown>
+      </div>
     </div>
   )
 }

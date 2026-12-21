@@ -83,8 +83,31 @@ public enum ChatSize {
     public static let runAvatar: CGFloat = 28
     /// The room a bubble leaves on the far side of the screen.
     public static let farSide: CGFloat = 56
-    /// Above and below the words of a bubble.
-    public static let bubbleVertical: CGFloat = 7
+    // The words of a message. These are the values Loki approved in the Kilo app (zyx-tw/app: ChatBubble,
+    // MarkdownText, ChatMetrics) and in the portal's web chat; a chat view writes none of them itself.
+
+    /// The words of a bubble from its sides, and from its top and bottom.
+    public static let bubblePaddingH: CGFloat = Space.large
+    public static let bubblePaddingV: CGFloat = Space.medium
+    /// The room between 2 lines of one paragraph.
+    public static let lineSpacing: CGFloat = 8
+    /// The room between 2 blocks of one message (paragraphs, a list, code, a quote, a table): the room between 2
+    /// lines and 0.7 of a line more, so each paragraph reads as one. A line is about 1.25 of the words' size.
+    public static func blockGap(size: CGFloat) -> CGFloat {
+        lineSpacing + (size * 1.25 * 0.7).rounded()
+    }
+    /// `blockGap(size:)` at the reader's body text size (23 at the default 17 pt).
+    public static var blockGap: CGFloat { blockGap(size: UIFont.preferredFont(forTextStyle: .body).pointSize) }
+    /// The room between 2 lines of a code block, set closer than words.
+    public static let codeLineSpacing: CGFloat = 3
+    /// The room between 2 items of one list: one list reads as one block.
+    public static let itemGap: CGFloat = Space.small
+    /// How far each level of a nested list moves in, and the least width of a list's marker (• or 12.).
+    public static let listIndent: CGFloat = Space.edge
+    public static let listMarker: CGFloat = 14
+    /// Between 2 bubbles of one person's run, and between 2 people's runs.
+    public static let runGap: CGFloat = Space.tight
+    public static let speakerGap: CGFloat = Space.section
     /// The widest a bubble's words run, so long messages wrap at a readable line on a wide screen.
     public static let bubbleText: CGFloat = 520
     /// Cards in the bubble column: as wide as a bubble may be.
@@ -96,10 +119,6 @@ public enum ChatSize {
     public static let quoteBar: CGFloat = 3
     /// The smallest width of an unread count.
     public static let count: CGFloat = 22
-    /// The composer: the round + and the one-line capsule share this height.
-    public static let input: CGFloat = 36
-    /// The send button inside the capsule.
-    public static let send: CGFloat = 28
     /// The capsule grows to this many lines, then scrolls.
     public static let composerLines = 6
     /// The conversation's picture at the top, and how far its name's pill rises over it.

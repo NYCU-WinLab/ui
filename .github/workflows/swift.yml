@@ -1,7 +1,7 @@
 name: swift
 
-# WinLabUI, the SwiftUI side, on its own workflow: it runs only when the Swift side or the web colours it checks
-# change, and a queue for a macOS runner never holds the website back.
+# WinLabUI, the SwiftUI side, on its own workflow: it runs only when the Swift side, the web colours it checks or
+# the long message both sides draw change, and a queue for a macOS runner never holds the website back.
 on:
   workflow_dispatch:
   pull_request:
@@ -10,6 +10,10 @@ on:
       - "Package.swift"
       - "app/globals.css"
       - "scripts/catalog.sh"
+      - "scripts/long-message.ts"
+      - "fixtures/**"
+      - "app/_docs/demos/markdown.tsx"
+      - "registry/winlab/blocks/markdown/**"
       - ".github/workflows/swift.yml"
   push:
     branches: [main]
@@ -18,6 +22,10 @@ on:
       - "Package.swift"
       - "app/globals.css"
       - "scripts/catalog.sh"
+      - "scripts/long-message.ts"
+      - "fixtures/**"
+      - "app/_docs/demos/markdown.tsx"
+      - "registry/winlab/blocks/markdown/**"
       - ".github/workflows/swift.yml"
 
 concurrency:
@@ -35,6 +43,16 @@ jobs:
           sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"
           brew install xcodegen
       - run: scripts/catalog.sh
+      # The same long message in the web chat and on the iPhone, side by side (long-message.png).
+      - uses: oven-sh/setup-bun@v2
+      - name: Long message, web and iPhone
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+          bunx playwright install webkit
+          for appearance in light dark; do
+            bun scripts/long-message.ts swift/build/shots/$appearance/7-long.png swift/build/shots/long-message-$appearance.png $appearance
+          done
       - name: Catalogue screenshots
         if: always()
         uses: actions/upload-artifact@v4

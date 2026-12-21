@@ -6,7 +6,8 @@ import SwiftUI
 /// Who wrote a message: the member reading, on the right, or anyone else, on the left.
 public nonisolated enum Side: Sendable { case mine, theirs }
 
-/// A message's words in a bubble: sent ones in the primary colour, received ones on a neutral fill.
+/// A message's words in a bubble: sent ones in the primary colour, received ones on a neutral fill. The words sit
+/// `ChatSize.bubblePaddingH` from the sides and `ChatSize.bubblePaddingV` from the top and bottom.
 public struct MessageBubble<Content: View>: View {
     let side: Side
     let content: Content
@@ -22,8 +23,8 @@ public struct MessageBubble<Content: View>: View {
             .font(.body)
             .foregroundStyle(side == .mine ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
             .tint(side == .mine ? .white : .brand)
-            .padding(.vertical, ChatSize.bubbleVertical)
-            .padding(.horizontal, Space.medium)
+            .padding(.vertical, ChatSize.bubblePaddingV)
+            .padding(.horizontal, ChatSize.bubblePaddingH)
             .background(Self.fill(side), in: round)
             .contentShape(round)
     }
@@ -79,7 +80,7 @@ public struct TimeLine: View {
             .font(.caption)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity)
-            .padding(.top, Space.medium)
+            .padding(.top, ChatSize.speakerGap)
             .padding(.bottom, Space.small)
     }
 }
@@ -110,7 +111,7 @@ public struct SenderName: View {
         Text(name)
             .font(.caption)
             .foregroundStyle(.secondary)
-            .padding(.leading, ChatSize.runAvatar + Space.small + Space.medium)
+            .padding(.leading, ChatSize.runAvatar + Space.small + ChatSize.bubblePaddingH)
             .accessibilityIdentifier("sender")
     }
 }
@@ -155,6 +156,14 @@ public struct Reactions: View {
                 .accessibilityLabel("\(item.emoji) \(item.count) 人")
             }
         }
+    }
+}
+
+public extension ChatSize {
+    /// The room above a row of the timeline: none under a time line (it brings its own), `runGap` inside one
+    /// person's run, `speakerGap` where another person (or the same one after something else) begins.
+    static func rowGap(afterTimeLine: Bool, newRun: Bool) -> CGFloat {
+        afterTimeLine ? 0 : newRun ? speakerGap : runGap
     }
 }
 

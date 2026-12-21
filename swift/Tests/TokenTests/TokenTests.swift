@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 import Testing
 import UIKit
 @testable import WinLabUI
@@ -60,5 +61,20 @@ import UIKit
         for (got, want) in zip([r, g, b], expected) {
             #expect(abs(Double(got) - want) * 255 <= 2, "\(color) is not the web's \(expected.map { Int($0 * 255) })")
         }
+    }
+}
+
+/// The composer's control is the field less the inset on each side, and their corners share a centre.
+@Suite @MainActor struct FieldGeometryTests {
+    @Test(arguments: [DynamicTypeSize.xSmall, .large, .xxxLarge, .accessibility3])
+    func controlIsInsetEquallyAndConcentric(_ size: DynamicTypeSize) {
+        let field = FieldGeometry(size)
+        #expect(field.control + 2 * FieldGeometry.inset == field.height)
+        #expect(field.corner == field.height / 2)
+        #expect(field.textEnd == field.height)
+    }
+
+    @Test func growsWithTheText() {
+        #expect(FieldGeometry(.accessibility3).height > FieldGeometry(.large).height)
     }
 }

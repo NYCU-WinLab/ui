@@ -1,0 +1,3 @@
+{
+  "text": "這週把 Throughput 實驗跑完了，在 5G NR 的 testbed 上量到平均 812 Mbps，比上次的 640 Mbps 高了大約 27%。主要差在把 MTU 調到 9000，加上關掉 GRO 之後 CPU 不再卡在 softirq。\n\n延遲的部分還沒有那麼漂亮：p50 是 3.2 ms，但 p99 偶爾會跳到 41 ms。我懷疑是 scheduler 在高負載時把 UE 的 grant 排到下一個 slot，下週會用 tcpdump 加上 gNB 的 log 對時間軸。\n\n下週的計畫：\n1. 把 MTU 9000 的設定寫進 Ansible，讓實驗室的 4 台機器都一樣\n2. 在 p99 超過 20 ms 的時候自動存下 30 秒的 pcap\n3. 跟學長確認 QoS 的 5QI 對照表，週四 meeting 前給大家看\n\n有問題可以直接在這裡回我，或週四 2:00 當面講。"
+}

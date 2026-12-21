@@ -1,6 +1,41 @@
 import SwiftUI
 import UIKit
 
+/// The geometry of a field with a round control inside it, such as the composer's capsule and its send button. Every
+/// number follows from the field's one-line height and one inset, so the control sits the same distance from each
+/// edge it touches, at every text size:
+///
+/// - the field is one line of body text with `Space.small` above and below;
+/// - the control is the field less the inset on both sides, so top, bottom and trailing gaps are all `inset`;
+/// - the field's corner is the control's corner plus the inset (concentric), here a capsule.
+///
+/// In a field that grew to several lines the control stays at the bottom, its bottom and trailing gaps equal.
+public struct FieldGeometry: Equatable, Sendable {
+    /// The room between a control and each edge of the field it touches.
+    public static let inset: CGFloat = Space.tight
+
+    /// One line of the field's text, with its room above and below.
+    public let height: CGFloat
+    /// The round control inside the field.
+    public var control: CGFloat { height - 2 * Self.inset }
+    /// The field's corner, concentric with the control's.
+    public var corner: CGFloat { control / 2 + Self.inset }
+    /// The room the field's text leaves at its end for the control.
+    public var textEnd: CGFloat { control + 2 * Self.inset }
+
+    /// `lineHeight` is one line of the field's font.
+    public init(lineHeight: CGFloat) {
+        height = (lineHeight + 2 * Space.small).rounded(.up)
+    }
+
+    /// The geometry for body text at a Dynamic Type size.
+    public init(_ size: DynamicTypeSize) {
+        let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(size))
+        self.init(lineHeight: UIFont.preferredFont(forTextStyle: .body, compatibleWith: traits).lineHeight)
+    }
+}
+
+
 /// The input row of Messages, the web's `composer` on a phone: a small round + at the left, then one capsule one
 /// line tall that grows to `ChatSize.composerLines`. Photos waiting to go sit in the top of the capsule; the send
 /// button sits inside its right end, in the primary colour, only when there is something to send. A message being
@@ -17,6 +52,7 @@ public struct Composer: View {
         }
     }
 
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Binding var text: String
     let typing: FocusState<Bool>.Binding
     let images: [UIImage]
@@ -43,6 +79,7 @@ public struct Composer: View {
     private var ready: Bool { !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !images.isEmpty }
 
     public var body: some View {
+        let field = FieldGeometry(typeSize)
         VStack(alignment: .leading, spacing: Space.small) {
             if let reply {
                 HStack {
@@ -56,7 +93,7 @@ public struct Composer: View {
                         .labelStyle(.iconOnly)
                         .frame(minWidth: Control.tap, minHeight: Control.tap)
                 }
-                .padding(.leading, ChatSize.input + Space.small + Space.medium)
+                .padding(.leading, field.height + Space.small + Space.medium)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
             HStack(alignment: .bottom, spacing: Space.small) {
@@ -64,22 +101,21 @@ public struct Composer: View {
                     Image(systemName: "plus")
                         .font(.body.weight(.medium))
                         .foregroundStyle(.secondary)
-                        .frame(width: ChatSize.input, height: ChatSize.input)
+                        .frame(width: field.height, height: field.height)
                         .contentShape(.circle)
                 }
                 .buttonStyle(.plain)
                 .glassEffect(.regular.interactive(), in: .circle)
-                .tapTarget(Space.tight)
                 .accessibilityLabel("加照片")
                 .accessibilityIdentifier("plus")
-                capsule
+                capsule(field)
             }
         }
         .padding(.horizontal, Space.medium)
         .padding(.vertical, Space.small)
     }
 
-    private var capsule: some View {
+    private func capsule(_ field: FieldGeometry) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             if !images.isEmpty {
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -106,34 +142,40 @@ public struct Composer: View {
                 }
                 Divider()
             }
-            HStack(alignment: .bottom, spacing: Space.tight) {
-                TextField("訊息", text: $text, axis: .vertical)
-                    .lineLimit(1...ChatSize.composerLines)
-                    .focused(typing)
-                    .padding(.leading, Space.medium)
-                    .padding(.vertical, Space.small)
-                    .frame(minHeight: ChatSize.input)
-                    .accessibilityIdentifier("composer")
-                if ready {
-                    Button(action: send) {
-                        Image(systemName: "arrow.up")
-                            .font(.subheadline.weight(.bold))
-                            .foregroundStyle(.white)
-                            .frame(width: ChatSize.send, height: ChatSize.send)
-                            .background(Color.brand, in: .circle)
-                    }
-                    .buttonStyle(.plain)
-                    .padding(Space.tight)
-                    // 28 pt drawn, 36 pt with its padding, grown to the 44 pt a finger needs (Control.tap).
-                    .tapTarget((Control.tap - ChatSize.send) / 2 - Space.tight)
-                    .transition(.scale.combined(with: .opacity))
-                    .accessibilityLabel("傳送")
-                    .accessibilityIdentifier("send")
-                }
-            }
-            .padding(.trailing, ready ? 0 : Space.medium)
+            // One line is `field.height` tall: the text's line and `Space.small` above and below it.
+            TextField("訊息", text: $text, axis: .vertical)
+                .font(.body)
+                .lineLimit(1...ChatSize.composerLines)
+                .focused(typing)
+                .padding(.leading, Space.medium)
+                .padding(.trailing, ready ? field.textEnd : Space.medium)
+                .padding(.vertical, Space.small)
+                .frame(minHeight: field.height)
+                .accessibilityIdentifier("composer")
         }
-        .glassEffect(.regular.interactive(), in: .rect(cornerRadius: ChatSize.input / 2, style: .continuous))
+        // The send button hangs from the field's bottom trailing corner, `FieldGeometry.inset` from both edges; in
+        // one line the field is the button and that inset on each side, so the top gap is the same.
+        .overlay(alignment: .bottomTrailing) {
+            if ready {
+                Button(action: send) {
+                    Image(systemName: "arrow.up")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(.white)
+                        .frame(width: field.control, height: field.control)
+                        .background(Color.brand, in: .circle)
+                }
+                .buttonStyle(.plain)
+                // Grown to the 44 pt a finger needs, over the inset around it.
+                .tapTarget(max(FieldGeometry.inset, (Control.tap - field.control) / 2))
+                .accessibilityLabel("傳送")
+                .accessibilityIdentifier("send")
+                .padding(FieldGeometry.inset)
+                .transition(.scale.combined(with: .opacity))
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("composer-field")
+        .glassEffect(.regular.interactive(), in: .rect(cornerRadius: field.corner, style: .continuous))
         .animation(.snappy, value: ready)
     }
 }
