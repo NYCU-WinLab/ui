@@ -162,10 +162,14 @@ The colours come from `app/globals.css`: `TokenTests` converts `--primary` (ligh
 | <img src="swift/docs/tokens.png" width="200" alt="Tokens"> | **Tokens**: `Color.brand`, `TypeScale`, `Space`, `Corner`, `Control`, `ChatSize`; `RoundButton` and `roundButton(filled:)`, glass or filled; `CountBadge`, filled or quiet |
 | <img src="swift/docs/list.png" width="200" alt="Chat list"> | **Chat list**: `ChatSection` (channels, direct messages), `ChatListRow` (picture, name in bold while unread, time, the unread count and no dot), `Avatar` (picture or initial), `ListSymbol` |
 | <img src="swift/docs/bubbles.png" width="200" alt="Messages"> | **Messages**: `MessageBubble` (a plain rounded rectangle, no tail, `Side.mine` or `.theirs`) placed with `chatSide(_:)`, `MessageText` (the web's message Markdown), `ReplyQuote`, `Reactions`, `TimeLine`, `SystemLine`, `SenderName` |
-| <img src="swift/docs/cards.png" width="200" alt="Cards"> | **Cards**: `PollCard`, `TaskCard`, `AnnouncementCard`, `LinkCard` (a bento order, a meeting, a photo, a cloud file) with `CardThumbnail` or `CardSymbol`, `FileCard`, `QuietCard`, all in one `CardFrame` |
+| <img src="swift/docs/cards.png" width="200" alt="Cards"> | **Cards**: `PollCard`, `TaskCard`, `AnnouncementCard`, `LinkCard` (a bento order, a meeting, a photo, a cloud file) with `CardThumbnail` or `CardSymbol`, `FileCard` (with its download's progress or failure), `QuietCard`, all in one `CardFrame` |
 | <img src="swift/docs/conversation.png" width="200" alt="Conversation header"> | **Conversation header**: `conversationHeader(...)`, in the Messages style: no solid bar, the content scrolls under it, `BackButton` with the other conversations' unread count, `ConversationTitle` (the large picture with the name's pill over its lower edge), floating glass buttons; `ChannelPicture` for a channel |
-| <img src="swift/docs/composer.png" width="200" alt="Composer"> | **Composer**: the round + and a one-line capsule that grows; the send button only when there is something to send; the message being answered above it; photos waiting inside it |
+| <img src="swift/docs/composer.png" width="200" alt="Composer"> | **Composer**: the round + and a one-line capsule that grows; the send button only when there is something to send, as far from the capsule's top, bottom and trailing edges by construction (`FieldGeometry`; `FieldTests` measures the 3 gaps); the message being answered above it; photos waiting inside it |
 | <img src="swift/docs/tabs.png" width="200" alt="Tab bar"> | **Tab bar**: the system `TabView` with `appTabs()`, WinLab's colour on the chosen tab and an unread count with `.badge(_:)` |
+
+The words of a message take their spacing from `ChatSize` (bubble padding, line and paragraph spacing, list spacing, the gaps between bubbles), the values approved in the Kilo app. The catalogue draws one long message beside the web chat's rendering of it (`fixtures/long-message.json`, `scripts/long-message.ts`), in CI's `catalog` artifact:
+
+<img src="swift/docs/long-message.png" width="600" alt="The same long message in the web chat and in WinLabUI">
 
 ## Design rules
 
