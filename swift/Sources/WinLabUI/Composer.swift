@@ -168,7 +168,7 @@ public struct Composer: View {
             }
         }
         .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("composer-field")
+        .accessibilityIdentifier("input")
         .glassEffect(.regular.interactive(), in: .rect(cornerRadius: field.corner, style: .continuous))
         .animation(.snappy, value: ready)
     }

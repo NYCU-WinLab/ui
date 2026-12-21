@@ -25,7 +25,7 @@ final class FieldTests: XCTestCase {
             app.launchArguments = ["-screen", "field", "-text", item.text]
             if let size = item.size { app.launchArguments += ["-UIPreferredContentSizeCategoryName", size] }
             app.launch()
-            let field = app.descendants(matching: .any)["composer-field"]
+            let field = app.descendants(matching: .any)["input"]
             let send = app.buttons["send"]
             XCTAssertTrue(field.waitForExistence(timeout: 10), "\(item.name): no composer")
             XCTAssertTrue(send.waitForExistence(timeout: 5), "\(item.name): no send button")
