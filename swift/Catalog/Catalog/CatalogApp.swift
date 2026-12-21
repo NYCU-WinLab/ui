@@ -210,8 +210,10 @@ struct CardsScreen: View {
                          voters: 8, multiple: false, closed: false) { _ in }
                 TaskCard(title: "整理實驗數據", status: "doing", due: "2026-12-24", assignees: ["王小明", "Alice Chen"]) {}
                 AnnouncementCard(title: "機房停電", words: "週六 9 點到 12 點停電，請先關機。", unread: true)
-                LinkCard(title: "週一便當", detail: "池上便當，12 人已點", badge: "點餐中",
-                         systemImage: "takeoutbag.and.cup.and.straw") {}
+                LinkCard(title: "週一便當", detail: "池上便當，12 人已點", badge: "點餐中") {} picture: {
+                    CardThumbnail(image: ComposerScreen.photo(.systemOrange), systemImage: "takeoutbag.and.cup.and.straw",
+                                  loading: false)
+                }
                 LinkCard(title: "Lab meeting", detail: "週一 下午 2:00", systemImage: "calendar") {}
                 FileCard(name: "thesis-draft.pdf", isPDF: true) {}
                 QuietCard("你看不到這張照片")

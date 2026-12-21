@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 // The kinds of message beyond words, as the web draws them: polls, tasks, announcements, cards of lab things
 // (bento orders, meetings, photos, files) and files. Each sits in the bubble column at full bubble width.
@@ -216,39 +217,30 @@ public struct AnnouncementCard: View {
 
 // MARK: Link cards
 
-/// A card of a lab thing (a bento order, a meeting, a photo, a cloud file, a wiki page): its picture or symbol,
-/// title, a short state such as 'taking orders', a detail, and a chevron. Pressing it opens the thing.
-public struct LinkCard: View {
+/// A card of a lab thing (a bento order, a meeting, a photo, a cloud file, a wiki page): its picture, title, a short
+/// state such as 'taking orders', a detail, and a chevron. Pressing it opens the thing.
+public struct LinkCard<Picture: View>: View {
     let title: String
     let detail: String?
     let badge: String?
-    let thumbnail: URL?
-    let systemImage: String
     let open: () -> Void
+    let picture: Picture
 
-    /// `thumbnail` shows in place of the symbol once it loads.
-    public init(title: String, detail: String? = nil, badge: String? = nil, thumbnail: URL? = nil,
-                systemImage: String, open: @escaping () -> Void) {
+    /// `picture` is drawn at `ChatSize.cardThumb`, usually a `CardThumbnail`.
+    public init(title: String, detail: String? = nil, badge: String? = nil, open: @escaping () -> Void,
+                @ViewBuilder picture: () -> Picture) {
         self.title = title
         self.detail = detail
         self.badge = badge
-        self.thumbnail = thumbnail
-        self.systemImage = systemImage
         self.open = open
+        self.picture = picture()
     }
 
     public var body: some View {
         Button(action: open) {
             CardFrame {
                 HStack(spacing: Space.medium) {
-                    if let thumbnail {
-                        AsyncImage(url: thumbnail) { $0.resizable().scaledToFill() } placeholder: { Color.clear }
-                            .frame(width: ChatSize.cardThumb, height: ChatSize.cardThumb)
-                            .background(.fill.tertiary)
-                            .clipShape(.rect(cornerRadius: Corner.inner))
-                    } else {
-                        CardSymbol(systemImage: systemImage)
-                    }
+                    picture
                     VStack(alignment: .leading, spacing: Space.hairline) {
                         HStack(spacing: Space.small) {
                             Text(title).font(.body.weight(.semibold)).lineLimit(1)
@@ -270,6 +262,48 @@ public struct LinkCard: View {
             }
         }
         .buttonStyle(.plain)
+    }
+}
+
+public extension LinkCard where Picture == CardSymbol {
+    /// A card whose picture is the kind's symbol.
+    init(title: String, detail: String? = nil, badge: String? = nil, systemImage: String,
+         open: @escaping () -> Void) {
+        self.init(title: title, detail: detail, badge: badge, open: open) {
+            CardSymbol(systemImage: systemImage)
+        }
+    }
+}
+
+/// A card's picture: the picture once the caller has it, an empty tile while it loads, else the kind's symbol in
+/// the primary colour on its tint.
+public struct CardThumbnail: View {
+    let image: UIImage?
+    let systemImage: String
+    let loading: Bool
+
+    public init(image: UIImage?, systemImage: String, loading: Bool) {
+        self.image = image
+        self.systemImage = systemImage
+        self.loading = loading
+    }
+
+    public var body: some View {
+        Group {
+            if let image {
+                Image(uiImage: image).resizable().scaledToFill()
+                    .accessibilityIdentifier("card-picture")
+            } else if loading {
+                Color.clear
+            } else {
+                Color.brand.opacity(0.12).overlay {
+                    Image(systemName: systemImage).font(.title3).foregroundStyle(Color.brand)
+                }
+            }
+        }
+        .frame(width: ChatSize.cardThumb, height: ChatSize.cardThumb)
+        .background(.fill.tertiary)
+        .clipShape(.rect(cornerRadius: Corner.inner))
     }
 }
 
