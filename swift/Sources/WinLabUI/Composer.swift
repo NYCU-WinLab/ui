@@ -100,6 +100,8 @@ public struct Composer: View {
                 }
                 .buttonStyle(.plain)
                 .glassEffect(.regular.interactive(), in: .circle)
+                // Grown to the 44 pt a finger needs while the row is shorter than that.
+                .tapTarget(max(0, (Control.tap - field.height) / 2))
                 .accessibilityLabel("加照片")
                 .accessibilityIdentifier("plus")
                 capsule(field)
