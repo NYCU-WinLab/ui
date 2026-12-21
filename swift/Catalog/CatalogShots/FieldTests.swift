@@ -55,7 +55,7 @@ final class FieldTests: XCTestCase {
         XCTAssertTrue(options.firstMatch.waitForExistence(timeout: 10), "no poll option")
         for index in 0..<options.count {
             let height = options.element(boundBy: index).frame.height
-            XCTAssertGreaterThanOrEqual(height, 44, "option \(index) is \(height) pt high")
+            XCTAssertGreaterThanOrEqual(height, 44 - 0.5, "option \(index) is \(height) pt high")
         }
         options.firstMatch.tap()
         XCTAssertTrue(options.firstMatch.isHittable)

@@ -44,7 +44,10 @@ struct CatalogScreen: View {
             case .field: FieldScreen()
             }
         }
-        .accessibilityIdentifier("screen-\(screen.rawValue)")
+        // A marker of its own: an identifier on the Group would pass down and hide the components' own identifiers.
+        .background {
+            Color.clear.accessibilityElement().accessibilityIdentifier("screen-\(screen.rawValue)")
+        }
     }
 }
 

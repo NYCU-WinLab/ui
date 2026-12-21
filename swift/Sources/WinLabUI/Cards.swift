@@ -70,7 +70,6 @@ public struct PollCard: View {
                         .buttonStyle(.plain)
                         .disabled(closed || vote == nil)
                         .accessibilityLabel("\(option.text) \(option.count) 票\(option.mine ? " 已選" : "")")
-                        .accessibilityIdentifier("poll-option")
                 }
                 Text(footer).font(.footnote).foregroundStyle(.secondary)
             }
