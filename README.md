@@ -139,6 +139,34 @@ The base clears Tailwind's default scale (`--text-*: initial`), so `text-sm`, `t
 > [!NOTE]
 > A project created with `-t next` keeps the template's Geist imports in `app/layout.tsx`. They are unused by the WinLab stacks; delete them to skip the extra download.
 
+## SwiftUI: WinLabUI
+
+`WinLabUI` is the same design system for the WinLab iPhone app: the same names and colours as the registry, drawn the way iOS draws. The app builds its chat screens from these components only. It is a Swift package at the root of this repo (iOS 26):
+
+```yaml
+# project.yml (xcodegen)
+packages:
+  WinLabUI:
+    url: https://github.com/NYCU-WinLab/ui
+    exactVersion: 0.1.0
+```
+
+Components take plain values and closures: no networking or app models inside. Tags such as `0.1.0` version the Swift package; the website ships from `main`.
+
+The colours come from `app/globals.css`: `TokenTests` converts `--primary` (light and dark) to sRGB and fails when `Color.brand` drifts from it. Spaces, corners and sizes are the ones iOS reads well at (`Space`, `Corner`, `Control`, `ChatSize`); type is Dynamic Type, with the web's two sizes as `TypeScale.title` and `TypeScale.body`.
+
+`scripts/catalog.sh` runs the token tests and renders the catalogue app (`swift/Catalog`, made-up names only) on an iOS simulator in light and dark; the `swift` workflow runs it on every change to the Swift side and keeps the screenshots as the `catalog` artifact. The pictures below come from it.
+
+| Picture | Components |
+|---------|------------|
+| <img src="swift/docs/tokens.png" width="200" alt="Tokens"> | **Tokens**: `Color.brand`, `TypeScale`, `Space`, `Corner`, `Control`, `ChatSize`; `RoundButton` and `roundButton(filled:)`, glass or filled; `CountBadge`, filled or quiet |
+| <img src="swift/docs/list.png" width="200" alt="Chat list"> | **Chat list**: `ChatSection` (頻道, 私訊), `ChatListRow` (picture, name in bold while unread, time, the unread count and no dot), `Avatar` (picture or initial), `ListSymbol` |
+| <img src="swift/docs/bubbles.png" width="200" alt="Messages"> | **Messages**: `MessageBubble` (a plain rounded rectangle, no tail, `Side.mine` or `.theirs`) placed with `chatSide(_:)`, `MessageText` (the web's message Markdown), `ReplyQuote`, `Reactions`, `TimeLine`, `SystemLine`, `SenderName` |
+| <img src="swift/docs/cards.png" width="200" alt="Cards"> | **Cards**: `PollCard`, `TaskCard`, `AnnouncementCard`, `LinkCard` (a bento order, a meeting, a photo, a cloud file), `FileCard`, `QuietCard`, all in one `CardFrame` |
+| <img src="swift/docs/conversation.png" width="200" alt="Conversation header"> | **Conversation header**: `conversationHeader(...)`, in the Messages style: no solid bar, the content scrolls under it, `BackButton` with the other conversations' unread count, `ConversationTitle` (the large picture with the name's pill over its lower edge), floating glass buttons; `ChannelPicture` for a channel |
+| <img src="swift/docs/composer.png" width="200" alt="Composer"> | **Composer**: the round + and a one-line capsule that grows; the send button only when there is something to send; the message being answered above it; photos waiting inside it |
+| <img src="swift/docs/tabs.png" width="200" alt="Tab bar"> | **Tab bar**: the system `TabView` with `appTabs()`, WinLab's colour on the chosen tab and an unread count with `.badge(_:)` |
+
 ## Design rules
 
 The two-layer model, type, radius and color rules are in [DESIGN.md](DESIGN.md).

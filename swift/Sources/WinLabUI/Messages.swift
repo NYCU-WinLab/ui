@@ -150,7 +150,8 @@ public struct Reactions: View {
                                     in: .capsule)
                 }
                 .buttonStyle(.plain)
-                .tapTarget()
+                // A footnote chip is about 22 pt tall: grown to more than the 44 pt a finger needs.
+                .tapTarget(Space.medium)
                 .accessibilityLabel("\(item.emoji) \(item.count) 人")
             }
         }

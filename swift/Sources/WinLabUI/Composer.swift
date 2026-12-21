@@ -124,7 +124,8 @@ public struct Composer: View {
                     }
                     .buttonStyle(.plain)
                     .padding(Space.tight)
-                    .tapTarget(Space.tight)
+                    // 28 pt drawn, 36 pt with its padding, grown to the 44 pt a finger needs (Control.tap).
+                    .tapTarget((Control.tap - ChatSize.send) / 2 - Space.tight)
                     .transition(.scale.combined(with: .opacity))
                     .accessibilityLabel("傳送")
                     .accessibilityIdentifier("send")
