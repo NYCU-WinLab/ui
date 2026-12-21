@@ -161,12 +161,18 @@ public struct Composer: View {
                         .background(Color.brand, in: .circle)
                 }
                 .buttonStyle(.plain)
-                // Named before the inset and the touch area, so its frame is the drawn circle (FieldTests reads it).
                 .accessibilityLabel("傳送")
                 .accessibilityIdentifier("send")
+                // The 44 pt a finger needs, as a touch area behind the circle that the accessibility tree does not
+                // see: a content shape would make the button's frame the touch area, not the circle drawn.
+                .background {
+                    Color.clear
+                        .frame(width: Control.tap, height: Control.tap)
+                        .contentShape(.rect)
+                        .onTapGesture(perform: send)
+                        .accessibilityHidden(true)
+                }
                 .padding(field.inset)
-                // The circle and its inset, grown to the 44 pt a finger needs.
-                .tapTarget(max(0, (Control.tap - field.height) / 2))
                 .transition(.scale.combined(with: .opacity))
             }
         }

@@ -33,6 +33,8 @@ final class FieldTests: XCTestCase {
             let top = inner.minY - outer.minY
             let bottom = outer.maxY - inner.maxY
             let trailing = outer.maxX - inner.maxX
+            // The frame is the circle drawn, so each gap is the inset, never 0.
+            XCTAssertGreaterThan(bottom, 1, "\(item.name): the send button's frame is not its circle (\(inner))")
             XCTAssertEqual(bottom, trailing, accuracy: 0.5, "\(item.name): bottom \(bottom), trailing \(trailing)")
             if item.oneLine {
                 XCTAssertEqual(top, bottom, accuracy: 0.5, "\(item.name): top \(top), bottom \(bottom)")
