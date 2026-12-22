@@ -546,6 +546,28 @@ for (const engine of [chromium, webkit]) {
     )
     failed = true
   }
+  // A divider separates 2 rows: every row of a list has one but the last
+  // (the base's rule for ul, ol and dl).
+  const lines = await page.$$eval("ul:has([data-slot=settings-row])", (all) =>
+    all.map((list) =>
+      [...list.children].map((item) =>
+        Math.max(
+          ...[item, ...item.children].map((e) =>
+            parseFloat(getComputedStyle(e).borderBottomWidth)
+          )
+        )
+      )
+    )
+  )
+  if (
+    !lines.length ||
+    lines.some((list) => list.pop() !== 0 || list.includes(0))
+  ) {
+    console.error(
+      `${engine.name()} /settings-list: a divider is missing or under the last row`
+    )
+    failed = true
+  }
   // A player bar with a long title: inside the screen, every button a 40px
   // target, and its panel as wide as the bar, 8px above it.
   await page.goto(`http://127.0.0.1:${port}/player-bar`)

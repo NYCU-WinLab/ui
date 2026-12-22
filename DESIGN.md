@@ -108,6 +108,7 @@ The interface is flat and has exactly two layers.
 
 ## Lists
 
+- A divider separates 2 rows, so the last row of a list has none. The base does it for every `ul`, `ol` and `dl` whose rows have `border-b`; a list in columns takes `row-grid` instead, and its rows no border.
 - Rows are separated by dividers (`border-b`), never framed: no card per row, no border around the list. A row's text lines up with the page's left edge.
 - Row actions follow how many there are (a settings page has its own rule, see Settings):
 
