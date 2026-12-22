@@ -1340,7 +1340,7 @@
       "name": "channel-list",
       "type": "registry:block",
       "title": "Channel List",
-      "description": "The channel pane of chat: titled sections of rows with the number of unread messages, filled when they ask for the reader, and the current row.",
+      "description": "The channel pane of chat: titled sections of rows with the number of unread messages, filled when they ask for the reader, and the current row. With a time, a row of recent conversations: the last message and when it came, the number under it.",
       "dependencies": [
         "cn"
       ],

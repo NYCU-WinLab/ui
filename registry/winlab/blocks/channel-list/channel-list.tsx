@@ -60,9 +60,14 @@ function ChannelItem({
   alert = false,
   current = false,
   end,
+  time,
+  onNavigate,
+  prefetch = true,
   className,
 }: {
   href: string
+  /** Off for a link to a route handler, which prefetching would run. */
+  prefetch?: boolean
   /** A 20px icon (# or a lock) or an avatar. */
   icon?: React.ReactNode
   /** The name; a person or an agent in a direct message as a NameLine. */
@@ -78,13 +83,27 @@ function ChannelItem({
   current?: boolean
   /** After the label, before the number: a status badge, a join button. */
   end?: React.ReactNode
+  /** When the last message came, at the end of the first line; the number
+   * then sits under it. For a list by time. */
+  time?: React.ReactNode
+  /** Runs instead of or before going there: preventDefault keeps the page. */
+  onNavigate?: React.ComponentProps<typeof Link>["onNavigate"]
   className?: string
 }) {
+  const number = typeof unread === "number" && unread > 0 && (
+    <CountBadge
+      count={unread}
+      quiet={!alert}
+      role="img"
+      aria-label={`${unread} 則未讀訊息`}
+    />
+  )
   return (
     <li>
       <Link
         href={href}
-        prefetch
+        onNavigate={onNavigate}
+        prefetch={prefetch}
         aria-current={current ? "page" : undefined}
         className={cn(
           "flex min-h-10 items-center gap-3 rounded-control px-3 py-2 text-muted-foreground transition-colors duration-state outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-5 [&_svg]:shrink-0",
@@ -106,13 +125,13 @@ function ChannelItem({
           )}
         </span>
         {end}
-        {typeof unread === "number" && unread > 0 && (
-          <CountBadge
-            count={unread}
-            quiet={!alert}
-            role="img"
-            aria-label={`${unread} 則未讀訊息`}
-          />
+        {time ? (
+          <span className="flex shrink-0 flex-col items-end self-stretch font-normal text-muted-foreground tabular-nums">
+            {time}
+            {number}
+          </span>
+        ) : (
+          number
         )}
       </Link>
     </li>
