@@ -50,7 +50,7 @@
             "@apply font-sans": {}
           },
           ":root:has([data-slot=\"app-shell-dock\"])": {
-            "--dock": "4.125rem"
+            "--dock": "4.625rem"
           },
           "@media (width >= 48rem)": {
             ":root:has([data-slot=\"app-shell-dock\"])": {
@@ -66,6 +66,17 @@
         },
         "@utility pb-safe": {
           "padding-bottom": "env(safe-area-inset-bottom)"
+        },
+        "@layer utilities": {
+          ":is(ul, ol, dl, [data-slot=\"list-skeleton\"]) > .border-b:last-child, :is(ul, ol) > li:last-child > .border-b": {
+            "border-bottom-width": "0"
+          }
+        },
+        "@utility row-grid": {
+          "clip-path": "inset(1px -1rem -1rem)",
+          "& > *": {
+            "border-top": "1px solid var(--border)"
+          }
         },
         "@utility w-menu": {
           "width": "calc(var(--anchor-width) + 0.5rem)"
