@@ -152,6 +152,59 @@ for (const engine of [chromium, webkit]) {
         }
         if (!whole) cut.push(`${i} ${place}`)
       }
+    // Nothing sits on top of the text: the bar of a message, drawn or not,
+    // meets no line of any message. Lines are measured by their glyphs.
+    const { covered, short } = await desk.evaluate(() => {
+      const list = document.querySelector('[data-slot="message-list"]')!
+      list.scrollTop = 0
+      const lines = [...list.querySelectorAll('[data-slot="message"]')].flatMap(
+        (m) => {
+          const walk = document.createTreeWalker(m, NodeFilter.SHOW_TEXT)
+          const rects: DOMRect[] = []
+          while (walk.nextNode()) {
+            const at = walk.currentNode.parentElement!
+            if (at.closest('header, [data-slot="message-actions"]')) continue
+            const range = document.createRange()
+            range.selectNodeContents(walk.currentNode)
+            const size = parseFloat(getComputedStyle(at).fontSize)
+            for (const r of range.getClientRects()) {
+              const trim = Math.max(0, (r.height - size) / 2)
+              rects.push(
+                new DOMRect(r.x, r.y + trim, r.width, r.height - 2 * trim)
+              )
+            }
+          }
+          return rects
+        }
+      )
+      const covered = [
+        ...list.querySelectorAll('[data-slot="message-actions"]'),
+      ].filter((bar) => {
+        const b = bar.getBoundingClientRect()
+        return lines.some(
+          (r) =>
+            r.width &&
+            r.left < b.right - 1 &&
+            r.right > b.left + 1 &&
+            r.top < b.bottom - 1 &&
+            r.bottom > b.top + 1
+        )
+      }).length
+      // Text uses the pane: the longest line ends near the row's right edge.
+      const row = list
+        .querySelector('[data-slot="message"]')!
+        .getBoundingClientRect()
+      return {
+        covered,
+        short: row.right - Math.max(...lines.map((r) => r.right)),
+      }
+    })
+    if (covered || short > 48) {
+      console.error(
+        `${engine.name()} /message-list at ${width}px: ${covered} bars cover text, and text stops ${Math.round(short)}px before the edge`
+      )
+      failed = true
+    }
     // The menu of the bar never repeats what the bar shows.
     for (let i = 0; i < (await rows.count()); i++) {
       const bar = rows.nth(i).locator('[data-slot="message-actions"]')

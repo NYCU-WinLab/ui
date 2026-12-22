@@ -36,6 +36,7 @@ import {
   ReplyQuote,
   SystemLine,
 } from "@/registry/winlab/blocks/message-list/message-list"
+import { Markdown } from "@/registry/winlab/blocks/markdown/markdown"
 import type { Reaction } from "@/registry/winlab/blocks/reactions/reactions"
 import { Badge } from "@/registry/winlab/ui/badge"
 import { Button } from "@/registry/winlab/ui/button"
@@ -196,9 +197,11 @@ export function DemoMessages() {
           { emoji: "🙏", count: 1, mine: false, people: ["小碩"] },
         ]}
       >
-        停機前請先把 R3 上的 VM 遷走，名單在 wiki
-        的機櫃頁。這次會一起換掉兩條老化的電源線，順便把 R3
-        背後的線整理一下：上層是管理網路、中間是資料網路、下層是儲存網路，整理完會貼照片。
+        <Markdown message>
+          {
+            "停機前請先把 R3 上的 VM 遷走，名單在 wiki 的機櫃頁。這次會一起換掉兩條老化的電源線，順便把 R3 背後的線整理一下：上層是管理網路、中間是資料網路、下層是儲存網路，整理完會貼照片。有任何服務不能停的話，今天下午 5 點前在這裡回我，我會排在最後才動，或改到下週末。"
+          }
+        </Markdown>
       </Reacted>
       <DayDivider>今天</DayDivider>
       <Reacted
