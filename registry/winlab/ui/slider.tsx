@@ -99,11 +99,11 @@ function Slider({
         event.stopPropagation()
         move(by)
       }}
-      className={cn("w-full data-disabled:opacity-50", className)}
+      // px-2, half the thumb: at both ends it stays inside the slider.
+      className={cn("w-full px-2 data-disabled:opacity-50", className)}
     >
       <SliderPrimitive.Control className="flex h-10 w-full cursor-pointer touch-none items-center select-none data-disabled:cursor-not-allowed">
-        {/* mx-2, half the thumb: at both ends it stays inside the control. */}
-        <SliderPrimitive.Track className="mx-2 h-1 flex-1 rounded-full bg-input">
+        <SliderPrimitive.Track className="h-1 w-full rounded-full bg-input">
           <SliderPrimitive.Indicator className="rounded-full bg-primary" />
           <SliderPrimitive.Thumb
             aria-label={label}
