@@ -409,8 +409,8 @@ for (const engine of [chromium, webkit]) {
         // The list, and the 48px head row of each pane with its 40px buttons
         // in the middle.
         const firsts = [
-          ['nav [data-slot="channel-list"]', 8],
-          ['[data-slot="chat-pane"] > header button', 12],
+          ['nav [data-slot="channel-list"]', 16],
+          ['[data-slot="chat-pane"] > header button', 20],
         ] as const
         for (const [query, space] of firsts) {
           const found = [...frame.querySelectorAll(query)]
