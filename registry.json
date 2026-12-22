@@ -674,6 +674,25 @@
       ]
     },
     {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "One value set by feel, such as a volume: drag, click, arrow keys and, with wheel, the wheel. No number on screen; screen readers hear valueText.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/utils.json"
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
@@ -1888,6 +1907,7 @@
         "https://ui.winlab.tw/r/utils.json",
         "https://ui.winlab.tw/r/button.json",
         "https://ui.winlab.tw/r/progress.json",
+        "https://ui.winlab.tw/r/slider.json",
         "https://ui.winlab.tw/r/toolbar.json",
         "https://ui.winlab.tw/r/tooltip.json"
       ],

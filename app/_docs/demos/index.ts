@@ -41,6 +41,7 @@ import { Demo as Combobox } from "@/app/_docs/demos/combobox"
 import { Demo as Calendar } from "@/app/_docs/demos/calendar"
 import { Demo as Attachment } from "@/app/_docs/demos/attachment"
 import { Demo as Checkbox } from "@/app/_docs/demos/checkbox"
+import { Demo as Slider } from "@/app/_docs/demos/slider"
 import { Demo as Switch } from "@/app/_docs/demos/switch"
 import { Demo as Toggle } from "@/app/_docs/demos/toggle"
 import { Demo as CodeBlock } from "@/app/_docs/demos/code-block"
@@ -108,6 +109,7 @@ export const demos: Record<string, ComponentType> = {
   calendar: Calendar,
   attachment: Attachment,
   checkbox: Checkbox,
+  slider: Slider,
   switch: Switch,
   toggle: Toggle,
   "code-block": CodeBlock,

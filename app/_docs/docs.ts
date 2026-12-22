@@ -406,6 +406,13 @@ export const docs: Doc[] = [
   },
   {
     group: "元件",
+    slug: "slider",
+    title: "滑桿",
+    description: "憑感覺調的一個值，例如音量。",
+    item: "slider",
+  },
+  {
+    group: "元件",
     slug: "toggle",
     title: "切換按鈕",
     description: "按下去就維持開或關的圖示按鈕。",
