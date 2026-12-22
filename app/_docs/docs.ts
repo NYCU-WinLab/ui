@@ -167,7 +167,8 @@ export const docs: Doc[] = [
     group: "區塊",
     slug: "channel-list",
     title: "頻道清單",
-    description: "聊天左欄：分區、未讀記號、提到你的次數，目前的頻道有底色。",
+    description:
+      "聊天左欄：分區、未讀記號、提到你的次數，目前的頻道有底色。給了時間就是最近的對話：最後一則和時間，數字在時間下面。",
     item: "channel-list",
   },
   {
