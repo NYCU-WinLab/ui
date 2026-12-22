@@ -397,6 +397,43 @@ for (const engine of [chromium, webkit]) {
         .filter((e) => e.getBoundingClientRect().right > edge + 1)
         .map((e) => e.tagName.toLowerCase())
     })
+    // In fill the frame starts at the line under the header: the lines
+    // between panes start there too, and the first row of the list and of
+    // the panes keeps 8px from it.
+    const top = () =>
+      layout.evaluate((frame) => {
+        const edge = frame.getBoundingClientRect().top
+        const out = [...frame.querySelectorAll(":scope > section, aside")]
+          .filter((e) => Math.abs(e.getBoundingClientRect().top - edge) > 0.5)
+          .map((e) => `the line of ${e.tagName.toLowerCase()} starts late`)
+        // The list, and the 48px head row of each pane with its 40px buttons
+        // in the middle.
+        const firsts = [
+          ['nav [data-slot="channel-list"]', 16],
+          ['[data-slot="chat-pane"] > header button', 20],
+        ] as const
+        for (const [query, space] of firsts) {
+          const found = [...frame.querySelectorAll(query)]
+          if (!found.length) out.push(`no ${query}`)
+          for (const e of found) {
+            const gap = e.getBoundingClientRect().top - edge
+            if (Math.abs(gap - space) > 0.5) out.push(`${gap}px over ${query}`)
+          }
+        }
+        return out
+      })
+    // A page still settling is measured again; a real fault stays.
+    let heads = await top()
+    for (let i = 0; heads.length && i < 5; i++) {
+      await desktop.waitForTimeout(200)
+      heads = await top()
+    }
+    if (heads.length) {
+      console.error(
+        `${engine.name()} /chat-layout at ${width}, top edge: ${heads.join(", ")}`
+      )
+      failed = true
+    }
     // The panes and what scrolls in them end at the frame's bottom edge, and
     // scrolled to the end the last row has the same space under it.
     const bottom = () =>
