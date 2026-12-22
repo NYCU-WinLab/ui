@@ -527,7 +527,8 @@ for (const engine of [chromium, webkit]) {
       wider: Math.round(p.width - b.width),
       small: [...at("toolbar").querySelectorAll("button")].filter((button) => {
         const r = button.getBoundingClientRect()
-        return r.width < 40 || r.height < 40
+        // Controls only a wide screen shows have no box here.
+        return r.width > 0 && (r.width < 40 || r.height < 40)
       }).length,
     }
   })
