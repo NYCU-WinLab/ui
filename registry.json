@@ -52,9 +52,20 @@
           ":root:has([data-slot=\"app-shell-dock\"])": {
             "--dock": "4.125rem"
           },
+          "@media (width >= 48rem)": {
+            ":root:has([data-slot=\"app-shell-dock\"])": {
+              "--dock": "calc(4.0625rem + env(safe-area-inset-bottom))"
+            },
+            "[data-slot=\"app-shell-fill\"] > *": {
+              "--dock": "0px"
+            }
+          },
           "[data-slot=\"app-shell-dock\"], [role=\"dialog\"], [role=\"alertdialog\"]": {
             "--dock": "0px"
           }
+        },
+        "@utility pb-safe": {
+          "padding-bottom": "env(safe-area-inset-bottom)"
         },
         "@utility w-menu": {
           "width": "calc(var(--anchor-width) + 0.5rem)"
@@ -1868,7 +1879,7 @@
       "name": "player-bar",
       "type": "registry:block",
       "title": "Player Bar",
-      "description": "A music player as one floating row for app-shell's dock: the song, its controls, progress along the bottom edge, and a panel with the rest.",
+      "description": "A music player for app-shell's dock: a floating row on a phone and the footer of the window from md up, with the song, its controls in the middle, progress along its edge, and a panel with the rest.",
       "dependencies": [
         "cn",
         "lucide-react"

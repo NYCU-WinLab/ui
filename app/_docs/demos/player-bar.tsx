@@ -22,6 +22,27 @@ import { TooltipProvider } from "@/registry/winlab/ui/tooltip"
 export function Demo() {
   const [paused, setPaused] = React.useState(false)
   const [level, setLevel] = React.useState(40)
+  const volume = (
+    <>
+      <Button
+        variant="ghost"
+        size="icon"
+        aria-label="小聲一點"
+        onClick={() => setLevel(Math.max(0, level - 5))}
+      >
+        <MinusIcon />
+      </Button>
+      <span className="w-10 text-center tabular-nums">{level}</span>
+      <Button
+        variant="ghost"
+        size="icon"
+        aria-label="大聲一點"
+        onClick={() => setLevel(Math.min(100, level + 5))}
+      >
+        <PlusIcon />
+      </Button>
+    </>
+  )
   return (
     <TooltipProvider>
       <div className="flex h-96 w-full min-w-0 items-end">
@@ -34,27 +55,12 @@ export function Demo() {
           title="雨停之後的操場，還有一個很長很長的歌名"
           detail={paused ? "已暫停" : "晚安電台，小晴 點播"}
           progress={35}
+          end={volume}
           panel={
             <>
-              <PlayerBarRow label="音量">
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="小聲一點"
-                  onClick={() => setLevel(Math.max(0, level - 5))}
-                >
-                  <MinusIcon />
-                </Button>
-                <span className="w-10 text-center tabular-nums">{level}</span>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="大聲一點"
-                  onClick={() => setLevel(Math.min(100, level + 5))}
-                >
-                  <PlusIcon />
-                </Button>
-              </PlayerBarRow>
+              <div className="md:hidden">
+                <PlayerBarRow label="音量">{volume}</PlayerBarRow>
+              </div>
               <PlayerBarRow label="自動推薦">
                 <Switch defaultChecked aria-label="自動推薦" />
               </PlayerBarRow>

@@ -116,7 +116,7 @@ Moving an existing shadcn (Radix) app over: see [MIGRATING.md](MIGRATING.md) for
 | `markdown-text` | `registry:lib` | `markdownText(source)`: a chat message as one plain line for previews, its Markdown marks taken off |
 | `typing` | `registry:lib` | Timed keystrokes for typing animations: a steady pace (100ms a key, about 120 WPM) with jitter; Chinese typed as zhuyin that turns into the character on its tone key; `InputBox` shows the zhuyin with `composing` |
 | `expand-row` | `registry:block` | A list row that opens in place to show its details |
-| `player-bar` | `registry:block` | A music player as one floating row for `app-shell`'s `dock`: cover, title and a detail line, the app's own controls, progress along the bottom edge, and a panel for the rest |
+| `player-bar` | `registry:block` | A music player for `app-shell`'s `dock`: a floating row on a phone, the footer of the window from `md` up. Cover, title and a detail line, the app's own controls in the middle, `end` controls on the right, progress along its edge, and a panel for the rest |
 | `settings-list` | `registry:block` | The rows of a settings page: a name, then one switch, select or menu at the end; switches and selects save themselves; no row wraps on a phone |
 | `row-menu` | `registry:block` | The actions of a row about something the member owns, behind one `⋯` button |
 | `badge` | `registry:ui` | Status label; variants `default`, `muted`, `outline`, `destructive`, `success`, `warning` |
