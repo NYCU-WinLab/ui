@@ -65,6 +65,7 @@ Moving an existing shadcn (Radix) app over: see [MIGRATING.md](MIGRATING.md) for
 | `attachment` | `registry:ui` | One file per row: 40px icon or thumbnail, name, a detail line and actions; states `idle` (dashed), `uploading`, `error`, `done` |
 | `checkbox` | `registry:ui` | Round 20px checkbox |
 | `switch` | `registry:ui` | On / off toggle, 40 x 24 |
+| `slider` | `registry:ui` | One value set by feel, such as a volume: drag, click, arrow keys and, with `wheel`, the wheel; no number on screen, `valueText` is what a screen reader hears |
 | `tabs` | `registry:ui` | Segmented tabs |
 | `browser` | `registry:ui` | A browser window with the address in its title bar, framing a picture of a web page drawn with the site's tokens; same edge and corners as `terminal` |
 | `terminal` | `registry:ui` | A terminal window: monospace rows of 1.25rem, two-cell East Asian characters, the dark `terminal-*` palette (window and shell text) in both themes |

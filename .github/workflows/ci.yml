@@ -117,7 +117,7 @@ jobs:
           grep -q 'cmdk' package.json
           bunx shadcn@latest add http://localhost:8099/r/dropdown-menu.json -y -o
           grep -q 'floatingClassName' components/ui/dropdown-menu.tsx
-          bunx shadcn@latest add http://localhost:8099/r/checkbox.json http://localhost:8099/r/switch.json -y -o
+          bunx shadcn@latest add http://localhost:8099/r/checkbox.json http://localhost:8099/r/switch.json http://localhost:8099/r/slider.json -y -o
           grep -q 'rounded-full' components/ui/checkbox.tsx
           bunx shadcn@latest add http://localhost:8099/r/tabs.json http://localhost:8099/r/avatar.json http://localhost:8099/r/tooltip.json http://localhost:8099/r/separator.json http://localhost:8099/r/collapsible.json -y -o
           grep -q 'rounded-menu' components/ui/tabs.tsx
