@@ -110,8 +110,15 @@ export const docs: Doc[] = [
     group: "區塊",
     slug: "player-bar",
     title: "播放列",
-    description: "浮在頁面底部的播放器，其他控制從列上展開。",
+    description: "頁面底部的播放器，最後一顆按鈕從列上展開整頁。",
     item: "player-bar",
+  },
+  {
+    group: "區塊",
+    slug: "player-panel",
+    title: "播放器整頁面板",
+    description: "封面、跟著唱的歌詞與接下來的歌。手機用 1 個切換。",
+    item: "player-panel",
   },
   {
     group: "區塊",
@@ -411,6 +418,13 @@ export const docs: Doc[] = [
     title: "滑桿",
     description: "憑感覺調的一個值，例如音量。",
     item: "slider",
+  },
+  {
+    group: "元件",
+    slug: "lyrics",
+    title: "歌詞",
+    description: "跟著音樂走的歌詞，正在唱的那句最大最亮。",
+    item: "lyrics",
   },
   {
     group: "元件",

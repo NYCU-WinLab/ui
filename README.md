@@ -66,6 +66,7 @@ Moving an existing shadcn (Radix) app over: see [MIGRATING.md](MIGRATING.md) for
 | `checkbox` | `registry:ui` | Round 20px checkbox |
 | `switch` | `registry:ui` | On / off toggle, 40 x 24 |
 | `slider` | `registry:ui` | One value set by feel, such as a volume: drag, click, arrow keys and, with `wheel`, the wheel; no number on screen, `valueText` is what a screen reader hears |
+| `lyrics` | `registry:ui` | A song's words following the music: the line being sung is larger and the brightest and stays in the middle, the others fade; a hand on the list holds it for 4 seconds |
 | `tabs` | `registry:ui` | Segmented tabs |
 | `browser` | `registry:ui` | A browser window with the address in its title bar, framing a picture of a web page drawn with the site's tokens; same edge and corners as `terminal` |
 | `terminal` | `registry:ui` | A terminal window: monospace rows of 1.25rem, two-cell East Asian characters, the dark `terminal-*` palette (window and shell text) in both themes |
@@ -117,7 +118,8 @@ Moving an existing shadcn (Radix) app over: see [MIGRATING.md](MIGRATING.md) for
 | `markdown-text` | `registry:lib` | `markdownText(source)`: a chat message as one plain line for previews, its Markdown marks taken off |
 | `typing` | `registry:lib` | Timed keystrokes for typing animations: a steady pace (100ms a key, about 120 WPM) with jitter; Chinese typed as zhuyin that turns into the character on its tone key; `InputBox` shows the zhuyin with `composing` |
 | `expand-row` | `registry:block` | A list row that opens in place to show its details |
-| `player-bar` | `registry:block` | A music player for `app-shell`'s `dock`: a floating row on a phone, the footer of the window from `md` up. Cover, title and a detail line, the app's own controls in the middle, `end` controls on the right, progress along its edge, and a panel for the rest |
+| `player-bar` | `registry:block` | A music player for `app-shell`'s `dock`: a floating row on a phone, the footer of the window from `md` up. Cover, title and a detail line, the app's own controls in the middle, `end` controls on the right, progress along its edge. Its last button raises a page out of the bar, edge to edge and opaque; Escape, the button or a pull down closes it |
+| `player-panel` | `registry:block` | The page `player-bar` opens: a large cover, `lyrics`, what plays next, and a small menu of settings. Data and callbacks only. Without lyrics the cover takes their room; a phone switches between cover and lyrics |
 | `settings-list` | `registry:block` | The rows of a settings page: a name, then one switch, select or menu at the end; switches and selects save themselves; no row wraps on a phone |
 | `row-menu` | `registry:block` | The actions of a row about something the member owns, behind one `⋯` button |
 | `badge` | `registry:ui` | Status label; variants `default`, `muted`, `outline`, `destructive`, `success`, `warning` |

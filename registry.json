@@ -704,6 +704,24 @@
       ]
     },
     {
+      "name": "lyrics",
+      "type": "registry:ui",
+      "title": "Lyrics",
+      "description": "A song's words, large, following the music: the line being sung is larger and the brightest and stays in the middle, the others fade with their distance. Lines without times scroll as plain text.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/ui/lyrics.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
@@ -1909,8 +1927,9 @@
       "name": "player-bar",
       "type": "registry:block",
       "title": "Player Bar",
-      "description": "A music player for app-shell's dock: a floating row on a phone and the footer of the window from md up, with the song, its controls in the middle, progress along its edge, and a panel with the rest.",
+      "description": "A music player for app-shell's dock: a floating row on a phone and the footer of the window from md up, with the song, its controls in the middle and progress along its edge. Its last button raises a page out of the bar, edge to edge, such as player-panel.",
       "dependencies": [
+        "@base-ui/react",
         "cn",
         "lucide-react"
       ],
@@ -1925,6 +1944,29 @@
       "files": [
         {
           "path": "registry/winlab/blocks/player-bar/player-bar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "player-panel",
+      "type": "registry:block",
+      "title": "Player Panel",
+      "description": "The page player-bar opens: a large cover, the lyrics sung along, what plays next, and a small menu of settings. Without lyrics the cover takes their room; a phone switches between the two.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://ui.winlab.tw/r/utils.json",
+        "https://ui.winlab.tw/r/button.json",
+        "https://ui.winlab.tw/r/lyrics.json",
+        "https://ui.winlab.tw/r/popover.json",
+        "https://ui.winlab.tw/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "registry/winlab/blocks/player-panel/player-panel.tsx",
           "type": "registry:component"
         }
       ]

@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import {
   ChevronDownIcon,
   ChevronUpIcon,
@@ -26,12 +27,13 @@ import {
 } from "@/registry/winlab/ui/tooltip"
 
 // A music player for app-shell's dock: what plays, the few controls used all
-// the time, and a last button that opens the rest in a panel growing out of
-// the bar. On a phone it is one floating row, with the progress along its
-// bottom edge. From md up it is the footer of the window: the song on the
-// left, the controls exactly in the middle, `end` on the right, and the
-// progress on the line above it. The app passes the controls, so the bar
-// knows no player.
+// the time, and a last button that opens the rest. On a phone the bar is one
+// floating row, with the progress along its bottom edge. From md up it is the
+// footer of the window: the song on the left, the controls exactly in the
+// middle, `end` on the right, and the progress on the line above it.
+// What the last button opens is the same surface, not a card on the page: it
+// rises out of the bar, edge to edge and opaque, up to the top corners. The
+// app passes the controls, so the bar knows no player.
 function PlayerBar({
   cover,
   title,
@@ -39,6 +41,9 @@ function PlayerBar({
   progress,
   end,
   panel,
+  tint,
+  open,
+  onOpenChange,
   className,
   children,
   ...props
@@ -53,43 +58,66 @@ function PlayerBar({
   /** Right of the window from md up, before the last button: a like, the
    * volume. A phone has them in the panel. */
   end?: React.ReactNode
-  /** Everything else: lyrics, then PlayerBarRow rows. */
+  /** What the last button opens; it gets the height between the top corners
+   * and the bar, and never repeats what the bar shows. */
   panel: React.ReactNode
-  /** Icon buttons, the main one filled, in the middle from md up; keep to 2
-   * on a phone. */
+  /** The cover's address: the panel takes a trace of its color. */
+  tint?: string | null
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  /** Icon buttons, the main one filled, in the middle from md up. A phone's
+   * bar has room for 3; the others carry playerBarOpenOnly, and come once the
+   * panel shows the song and the bar has its place to give. */
   children: React.ReactNode
 }) {
-  const [open, setOpen] = React.useState(false)
+  const toggle = React.useRef<HTMLButtonElement>(null)
   const label = open ? "收起" : "展開"
   return (
-    <Toolbar
-      dock
-      aria-label="播放器"
-      className={cn("relative w-full max-md:pr-2 md:gap-4", className)}
-      {...props}
-    >
-      <div className="flex min-w-0 flex-1 items-center gap-3">
-        {cover}
-        <div className="flex min-w-0 flex-col">
-          <span className="truncate font-medium">{title}</span>
-          <span className="truncate text-muted-foreground">
-            {detail ?? " "}
-          </span>
+    <>
+      <PlayerBarPanel
+        open={open}
+        onOpenChange={onOpenChange}
+        toggle={toggle}
+        tint={tint}
+      >
+        {panel}
+      </PlayerBarPanel>
+      <Toolbar
+        dock
+        aria-label="播放器"
+        data-open={open || undefined}
+        className={cn(
+          "group/player relative w-full max-md:pr-2 md:gap-4",
+          className
+        )}
+        {...props}
+      >
+        <div className="flex min-w-0 flex-1 items-center gap-3 max-md:group-data-open/player:hidden">
+          {cover}
+          <div className="flex min-w-0 flex-col">
+            <span className="truncate font-medium">{title}</span>
+            <span className="truncate text-muted-foreground">
+              {detail ?? "\u00a0"}
+            </span>
+          </div>
         </div>
-      </div>
-      <div className="flex shrink-0 items-center gap-1 md:gap-2">
-        {children}
-      </div>
-      <div className="flex shrink-0 items-center gap-1 md:min-w-0 md:flex-1 md:justify-end">
-        {end && <div className="hidden items-center gap-1 md:flex">{end}</div>}
-        <ToolbarPanel open={open} onOpenChange={setOpen}>
+        <div className="flex shrink-0 items-center gap-1 max-md:group-data-open/player:h-12 max-md:group-data-open/player:flex-1 max-md:group-data-open/player:justify-around md:gap-2">
+          {children}
+        </div>
+        <div className="flex shrink-0 items-center gap-1 md:min-w-0 md:flex-1 md:justify-end">
+          {end && (
+            <div className="hidden items-center gap-1 md:flex">{end}</div>
+          )}
           <Tooltip>
             <TooltipTrigger
               render={
-                <ToolbarPanelTrigger
-                  render={
-                    <Button variant="ghost" size="icon" aria-label={label} />
-                  }
+                <Button
+                  ref={toggle}
+                  variant="ghost"
+                  size="icon"
+                  aria-label={label}
+                  aria-expanded={open}
+                  onClick={() => onOpenChange(!open)}
                 />
               }
             >
@@ -97,24 +125,121 @@ function PlayerBar({
             </TooltipTrigger>
             <TooltipContent>{label}</TooltipContent>
           </Tooltip>
-          <ToolbarPanelContent
-            align="end"
-            aria-label="播放器的其他控制"
-            className="md:max-w-2xl"
-          >
-            {panel}
-          </ToolbarPanelContent>
-        </ToolbarPanel>
-      </div>
-      <div className="pointer-events-none absolute inset-x-5 bottom-0 md:inset-x-0 md:-top-px md:bottom-auto">
-        <Progress
-          aria-label="播放進度"
-          value={progress}
-          className="**:data-[slot=progress-track]:h-0.5"
-        />
-      </div>
-    </Toolbar>
+        </div>
+        <div className="pointer-events-none absolute inset-x-5 bottom-0 md:inset-x-0 md:-top-px md:bottom-auto">
+          <Progress
+            aria-label="播放進度"
+            value={progress}
+            className="**:data-[slot=progress-track]:h-0.5"
+          />
+        </div>
+      </Toolbar>
+    </>
   )
+}
+
+/** On a control a phone shows only while the panel is open. */
+const playerBarOpenOnly = "max-md:group-not-data-open/player:hidden"
+
+/** How far down a finger pulls the panel before it closes. */
+const PULL_CLOSES_PX = 96
+
+// Not modal: the bar under it and the corners above it keep working. The page
+// behind is covered, so it takes no focus.
+function PlayerBarPanel({
+  open,
+  onOpenChange,
+  toggle,
+  tint,
+  children,
+}: {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  toggle: React.RefObject<HTMLButtonElement | null>
+  tint?: string | null
+  children: React.ReactNode
+}) {
+  const pull = React.useRef<{ x: number; y: number; by: number } | null>(null)
+
+  React.useEffect(() => {
+    if (!open) return
+    const page = document.querySelector("main")
+    page?.setAttribute("inert", "")
+    return () => page?.removeAttribute("inert")
+  }, [open])
+
+  return (
+    <DialogPrimitive.Root
+      open={open}
+      onOpenChange={onOpenChange}
+      modal={false}
+      disablePointerDismissal
+    >
+      <DialogPrimitive.Portal>
+        {/* --bar: the bar's room, which the base takes away inside a dialog. */}
+        <DialogPrimitive.Viewport className="pointer-events-none fixed inset-x-0 top-0 bottom-0 z-40 overflow-hidden [--bar:var(--dock,0px)] md:bottom-(--dock)">
+          <DialogPrimitive.Popup
+            data-slot="player-bar-panel"
+            aria-label="播放器"
+            initialFocus={false}
+            finalFocus={toggle}
+            className="pointer-events-auto relative size-full overflow-clip overscroll-contain bg-background pt-14 text-body text-foreground outline-hidden transition-transform duration-overlay data-ending-style:translate-y-full data-starting-style:translate-y-full motion-reduce:transition-none max-md:pb-(--bar)"
+            onTouchStart={(event) => {
+              const touch = event.touches[0]
+              pull.current = scrolled(event.target, event.currentTarget)
+                ? null
+                : { x: touch.clientX, y: touch.clientY, by: 0 }
+            }}
+            onTouchMove={(event) => {
+              const from = pull.current
+              if (!from) return
+              const touch = event.touches[0]
+              const by = touch.clientY - from.y
+              if (!from.by && Math.abs(touch.clientX - from.x) > Math.abs(by)) {
+                pull.current = null
+                return
+              }
+              from.by = Math.max(0, by)
+              const { style } = event.currentTarget
+              style.transition = "none"
+              style.translate = `0 ${from.by}px`
+            }}
+            onTouchEnd={(event) => {
+              const { style } = event.currentTarget
+              style.transition = ""
+              style.translate = ""
+              if ((pull.current?.by ?? 0) > PULL_CLOSES_PX) onOpenChange(false)
+              pull.current = null
+            }}
+          >
+            {tint && (
+              // eslint-disable-next-line @next/next/no-img-element -- the cover's own address, only for its color
+              <img
+                src={tint}
+                alt=""
+                aria-hidden
+                referrerPolicy="no-referrer"
+                className="pointer-events-none absolute inset-0 size-full scale-150 object-cover opacity-5 blur-3xl"
+              />
+            )}
+            <div className="relative size-full">{children}</div>
+          </DialogPrimitive.Popup>
+        </DialogPrimitive.Viewport>
+      </DialogPrimitive.Portal>
+    </DialogPrimitive.Root>
+  )
+}
+
+/** Whether the finger is on a list that can still scroll back up, so pulling
+ * down scrolls it instead. */
+function scrolled(target: EventTarget, panel: Element) {
+  for (
+    let at = target as Element | null;
+    at && at !== panel;
+    at = at.parentElement
+  )
+    if (at.scrollTop > 0) return true
+  return false
 }
 
 /** One setting in the panel: its name and one control at the end. */
@@ -246,4 +371,10 @@ function PlayerBarVolumePanel(
   )
 }
 
-export { PlayerBar, PlayerBarRow, PlayerBarVolume, PlayerBarVolumePanel }
+export {
+  PlayerBar,
+  playerBarOpenOnly,
+  PlayerBarRow,
+  PlayerBarVolume,
+  PlayerBarVolumePanel,
+}
